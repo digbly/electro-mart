@@ -1,202 +1,152 @@
-# Digbly CMS
+# Electro Mart — Digbly CMS Template
 
-**A modular CMS platform for Laravel 12 — build once, extend forever.**
+An electrical appliances & electronics storefront template for [Digbly CMS](https://github.com/digbly/cms), inspired by modern Vietnamese electronics retail websites.
 
-Ship a full admin panel, a public website, and any feature you can imagine without
-forking a monolith. Features are pluggable modules, and every screen is a server-rendered Blade view enhanced with Alpine.js
-— all wired together by their own auto-discovering registries.
-
-> Laravel 12 · PHP 8.2+ · Blade + Alpine.js · Tailwind CSS 4 · Vite 7
-
----
-
-## Why Digbly CMS?
-
-Most CMSes make you choose between a rigid plugin system or bending a monolith to
-your will. This one gives you both an opinionated foundation **and** clean seams:
-
-- **Drop-in modules** — add a capability as a self-contained package in `modules/`;
-  it registers its own routes, migrations, views, translations and admin pages.
-- **Blade front end** — the public site (views, routes, widgets, page blocks)
-  lives in the application and is ready to customize.
-- **One Blade shell, many contributors** — the admin is a single server-rendered
-  layout where each enabled module contributes its own Blade views and sidebar
-  entries. No client-side SPA router or JSON page protocol.
-- **Server-rendered by default** — every page is plain HTML rendered by Laravel,
-  which keeps first paint fast and SEO-friendly without a separate rendering
-  server.
-- **Battle-tested internals** — Spatie permissions, media library, activity log,
-  translatable models and OpenAPI annotations come pre-wired.
-
-Turn features on and off from a single registry `modules/statuses.json`:
-
-```json
-{
-  "Reports": true
-}
-```
-
----
+Built with **Laravel 12 · Blade · Alpine.js · Tailwind CSS 4 · Vite 7**, using the [digbly/ecommerce](https://github.com/digbly/ecommerce-module) module for the catalogue, cart, checkout and orders.
 
 ## Features
 
-### Core platform
-- **Admin dashboard** — manage users, roles and permissions from one polished UI.
-- **Authentication & identity** — session login, registration, email verification,
-  password reset and profile management, plus Google / Facebook / GitHub social
-  login via Socialite and Passport for OAuth2 / token infrastructure.
-- **Front end** — a Blade + Alpine.js public site with widgets, menus, page
-  templates and a customizer.
-- **Blog module** — posts, categories and comments with fully translatable content.
-- **Appearance tools** — pages and page blocks, navigation menus, widgets,
-  sidebars and a live customizer. Drag-and-drop powered by SortableJS.
-- **Settings & localization** — global settings, languages and editable
-  translations out of the box.
-- **Media library** — powered by `spatie/laravel-medialibrary`.
-- **Permissions** — granular RBAC via `spatie/laravel-permission`.
-- **Audit log** — every meaningful change tracked with `spatie/laravel-activitylog`.
-- **SEO ready** — sitemap generation with `spatie/laravel-sitemap` and
-  server-rendered public pages.
+### Storefront
 
-### Developer experience
-- **OpenAPI schema annotations** — API resources and form requests annotated for
-  `darkaonline/l5-swagger`.
-- **Codegen scaffolding** — module generators to skip the boilerplate.
-- **Helper functions** — `theme_setting()`, `home_url()`,
-  `admin_url()` and friends to keep module code terse.
+- Sticky header with announcement bar, search, cart drawer, category mega menu and mobile navigation.
+- Homepage built from admin-editable blocks:
+  - Hero banner
+  - Service features strip
+  - Promo codes / coupons
+  - Flash sale with countdown
+  - Featured categories
+  - Product showcase tabs
+  - Promo banners
+  - Trusted brands
+  - News & buying guides
+- Product catalogue at `/collections/all` and per-category pages with filtering (category, brand, price, sale, stock) and sorting.
+- Product detail page with image gallery, variant selector, stock status, related products and customer reviews.
+- Site search covering both products and blog posts.
+- Guest cart with quantity update, item removal and coupon codes.
+- Checkout with delivery details, shipping rate selection, payment method selection and order confirmation page.
+- Blog category, post, comments and static pages.
+- Mobile bottom navigation, floating call/Zalo/Messenger actions and back-to-top button.
 
----
+### Admin & customization
+
+- **Customizer**: store contact details, announcement bar, homepage hero content/image, flash sale end time, promo banners, footer content, newsletter text and social links.
+- **Menu builder locations**: primary category mega menu, secondary top links, footer customer support and footer policies.
+- **Menu content sources**: product categories and products can be added directly to menus.
+- **Page templates & blocks**: assign the storefront landing template to any page and compose the homepage from the blocks above.
+- **Commerce admin**: manage products, variants, categories, coupons, orders, payment methods, shipping zones, tax rates, reviews and reports from the Digbly ecommerce module.
+- **Translations**: all interface strings are translatable; default language is `en` with a full `vi` translation included.
+
+### Demo content
+
+The `ElectroMartDemoSeeder` (run by `php artisan db:seed`) installs an idempotent bilingual demo store:
+
+- 29 products across 13 categories with variants and prices in VND
+- 4 coupons (`EGA15`, `EGA30`, `EGA50`, `FSHIP`)
+- Cash on delivery and bank transfer payment methods
+- Vietnam shipping zone with standard and free shipping rates
+- 6 blog posts with categories
+- 9 static pages and 4 navigation menus
+- Homepage with 9 configured blocks
+- Self-contained SVG placeholder artwork in `public/images/electro-mart/`
 
 ## Requirements
 
-- PHP 8.2 or newer with the usual Laravel extensions
+- PHP 8.2+ with standard Laravel extensions
 - Composer 2
-- Node.js 22+ and pnpm (`corepack enable` or `npm install -g pnpm`)
-- A database — SQLite works out of the box; MySQL / PostgreSQL are supported
-
----
+- Node.js 22+ and pnpm
+- SQLite (default) or MySQL / PostgreSQL
 
 ## Installation
 
-### Create a new project with Composer
-
-The quickest way to start is with Composer's `create-project`:
-
 ```bash
-composer create-project --prefer-dist digbly/cms my-cms
-cd my-cms
-```
+git clone git@github.com:digbly/electro-mart.git electro-mart
+cd electro-mart
 
-The `post-create-project-cmd` hook automatically copies `.env.example` to `.env`,
-generates the application key, creates the SQLite database, runs migrations and
-generates the Passport keys. Then finish the setup:
+composer setup          # install dependencies, .env, app key, Passport keys, migrate
+php artisan db:seed     # seed the Electro Mart demo store
+php artisan storage:link
+pnpm install && pnpm run build
 
-```bash
-# 1. Seed the database (demo user and site content)
-php artisan db:seed
-
-# 2. Generate the permissions registry
-php artisan permission:generate
-
-# 3. Install front-end dependencies and build the admin and public
-#    assets (CSS + Alpine.js)
-pnpm install
-pnpm run build
-```
-
-Then start the application:
-
-```bash
 php artisan serve
 ```
 
-### From source
+Open http://localhost:8000 for the storefront. The default language is English; Vietnamese is served under `/vi`.
 
-Use this when you already have a checkout of the repository:
+### Admin panel
 
-```bash
-# 1. Install PHP dependencies
-composer install
+The admin panel is available at `/admin`.
 
-# 2. Create the environment file and application key
-cp .env.example .env
-php artisan key:generate
-
-# 3. Run migrations (module migrations are auto-discovered) and seed
-php artisan migrate --seed
-
-# 4. Generate the permissions registry
-php artisan permission:generate
-
-# 5. Install front-end dependencies and build the admin and public
-#    assets (CSS + Alpine.js)
-pnpm install
-pnpm run build
-```
-
-Then start the application:
-
-```bash
-php artisan serve
-```
-
-The seeded test user is `test@example.com` (password `password`). Create a super
-admin with:
+The demo user is `test@example.com` / `password`. Create a super admin account if needed:
 
 ```bash
 php artisan make:user --super-admin
 ```
 
-### Local development
+The ecommerce module is already installed in `modules/ecommerce` and enabled. Its migrations run with `php artisan migrate`.
 
-Run the server, queue listener and Vite dev server together:
+## Local development
 
 ```bash
 composer dev
 ```
 
----
+Runs the Laravel server, queue listener and Vite dev server together.
 
-## Project structure
+## Template structure
 
+```text
+app/
+├── Http/Controllers/          # Storefront controllers (home, catalog, product, cart, checkout, blog)
+├── Providers/
+│   └── FrontendServiceProvider.php  # Theme settings, customizer, menus, page blocks, widgets
+└── Support/                   # Presenters, catalog query, cart manager, price/media helpers
+
+config/
+└── ecommerce.php              # Storefront currency defaults (VND)
+
+database/seeders/
+└── ElectroMartDemoSeeder.php  # Bilingual demo store content
+
+modules/ecommerce/             # digbly/ecommerce module (installed via module:install)
+
+public/images/electro-mart/    # Self-created SVG placeholders (logo, hero, products, categories, brands, banners, payments)
+
+resources/
+├── css/frontend.css           # Tailwind CSS 4 theme
+├── js/frontend.js             # Alpine.js entry
+├── lang/{en,vi}/frontend.php  # Interface translations
+└── views/frontend/
+    ├── layout.blade.php
+    ├── components/            # Header, footer, navigation, product card, cart drawer, widgets, comments
+    │   └── blocks/            # Homepage page blocks
+    └── pages/                 # Home, catalog, product, search, cart, checkout, order success, blog, static pages
+
+routes/web.php                 # Locale-aware storefront routes
 ```
-app/            Core application code and support helpers
-modules/        Pluggable features (Admin, Auth and Blog ship in digbly/core)
-docs/           In-depth guides for the basics, modules and the front end
+
+## Customizing the template
+
+- **Homepage**: Appearance → Customize → choose the Home page and reorder/add blocks. Block titles, descriptions and limits are edited in the same customizer panel.
+- **Theme content**: Customize panels `Store contact & announcement`, `Homepage hero`, `Promotions & banners`, `Footer & social links`.
+- **Menus**: Appearance → Menus, then assign menus to the registered locations.
+- **Product catalogue**: manage products, categories, coupons, shipping, payments and orders from the Shop section in the admin sidebar.
+- **Translations**: edit `resources/lang/en/frontend.php` and `resources/lang/vi/frontend.php` (all keys must exist in both locales).
+- **Branding & images**: replace the SVG files under `public/images/electro-mart/` or upload media from the admin Media library.
+
+### Adding a new homepage block
+
+1. Register the block in `app/Providers/FrontendServiceProvider.php` with a `view` and optional `data` resolver.
+2. Create its Blade view in `resources/views/frontend/components/blocks/`.
+3. Add any new strings to both `en` and `vi` translation files and extend `ElectroMartDemoSeeder` if the block belongs in the demo homepage.
+
+## Testing
+
+```bash
+php artisan test
+vendor/bin/pint --test
+pnpm run build
 ```
-
----
-
-## Documentation
-
-**The Basics**
-- [Settings](docs/the-basics/settings.md)
-- [Theme Settings](docs/the-basics/theme-settings.md)
-- [Translation](docs/the-basics/translation.md)
-- [Permissions](docs/the-basics/permissions.md)
-- [Admin Menus](docs/the-basics/menus.md)
-- [Navigation Menus](docs/the-basics/navigation-menus.md)
-- [Widgets & Sidebars](docs/the-basics/widgets.md)
-- [Pages, Templates & Blocks](docs/the-basics/pages.md)
-- [Sitemap](docs/the-basics/sitemap.md)
-- [Hooks](docs/the-basics/hooks.md)
-
-**Modules**
-- [Information](docs/modules/information.md)
-- [Make CRUD](docs/modules/crud.md)
-- [Routing](docs/modules/routing.md)
-- [Helpers](docs/modules/helpers.md)
-- [Commands](docs/modules/commands.md)
-
-**Frontend**
-- [Structure](docs/frontend/structure.md)
-- [Nav Menus](docs/frontend/menus.md)
-- [Templates & Blocks](docs/frontend/templates.md)
-- [Widgets](docs/frontend/widgets.md)
-
----
 
 ## License
 
-Digbly CMS is open-sourced software licensed under the
-[Common Public Attribution License 1.0 (CPAL-1.0)](LICENSE).
+Electro Mart is based on Digbly CMS and is released under the Common Public Attribution License 1.0 (CPAL-1.0). See [LICENSE](LICENSE).
