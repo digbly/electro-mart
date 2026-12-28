@@ -42,7 +42,7 @@
                                 <p class="text-xs text-slate-500">{{ $order->created_at->format('Y-m-d H:i') }}</p>
                             </td>
                             <td class="px-6 py-4">{{ $order->customer_name }}</td>
-                            <td class="px-6 py-4">{{ \Modules\Ecommerce\Support\Money::format($order->total) }}</td>
+                            <td class="px-6 py-4">{{ \Modules\Ecommerce\Support\Money::format($order->total, $order->currency ?: \Modules\Ecommerce\Support\Currency::base()) }}</td>
                             <td class="px-6 py-4">{{ $order->status->label() }}</td>
                             <td class="px-6 py-4">{{ $order->payment_status->label() }}</td>
                             <td class="px-6 py-4">{{ $order->paymentLabel() }}</td>

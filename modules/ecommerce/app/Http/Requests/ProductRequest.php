@@ -7,6 +7,7 @@ use Illuminate\Validation\Rule;
 use Illuminate\Validation\Validator;
 use Modules\Ecommerce\Models\Product;
 use Modules\Ecommerce\Models\Variant;
+use Modules\Ecommerce\Support\Currency;
 use Modules\Ecommerce\Support\Money;
 
 class ProductRequest extends TranslatedRequest
@@ -81,9 +82,10 @@ class ProductRequest extends TranslatedRequest
      */
     public function rules(): array
     {
-        $money = ['regex:'.Money::PATTERN];
+        $base = Currency::base();
+        $money = ['regex:'.Money::pattern($base)];
 
-        return $this->translationRules() + [
+        $rules = $this->translationRules() + [
             'translations.*.content' => ['nullable', 'string'],
             'translations.*.meta_title' => ['nullable', 'string', 'max:255'],
             'translations.*.meta_description' => ['nullable', 'string', 'max:2000'],
@@ -116,7 +118,25 @@ class ProductRequest extends TranslatedRequest
             'variants.*.stock' => ['required', 'integer', 'min:0', 'max:1000000'],
             'variants.*.original_stock' => ['nullable', 'integer', 'min:0'],
             'variants.*.is_active' => ['boolean'],
+            'variants.*.prices' => ['nullable', 'array'],
         ];
+
+        foreach ($this->activeNonBaseCurrencies() as $code) {
+            $pattern = 'regex:'.Money::pattern($code);
+            $rules["variants.*.prices.$code"] = ['nullable', 'array'];
+            $rules["variants.*.prices.$code.price"] = ['nullable', $pattern];
+            $rules["variants.*.prices.$code.compare_at_price"] = ['nullable', $pattern];
+        }
+
+        return $rules;
+    }
+
+    /**
+     * @return list<string>
+     */
+    protected function activeNonBaseCurrencies(): array
+    {
+        return Currency::activeNonBase();
     }
 
     public function withValidator(Validator $validator): void
@@ -162,6 +182,8 @@ class ProductRequest extends TranslatedRequest
         $options = $this->input('options');
         $productId = $this->model()?->getKey();
         $combinations = [];
+        $base = Currency::base();
+        $currencies = $this->activeNonBaseCurrencies();
 
         $this->validateOptionLabels($validator, $options);
 
@@ -194,13 +216,79 @@ class ProductRequest extends TranslatedRequest
             }
 
             if (filled($variant['compare_at_price'] ?? null)
-                && Money::toCents($variant['compare_at_price']) <= Money::toCents($variant['price'])) {
+                && Money::toCents(trim((string) $variant['compare_at_price']), $base) <= Money::toCents(trim((string) $variant['price']), $base)) {
                 $validator->errors()->add("$field.compare_at_price", __('ecommerce.errors.compare_price'));
             }
+
+            $this->validateCurrencyPrices($validator, $field, $variant, $currencies);
         }
 
         if (count($combinations) !== count(array_unique($combinations))) {
             $validator->errors()->add('variants', __('ecommerce.errors.variant_duplicate'));
+        }
+    }
+
+    /**
+     * @param  list<string>  $currencies
+     * @param  array<string, mixed>  $variant
+     */
+    protected function validateCurrencyPrices(Validator $validator, string $field, array $variant, array $currencies): void
+    {
+        if (! array_key_exists('prices', $variant) || $variant['prices'] === null) {
+            return;
+        }
+
+        $prices = $variant['prices'];
+
+        if (! is_array($prices)) {
+            $validator->errors()->add("$field.prices", __('ecommerce.errors.currency_invalid'));
+
+            return;
+        }
+
+        $reportedUnknown = false;
+
+        foreach ($prices as $code => $row) {
+            $code = (string) $code;
+
+            if (! in_array($code, $currencies, true)) {
+                if (! $reportedUnknown) {
+                    $validator->errors()->add("$field.prices", __('ecommerce.errors.currency_invalid'));
+                    $reportedUnknown = true;
+                }
+
+                continue;
+            }
+
+            if (! is_array($row)) {
+                continue;
+            }
+
+            $price = $row['price'] ?? null;
+            $compareAt = $row['compare_at_price'] ?? null;
+            $priceFilled = filled($price);
+            $compareFilled = filled($compareAt);
+
+            if ($compareFilled && ! $priceFilled) {
+                $validator->errors()->add(
+                    "$field.prices.$code.compare_at_price",
+                    __('ecommerce.errors.price_compare_currency', ['currency' => $code])
+                );
+
+                continue;
+            }
+
+            if ($priceFilled && $compareFilled) {
+                $pattern = Money::pattern($code);
+                $priceValue = trim((string) $price);
+                $compareValue = trim((string) $compareAt);
+
+                if (preg_match($pattern, $priceValue) === 1
+                    && preg_match($pattern, $compareValue) === 1
+                    && Money::toMinor($compareValue, $code) <= Money::toMinor($priceValue, $code)) {
+                    $validator->errors()->add("$field.prices.$code.compare_at_price", __('ecommerce.errors.compare_price'));
+                }
+            }
         }
     }
 }

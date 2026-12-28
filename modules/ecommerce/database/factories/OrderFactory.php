@@ -7,6 +7,7 @@ use Illuminate\Support\Str;
 use Modules\Ecommerce\Enums\OrderStatus;
 use Modules\Ecommerce\Enums\PaymentStatus;
 use Modules\Ecommerce\Models\Order;
+use Modules\Ecommerce\Support\Currency;
 
 /**
  * @extends Factory<Order>
@@ -18,6 +19,7 @@ class OrderFactory extends Factory
     public function definition(): array
     {
         $subtotal = 1000;
+        $currency = Currency::base();
 
         return [
             'number' => 'ORD-'.now()->format('ymd').'-'.Str::upper(Str::random(8)),
@@ -27,10 +29,17 @@ class OrderFactory extends Factory
             'payment_method_id' => null,
             'payment_method' => 'cod',
             'payment_method_name' => 'Cash on delivery',
-            'currency' => config('ecommerce.currency', 'USD'),
+            'currency' => $currency,
+            'base_currency' => $currency,
+            'exchange_rate' => 1,
             'subtotal' => $subtotal,
             'discount' => 0,
             'total' => $subtotal,
+            'base_subtotal' => $subtotal,
+            'base_discount' => 0,
+            'base_shipping_total' => 0,
+            'base_tax_total' => 0,
+            'base_total' => $subtotal,
             'coupon_id' => null,
             'coupon_code' => null,
             'customer_name' => 'Demo Customer',

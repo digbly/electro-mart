@@ -3,6 +3,7 @@
 namespace Modules\Ecommerce\Services;
 
 use Modules\Ecommerce\Models\Order;
+use Modules\Ecommerce\Support\Currency;
 use Modules\Ecommerce\Support\Money;
 
 class OrderInvoiceService
@@ -40,7 +41,7 @@ class OrderInvoiceService
             'tax_total' => $this->optionalInteger($order, 'tax_total'),
             'shipping_total' => $this->optionalInteger($order, 'shipping_total'),
             'total' => (int) $order->total,
-            'currency' => (string) ($order->currency ?: config('ecommerce.currency', 'USD')),
+            'currency' => (string) ($order->currency ?: Currency::base()),
             'status' => $this->enumValue($order->status),
             'payment_status' => $this->enumValue($order->payment_status),
             'payment_method' => $order->payment_method,
@@ -52,7 +53,7 @@ class OrderInvoiceService
     {
         $data = $this->data($order);
         $e = fn ($value): string => htmlspecialchars((string) $value, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
-        $money = fn (int $cents): string => $e($data['currency'].' '.Money::toDecimal($cents));
+        $money = fn (int $cents): string => $e($data['currency'].' '.Money::toDecimal($cents, $data['currency']));
 
         $rows = '';
 
@@ -114,11 +115,11 @@ class OrderInvoiceService
             $data['customer']['email'],
             $data['status'],
             $data['payment_status'],
-            $data['subtotal'],
-            $data['discount'],
-            $data['tax_total'] ?? '',
-            $data['shipping_total'] ?? '',
-            $data['total'],
+            Money::toDecimal($data['subtotal'], $data['currency']),
+            Money::toDecimal($data['discount'], $data['currency']),
+            $data['tax_total'] === null ? '' : Money::toDecimal($data['tax_total'], $data['currency']),
+            $data['shipping_total'] === null ? '' : Money::toDecimal($data['shipping_total'], $data['currency']),
+            Money::toDecimal($data['total'], $data['currency']),
             $data['currency'],
             $data['issued_at'],
         ]);

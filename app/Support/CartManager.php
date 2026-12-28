@@ -9,6 +9,7 @@ use Modules\Ecommerce\Models\CartItem;
 use Modules\Ecommerce\Models\Order;
 use Modules\Ecommerce\Services\CartService;
 use Modules\Ecommerce\Support\CommerceException;
+use Modules\Ecommerce\Support\Currency;
 
 /**
  * Unified cart access for signed-in customers and guests (token kept in the
@@ -139,30 +140,34 @@ class CartManager
     {
         $cart = $this->cart();
         $totals = $this->totals();
-        $items = $cart ? $this->presentItems($cart) : [];
+        $currency = $cart?->currencyCode() ?? Currency::base();
+        $items = $cart ? $this->presentItems($cart, $currency) : [];
 
         return [
             'count' => array_sum(array_column($items, 'quantity')),
             'items' => $items,
+            'currency' => $currency,
             'coupon_code' => $cart?->coupon_code,
             'coupon_error' => $totals['coupon_error'] ?? null,
             'subtotal' => $totals['subtotal'],
             'discount' => $totals['discount'],
             'total' => $totals['total'],
-            'subtotal_formatted' => Price::format((int) $totals['subtotal']),
-            'discount_formatted' => Price::format((int) $totals['discount']),
-            'total_formatted' => Price::format((int) $totals['total']),
+            'subtotal_formatted' => Price::format((int) $totals['subtotal'], $currency),
+            'discount_formatted' => Price::format((int) $totals['discount'], $currency),
+            'total_formatted' => Price::format((int) $totals['total'], $currency),
         ];
     }
 
     /**
      * @return array<int, array<string, mixed>>
      */
-    protected function presentItems(Cart $cart): array
+    protected function presentItems(Cart $cart, ?string $currency = null): array
     {
+        $currency ??= $cart->currencyCode();
+
         /** @var Collection<int, CartItem> $lines */
         $lines = $cart->items()
-            ->with(['variant.product.translations', 'variant.product.variants', 'variant.product.categories.translations', 'variant.product'])
+            ->with(['variant.prices', 'variant.product.translations', 'variant.product.variants', 'variant.product.categories.translations', 'variant.product'])
             ->get();
 
         $items = [];
@@ -177,7 +182,8 @@ class CartManager
 
             $card = ProductPresenter::card($product);
             $quantity = (int) $line->quantity;
-            $unit = (int) $variant->price;
+            $unit = $variant->priceFor($currency);
+            $compare = $variant->compareAtPriceFor($currency);
             $lineTotal = $unit * $quantity;
 
             $items[] = [
@@ -188,12 +194,12 @@ class CartManager
                 'url' => $card['url'],
                 'image' => $card['image'],
                 'unit_price' => $unit,
-                'unit_price_formatted' => Price::format($unit),
-                'compare_price' => $variant->compare_at_price !== null ? (int) $variant->compare_at_price : null,
-                'compare_price_formatted' => $variant->compare_at_price !== null ? Price::format((int) $variant->compare_at_price) : null,
+                'unit_price_formatted' => Price::format($unit, $currency),
+                'compare_price' => $compare,
+                'compare_price_formatted' => $compare !== null ? Price::format($compare, $currency) : null,
                 'quantity' => $quantity,
                 'line_total' => $lineTotal,
-                'line_total_formatted' => Price::format($lineTotal),
+                'line_total_formatted' => Price::format($lineTotal, $currency),
                 'in_stock' => $variant->allow_backorder || (int) $variant->stock >= $quantity,
                 'stock' => (int) $variant->stock,
             ];

@@ -26,7 +26,7 @@
                     @forelse ($products as $product)
                         <tr>
                             <td class="px-6 py-4 font-medium text-slate-900 dark:text-white">{{ $product->displayName() }}</td>
-                            <td class="px-6 py-4">{{ $product->variants->isEmpty() ? '—' : \Modules\Ecommerce\Support\Money::format($product->variants->min('price')) }}</td>
+                            <td class="px-6 py-4">{{ $product->variants->isEmpty() ? '—' : \Modules\Ecommerce\Support\Money::format((int) $product->variants->min('price'), \Modules\Ecommerce\Support\Currency::base()) }}</td>
                             <td class="px-6 py-4">{{ $product->variants->sum('stock') }}</td>
                             <td class="px-6 py-4">
                                 <x-ui.badge :variant="$product->status === 'published' ? 'emerald' : 'slate'" size="sm">

@@ -6,6 +6,7 @@ use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 use Illuminate\Validation\Validator;
 use Modules\Ecommerce\Models\ShippingRate;
+use Modules\Ecommerce\Support\Currency;
 use Modules\Ecommerce\Support\Money;
 
 class ShippingZoneRequest extends FormRequest
@@ -44,7 +45,7 @@ class ShippingZoneRequest extends FormRequest
      */
     public function rules(): array
     {
-        $money = 'regex:'.Money::PATTERN;
+        $money = 'regex:'.Money::pattern(Currency::base());
 
         return [
             'name' => ['required', 'string', 'max:255'],
@@ -122,10 +123,11 @@ class ShippingZoneRequest extends FormRequest
     public function rateAttributes(): array
     {
         $data = $this->validated();
+        $currency = Currency::base();
 
         return collect($data['rates'] ?? [])
-            ->map(function (array $rate): array {
-                $cents = fn ($value): ?int => filled($value) ? Money::toCents((string) $value) : null;
+            ->map(function (array $rate) use ($currency): array {
+                $cents = fn ($value): ?int => filled($value) ? Money::toCents((string) $value, $currency) : null;
 
                 return [
                     'id' => $rate['id'] ?? null,

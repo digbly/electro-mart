@@ -6,6 +6,7 @@ use Illuminate\Database\QueryException;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Support\Facades\Log;
+use InvalidArgumentException;
 use Modules\Ecommerce\Actions\ChangeOrderStatus;
 use Modules\Ecommerce\Actions\MarkOrderPaid;
 use Modules\Ecommerce\Enums\OrderStatus;
@@ -15,6 +16,7 @@ use Modules\Ecommerce\Models\PaymentEvent;
 use Modules\Ecommerce\Models\PaymentMethod;
 use Modules\Ecommerce\Payments\Gateways\PayPal;
 use Modules\Ecommerce\Payments\Gateways\Stripe;
+use Modules\Ecommerce\Support\Money;
 use Throwable;
 
 /**
@@ -81,17 +83,27 @@ class WebhookController
 
                 if ($type === 'PAYMENT.CAPTURE.COMPLETED') {
                     $payment = $paypal->findPayment(data_get($resource, 'supplementary_data.related_ids.order_id'), $method);
+
+                    if (! $payment) {
+                        return;
+                    }
+
+                    $currency = strtoupper(trim((string) data_get($resource, 'amount.currency_code', '')));
                     $value = (string) data_get($resource, 'amount.value', '');
 
-                    if ($payment && preg_match('/^\d+(\.\d{1,2})?$/', $value)) {
-                        [$units, $cents] = array_pad(explode('.', $value), 2, '');
+                    try {
+                        $amount = Money::toCents($value, $currency);
+                    } catch (InvalidArgumentException $exception) {
+                        Log::warning('Payment capture amount could not be parsed.', [
+                            'order' => $payment->order->number,
+                            'value' => $value,
+                            'currency' => $currency,
+                        ]);
 
-                        $this->settle(
-                            $payment,
-                            (int) $units * 100 + (int) str_pad($cents, 2, '0'),
-                            (string) data_get($resource, 'amount.currency_code')
-                        );
+                        return;
                     }
+
+                    $this->settle($payment, $amount, $currency);
                 }
             });
     }

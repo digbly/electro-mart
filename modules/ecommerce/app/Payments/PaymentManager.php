@@ -12,6 +12,7 @@ use Modules\Ecommerce\Models\Order;
 use Modules\Ecommerce\Models\Payment;
 use Modules\Ecommerce\Models\PaymentMethod;
 use Modules\Ecommerce\Support\CommerceException;
+use Modules\Ecommerce\Support\Currency;
 use Throwable;
 
 class PaymentManager
@@ -38,27 +39,42 @@ class PaymentManager
      *
      * @return Collection<int, PaymentMethod>
      */
-    public function available(): Collection
+    public function available(?string $currency = null): Collection
     {
+        $currencyCode = $this->currencyCode($currency);
+
         return PaymentMethod::query()->active()->with('translations')->orderBy('position')->orderBy('created_at')->get()
-            ->filter(fn (PaymentMethod $method) => $this->isUsable($method))
+            ->filter(fn (PaymentMethod $method) => $this->isUsable($method, $currencyCode))
             ->values();
     }
 
-    public function findAvailable(string $id): PaymentMethod
+    public function findAvailable(string $id, ?string $currency = null): PaymentMethod
     {
         $method = PaymentMethod::query()->active()->with('translations')->find($id);
 
-        if (! $method || ! $this->isUsable($method)) {
+        if (! $method || ! $this->isUsable($method, $currency)) {
             throw CommerceException::make('payment_method_unavailable');
         }
 
         return $method;
     }
 
-    public function isUsable(PaymentMethod $method): bool
+    public function isUsable(PaymentMethod $method, ?string $currency = null): bool
     {
-        return isset($this->gateways[$method->driver]) && $this->gateways[$method->driver]->isConfigured($method);
+        $gateway = $this->gateways[$method->driver] ?? null;
+
+        return $gateway !== null
+            && $gateway->isConfigured($method)
+            && $gateway->supportsCurrency($this->currencyCode($currency));
+    }
+
+    protected function currencyCode(?string $currency): string
+    {
+        if ($currency === null || trim($currency) === '') {
+            return Currency::base();
+        }
+
+        return strtoupper(trim($currency));
     }
 
     public function get(string $key): PaymentGateway
@@ -130,7 +146,7 @@ class PaymentManager
             $method = $order->method;
 
             // A method that was switched off still serves the orders already using it.
-            if (! $method || ! $this->isUsable($method)) {
+            if (! $method || ! $this->isUsable($method, $order->currency)) {
                 throw CommerceException::make('payment_method_unavailable');
             }
 

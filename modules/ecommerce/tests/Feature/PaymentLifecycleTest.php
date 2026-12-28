@@ -201,7 +201,7 @@ class PaymentLifecycleTest extends TestCase
     {
         $this->assertSame('$1,000.00', Money::format(100000));
         $this->assertSame('€1,000.00', Money::format(100000, 'EUR'));
-        $this->assertSame('₫1,000.00', Money::format(100000, 'VND'));
+        $this->assertSame('₫100,000', Money::format(100000, 'VND'));
 
         config()->set('ecommerce.currency_symbols', ['XYZ' => '¤']);
         $this->assertSame('¤12.05', Money::format(1205, 'xyz'));

@@ -20,6 +20,8 @@ return [
         'related' => 'Sản phẩm liên quan', 'upsells' => 'Sản phẩm bán thêm',
         'meta_title' => 'Tiêu đề SEO', 'meta_description' => 'Mô tả SEO',
         'price_history' => 'Lịch sử giá', 'old_price' => 'Giá cũ', 'new_price' => 'Giá mới', 'changed_at' => 'Thời gian',
+        'prices' => 'Giá theo tiền tệ', 'price_currency' => 'Giá (:currency)', 'compare_at_price_currency' => 'Giá gạch (:currency)',
+        'auto_price' => 'Để trống để quy đổi tự động từ :base.',
     ],
     'categories' => ['title' => 'Danh mục sản phẩm', 'create' => 'Thêm danh mục', 'edit' => 'Sửa danh mục'],
     'coupons' => [
@@ -39,6 +41,11 @@ return [
     'settings' => [
         'title' => 'Cài đặt cửa hàng', 'expiry_hours' => 'Hủy đơn online chưa thanh toán sau (giờ)',
         'offline_expiry_hours' => 'Hủy đơn offline chưa thanh toán sau (giờ)', 'offline_expiry_hint' => 'Đặt 0 để tắt tự động hủy với đơn COD và chuyển khoản.',
+        'base_currency' => 'Tiền tệ gốc', 'base_currency_hint' => 'Mọi giá lưu trong hệ thống tính theo tiền tệ gốc. Chỉ đổi được khi chưa có dữ liệu sản phẩm hoặc bán hàng.',
+        'currencies' => 'Tiền tệ', 'currency_rate' => 'Tỷ giá (1 :base = ? :currency)', 'currency_active' => 'Bật',
+        'currency_rate_hint' => 'Nhập số đơn vị tiền tệ này tương ứng với 1 :base. Tiền tệ được bật phải có tỷ giá lớn hơn 0.',
+        'base_currency_locked' => 'Chỉ đổi được tiền tệ gốc khi chưa có sản phẩm, mã giảm giá, bảng phí vận chuyển hoặc đơn hàng.',
+        'currency_rate_required' => 'Tiền tệ :currency được bật phải có tỷ giá lớn hơn 0.',
     ],
     'shipping' => [
         'title' => 'Vùng vận chuyển', 'create' => 'Thêm vùng vận chuyển', 'edit' => 'Sửa vùng vận chuyển',
@@ -67,6 +74,7 @@ return [
         'revenue_paid' => 'Doanh thu đã thanh toán', 'paid_orders_count' => 'Đơn đã thanh toán', 'average_order_value' => 'Giá trị đơn trung bình',
         'orders_count' => 'Đơn theo trạng thái', 'payment_counts' => 'Đơn theo trạng thái thanh toán',
         'top_products' => 'Sản phẩm bán chạy', 'daily_revenue' => 'Doanh thu theo ngày', 'date' => 'Ngày', 'revenue' => 'Doanh thu',
+        'base_currency' => 'Số tiền hiển thị theo tiền tệ gốc (:currency).',
     ],
     'fields' => [
         'driver' => 'Loại thanh toán',
@@ -76,7 +84,8 @@ return [
         'code' => 'Mã', 'type' => 'Loại', 'value' => 'Giá trị', 'discount' => 'Giảm giá', 'used' => 'Đã dùng', 'min_subtotal' => 'Đơn tối thiểu', 'max_discount' => 'Giảm tối đa',
         'usage_limit' => 'Tổng lượt dùng', 'per_user_limit' => 'Lượt dùng mỗi khách', 'starts_at' => 'Bắt đầu', 'expires_at' => 'Hết hạn',
         'order' => 'Đơn hàng', 'customer' => 'Khách hàng', 'total' => 'Tổng tiền', 'subtotal' => 'Tạm tính', 'payment_status' => 'Thanh toán', 'payment_method' => 'Phương thức thanh toán',
-        'coupon' => 'Mã giảm giá', 'phone' => 'Điện thoại', 'address' => 'Địa chỉ', 'note' => 'Ghi chú',
+        'coupon' => 'Mã giảm giá', 'phone' => 'Điện thoại', 'address' => 'Địa chỉ', 'note' => 'Ghi chú', 'currency' => 'Tiền tệ',
+        'base_total' => 'Tổng tiền gốc', 'exchange_rate' => 'Tỷ giá',
     ],
     'product_status' => ['draft' => 'Nháp', 'published' => 'Đã đăng'],
     'coupon_type' => ['percent' => 'Phần trăm', 'fixed' => 'Số tiền cố định'],
@@ -96,5 +105,9 @@ return [
         'payment_method_unavailable' => 'Phương thức thanh toán không khả dụng.', 'order_not_payable' => 'Đơn hàng này không thể thanh toán.', 'gateway_error' => 'Cổng thanh toán từ chối yêu cầu.',
         'status_transition' => 'Không được phép thay đổi đơn hàng như vậy.',
         'shipping_unavailable' => 'Phương thức vận chuyển đã chọn không khả dụng.',
+        'currency_unavailable' => 'Tiền tệ này không khả dụng.',
+        'currency_invalid' => 'Tiền tệ này không được hỗ trợ.',
+        'price_compare_currency' => 'Nhập giá cho :currency trước khi đặt giá gạch.',
+        'base_currency_locked' => 'Chỉ đổi được tiền tệ gốc khi chưa có sản phẩm, mã giảm giá, bảng phí vận chuyển hoặc đơn hàng.',
     ],
 ];

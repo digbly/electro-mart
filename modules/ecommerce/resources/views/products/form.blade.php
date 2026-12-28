@@ -11,7 +11,7 @@
     <form
         method="POST"
         action="{{ $product->exists ? route('admin.ecommerce.products.update', $product) : route('admin.ecommerce.products.store') }}"
-        x-data="ecommerceProductForm(@js(['matrix' => $matrix, 'images' => $images, 'locales' => $locales]))"
+        x-data="ecommerceProductForm(@js(['matrix' => $matrix, 'images' => $images, 'locales' => $locales, 'currencies' => $currencies]))"
         x-on:submit="$refs.matrix.value = payload()"
         class="space-y-6"
         novalidate
@@ -125,19 +125,37 @@
                 </div>
             </template>
 
+            @if (count($currencies) > 0)
+                <div class="rounded-xl border border-slate-200 bg-slate-50/80 px-4 py-3 text-sm dark:border-white/[0.08] dark:bg-slate-900/60">
+                    <p class="font-medium text-slate-900 dark:text-white">{{ __('ecommerce.products.prices') }}</p>
+                    <p class="mt-1 text-slate-500 dark:text-slate-400">
+                        {{ __('ecommerce.products.auto_price', ['base' => $baseCurrency, 'currency' => implode(', ', $currencies)]) }}
+                    </p>
+                    <div class="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-xs text-slate-500 dark:text-slate-400">
+                        @foreach ($currencies as $code)
+                            <span>{{ __('ecommerce.products.price_currency', ['currency' => $code]) }} / {{ __('ecommerce.products.compare_at_price_currency', ['currency' => $code]) }}</span>
+                        @endforeach
+                    </div>
+                </div>
+            @endif
+
             <div class="flex flex-wrap gap-3">
                 <x-ui.button variant="outline" icon="plus" x-show="options.length < 3" x-on:click="options.push(option({}))">{{ __('ecommerce.products.add_option') }}</x-ui.button>
                 <x-ui.button variant="secondary" icon="refresh-cw" x-on:click="generate()">{{ __('ecommerce.products.generate') }}</x-ui.button>
             </div>
 
             <div class="overflow-x-auto">
-                <table class="w-full text-left text-sm" style="min-width: 48rem">
+                <table class="w-full text-left text-sm" style="min-width: {{ 48 + count($currencies) * 12 }}rem">
                     <thead class="text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">
                         <tr>
                             <th class="px-4 py-3">{{ __('ecommerce.fields.variant') }}</th>
                             <th class="px-4 py-3">SKU</th>
-                            <th class="px-4 py-3">{{ __('ecommerce.fields.price') }} (USD)</th>
-                            <th class="px-4 py-3">{{ __('ecommerce.fields.compare_at_price') }}</th>
+                            <th class="px-4 py-3">{{ __('ecommerce.fields.price') }} ({{ $baseCurrency }})</th>
+                            <th class="px-4 py-3">{{ __('ecommerce.fields.compare_at_price') }} ({{ $baseCurrency }})</th>
+                            @foreach ($currencies as $code)
+                                <th class="px-4 py-3">{{ __('ecommerce.products.price_currency', ['currency' => $code]) }}</th>
+                                <th class="px-4 py-3">{{ __('ecommerce.products.compare_at_price_currency', ['currency' => $code]) }}</th>
+                            @endforeach
                             <th class="px-4 py-3">{{ __('ecommerce.fields.stock') }}</th>
                             <th class="px-4 py-3">{{ __('ecommerce.fields.active') }}</th>
                         </tr>
@@ -147,8 +165,36 @@
                             <tr>
                                 <td class="px-4 py-3 font-medium" x-text="variant.values.join(' / ') || @js(__('ecommerce.products.default_variant'))"></td>
                                 <td class="px-4 py-3"><input type="text" x-model="variant.sku" class="{{ $field }}"></td>
-                                <td class="px-4 py-3"><input type="text" inputmode="decimal" x-model="variant.price" class="{{ $field }}"></td>
-                                <td class="px-4 py-3"><input type="text" inputmode="decimal" x-model="variant.compare_at_price" class="{{ $field }}"></td>
+                                <td class="px-4 py-3"><input type="text" inputmode="decimal" x-model="variant.price" placeholder="{{ __('ecommerce.fields.price') }} ({{ $baseCurrency }})" aria-label="{{ __('ecommerce.fields.price') }} ({{ $baseCurrency }})" class="{{ $field }}"></td>
+                                <td class="px-4 py-3"><input type="text" inputmode="decimal" x-model="variant.compare_at_price" placeholder="{{ __('ecommerce.fields.compare_at_price') }} ({{ $baseCurrency }})" aria-label="{{ __('ecommerce.fields.compare_at_price') }} ({{ $baseCurrency }})" class="{{ $field }}"></td>
+                                @foreach ($currencies as $code)
+                                    @php
+                                        $decimals = \Modules\Ecommerce\Support\Currency::decimals($code);
+                                        $decimalHint = $decimals > 0 ? ', 0.'.str_repeat('0', $decimals) : '';
+                                    @endphp
+                                    <td class="px-4 py-3">
+                                        <input
+                                            type="text"
+                                            inputmode="decimal"
+                                            x-model="variant.prices[@js($code)].price"
+                                            placeholder="{{ __('ecommerce.fields.price') }} ({{ $code.$decimalHint }})"
+                                            aria-label="{{ __('ecommerce.products.price_currency', ['currency' => $code]) }}"
+                                            title="{{ __('ecommerce.products.auto_price', ['base' => $baseCurrency, 'currency' => $code]) }}"
+                                            class="{{ $field }}"
+                                        >
+                                    </td>
+                                    <td class="px-4 py-3">
+                                        <input
+                                            type="text"
+                                            inputmode="decimal"
+                                            x-model="variant.prices[@js($code)].compare_at_price"
+                                            placeholder="{{ __('ecommerce.fields.compare_at_price') }} ({{ $code.$decimalHint }})"
+                                            aria-label="{{ __('ecommerce.products.compare_at_price_currency', ['currency' => $code]) }}"
+                                            title="{{ __('ecommerce.products.auto_price', ['base' => $baseCurrency, 'currency' => $code]) }}"
+                                            class="{{ $field }}"
+                                        >
+                                    </td>
+                                @endforeach
                                 <td class="px-4 py-3"><input type="number" min="0" x-model="variant.stock" class="{{ $field }}"></td>
                                 <td class="px-4 py-3"><input type="checkbox" x-model="variant.is_active"></td>
                             </tr>
@@ -166,6 +212,7 @@
                         <thead class="text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">
                             <tr>
                                 <th class="px-4 py-3">{{ __('ecommerce.fields.variant') }}</th>
+                                <th class="px-4 py-3">{{ __('ecommerce.fields.currency') }}</th>
                                 <th class="px-4 py-3">{{ __('ecommerce.products.old_price') }}</th>
                                 <th class="px-4 py-3">{{ __('ecommerce.products.new_price') }}</th>
                                 <th class="px-4 py-3">{{ __('ecommerce.products.changed_at') }}</th>
@@ -173,12 +220,16 @@
                         </thead>
                         <tbody class="divide-y divide-slate-100 dark:divide-white/[0.06]">
                             @foreach ($priceHistory as $entry)
+                                @php
+                                    $entryCurrency = $entry->currency ?: \Modules\Ecommerce\Support\Currency::base();
+                                @endphp
                                 <tr>
                                     <td class="px-4 py-3">
                                         {{ $entry->variant?->sku ?: ($entry->variant?->options ? implode(' / ', $entry->variant->options) : '—') }}
                                     </td>
-                                    <td class="px-4 py-3">{{ $entry->old_price !== null ? \Modules\Ecommerce\Support\Money::format($entry->old_price) : '—' }}</td>
-                                    <td class="px-4 py-3">{{ \Modules\Ecommerce\Support\Money::format($entry->new_price) }}</td>
+                                    <td class="px-4 py-3">{{ $entryCurrency }}</td>
+                                    <td class="px-4 py-3">{{ $entry->old_price !== null ? \Modules\Ecommerce\Support\Money::format($entry->old_price, $entryCurrency) : '—' }}</td>
+                                    <td class="px-4 py-3">{{ \Modules\Ecommerce\Support\Money::format($entry->new_price, $entryCurrency) }}</td>
                                     <td class="px-4 py-3">{{ $entry->created_at?->format('Y-m-d H:i') }}</td>
                                 </tr>
                             @endforeach
@@ -197,12 +248,38 @@
     <script>
         window.ecommerceProductForm = function (config) {
             var sequence = 0;
+            var currencies = config.currencies || [];
+
+            function normalizePrices(source) {
+                var prices = {};
+
+                Object.keys(source || {}).forEach(function (code) {
+                    var entry = source[code] || {};
+                    prices[code] = {
+                        price: entry.price !== undefined && entry.price !== null ? String(entry.price) : '',
+                        compare_at_price: entry.compare_at_price !== undefined && entry.compare_at_price !== null ? String(entry.compare_at_price) : ''
+                    };
+                });
+
+                currencies.forEach(function (code) {
+                    if (!prices[code]) {
+                        prices[code] = { price: '', compare_at_price: '' };
+                    }
+                });
+
+                return prices;
+            }
 
             function row(data) {
-                return Object.assign(
-                    { key: ++sequence, id: null, values: [], sku: '', price: '', compare_at_price: '', stock: 0, original_stock: null, is_active: true },
-                    data
+                var source = data || {};
+                var result = Object.assign(
+                    { key: ++sequence, id: null, values: [], sku: '', price: '', compare_at_price: '', prices: {}, stock: 0, original_stock: null, is_active: true },
+                    source
                 );
+
+                result.prices = normalizePrices(source.prices);
+
+                return result;
             }
 
             function parse(text) {
@@ -256,13 +333,18 @@
                         });
                     }, [[]]);
                     var current = this.variants;
+                    var template = current[0];
 
                     this.variants = combinations.map(function (values) {
                         var match = current.find(function (variant) {
                             return JSON.stringify(variant.values) === JSON.stringify(values);
                         });
 
-                        return match || row({ values: values, price: current[0] ? current[0].price : '' });
+                        return match || row({
+                            values: values,
+                            price: template ? template.price : '',
+                            prices: template && template.prices ? template.prices : {}
+                        });
                     });
                 },
 
@@ -286,6 +368,7 @@
                         variants: this.variants.map(function (variant) {
                             var data = Object.assign({}, variant);
                             delete data.key;
+                            data.prices = normalizePrices(variant.prices);
 
                             return data;
                         }),

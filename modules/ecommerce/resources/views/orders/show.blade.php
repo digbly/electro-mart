@@ -3,7 +3,10 @@
 @section('content')
     @include('ecommerce::partials.header')
 
-    @php $money = fn (int $cents) => \Modules\Ecommerce\Support\Money::format($cents, $order->currency); @endphp
+    @php
+        $orderCurrency = $order->currency ?: \Modules\Ecommerce\Support\Currency::base();
+        $money = fn (int $cents) => \Modules\Ecommerce\Support\Money::format($cents, $orderCurrency);
+    @endphp
 
     @if (session('payment_link'))
         <div class="mb-6">
@@ -60,7 +63,10 @@
                         <p class="text-xs text-slate-500">{{ $taxLine->name }} ({{ number_format($taxLine->rate_basis_points / 100, 2) }}%): {{ $money($taxLine->amount) }}</p>
                     @endforeach
                 @endif
-                <p class="text-lg font-semibold">{{ __('ecommerce.fields.total') }}: {{ $money($order->total) }} {{ $order->currency }}</p>
+                <p class="text-lg font-semibold">{{ __('ecommerce.fields.total') }}: {{ $money($order->total) }} {{ $orderCurrency }}</p>
+                @if ($order->base_currency && strtoupper($order->base_currency) !== strtoupper($orderCurrency) && $order->base_total !== null)
+                    <p class="text-xs text-slate-500">{{ __('ecommerce.fields.base_total') }} ({{ __('ecommerce.fields.currency') }} {{ $order->base_currency }}): {{ \Modules\Ecommerce\Support\Money::format((int) $order->base_total, $order->base_currency) }}</p>
+                @endif
             </div>
         </x-ui.card>
 

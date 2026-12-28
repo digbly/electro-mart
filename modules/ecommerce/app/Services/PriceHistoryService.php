@@ -4,13 +4,15 @@ namespace Modules\Ecommerce\Services;
 
 use Modules\Ecommerce\Models\ProductPriceHistory;
 use Modules\Ecommerce\Models\Variant;
+use Modules\Ecommerce\Support\Currency;
 
 class PriceHistoryService
 {
-    public function record(Variant $variant, int $oldPrice, int $newPrice, ?string $userId = null): ProductPriceHistory
+    public function record(Variant $variant, ?int $oldPrice, int $newPrice, ?string $userId = null, ?string $currency = null): ProductPriceHistory
     {
         return ProductPriceHistory::query()->create([
             'variant_id' => $variant->getKey(),
+            'currency' => Currency::normalize($currency) ?? Currency::base(),
             'old_price' => $oldPrice,
             'new_price' => $newPrice,
             'changed_by' => $userId,
@@ -22,7 +24,7 @@ class PriceHistoryService
      *
      * @param  array<string, mixed>  $newAttributes  variant attributes, price in cents
      */
-    public function recordVariantChange(Variant $variant, array $newAttributes, ?string $userId = null): ?ProductPriceHistory
+    public function recordVariantChange(Variant $variant, array $newAttributes, ?string $userId = null, ?string $currency = null): ?ProductPriceHistory
     {
         if (! array_key_exists('price', $newAttributes)) {
             return null;
@@ -35,7 +37,7 @@ class PriceHistoryService
             return null;
         }
 
-        return $this->record($variant, $oldPrice, $newPrice, $userId);
+        return $this->record($variant, $oldPrice, $newPrice, $userId, $currency);
     }
 
     /**

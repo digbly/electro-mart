@@ -85,6 +85,11 @@ class EcommerceServiceProvider extends ModuleServiceProvider
             ->default('0')
             ->disableShowApi()
             ->add();
+
+        Setting::make('ecommerce_base_currency')
+            ->default(strtoupper((string) config('ecommerce.currency', 'USD')))
+            ->disableShowApi()
+            ->add();
     }
 
     protected function registerNavigation(): void

@@ -52,8 +52,8 @@ class StorefrontTest extends TestCase
             'product_id' => $product->id,
             'sku' => strtoupper($slug).'-1',
             'options' => [],
-            'price' => $price * 100,
-            'compare_at_price' => $compare ? $compare * 100 : null,
+            'price' => $price,
+            'compare_at_price' => $compare ? $compare : null,
             'stock' => $stock,
             'is_active' => true,
             'position' => 0,
@@ -98,7 +98,7 @@ class StorefrontTest extends TestCase
             'zone_id' => $zone->id,
             'name' => 'Standard',
             'type' => ShippingRate::TYPE_FLAT,
-            'price' => 30000 * 100,
+            'price' => 30000,
             'is_active' => true,
             'position' => 0,
         ]);
@@ -127,7 +127,7 @@ class StorefrontTest extends TestCase
             ->assertOk()
             ->assertViewIs('frontend.pages.catalog')
             ->assertSee('Sony Bravia sony-tv')
-            ->assertSee('19.000.000₫')
+            ->assertSee('₫19,000,000')
             ->assertDontSee('Hidden product');
 
         $this->get('/collections/'.$category->translations()->first()->slug)
@@ -182,13 +182,13 @@ class StorefrontTest extends TestCase
             ->assertOk()
             ->assertViewIs('frontend.pages.cart')
             ->assertSee('Sony Bravia sony-tv')
-            ->assertSee('38.000.000₫');
+            ->assertSee('₫38,000,000');
 
         $this->patch("/cart/items/{$variant->id}", ['quantity' => 1])->assertRedirect('/cart');
-        $this->get('/cart')->assertSee('19.000.000₫');
+        $this->get('/cart')->assertSee('₫19,000,000');
 
         $this->post('/cart/coupon', ['coupon_code' => 'SAVE10'])->assertRedirect();
-        $this->get('/cart')->assertSee('1.900.000₫');
+        $this->get('/cart')->assertSee('₫1,900,000');
 
         $this->delete("/cart/items/{$variant->id}")->assertRedirect('/cart');
         $this->delete('/cart/coupon')->assertRedirect();
@@ -222,7 +222,7 @@ class StorefrontTest extends TestCase
 
         $this->assertSame(Order::query()->count(), 1);
         $this->assertSame('Nguyen Van A', $order->customer_name);
-        $this->assertSame(19000000 * 100 + 30000 * 100, (int) $order->total);
+        $this->assertSame(19000000 + 30000, (int) $order->total);
         $this->assertSame(4, (int) $variant->fresh()->stock);
 
         $this->get('/orders/'.$order->number)
@@ -242,7 +242,7 @@ class StorefrontTest extends TestCase
             'code' => 'EGA15',
             'type' => Coupon::TYPE_PERCENT,
             'value' => 15,
-            'min_subtotal' => 500000 * 100,
+            'min_subtotal' => 500000,
             'is_active' => true,
         ]);
 
@@ -295,7 +295,7 @@ class StorefrontTest extends TestCase
             'product_id' => $product->id,
             'sku' => 'VI-TV',
             'options' => [],
-            'price' => 1000000 * 100,
+            'price' => 1000000,
             'stock' => 3,
             'is_active' => true,
         ]);

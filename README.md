@@ -101,11 +101,10 @@ app/
 │   └── FrontendServiceProvider.php  # Theme settings, customizer, menus, page blocks, widgets
 └── Support/                   # Presenters, catalog query, cart manager, price/media helpers
 
-config/
-└── ecommerce.php              # Storefront currency defaults (VND)
-
-database/seeders/
-└── ElectroMartDemoSeeder.php  # Bilingual demo store content
+database/
+├── migrations/                # Includes the default VND base currency setting migration
+└── seeders/
+    └── ElectroMartDemoSeeder.php  # Bilingual demo store content
 
 modules/ecommerce/             # digbly/ecommerce module (installed via module:install)
 
@@ -138,6 +137,15 @@ routes/web.php                 # Locale-aware storefront routes
 1. Register the block in `app/Providers/FrontendServiceProvider.php` with a `view` and optional `data` resolver.
 2. Create its Blade view in `resources/views/frontend/components/blocks/`.
 3. Add any new strings to both `en` and `vi` translation files and extend `ElectroMartDemoSeeder` if the block belongs in the demo homepage.
+
+## Currency
+
+The template uses the ecommerce module's multi-currency system (module v1.1.0):
+
+- The shop's base currency is set to **VND** by default through the `ecommerce_base_currency` setting (seeded by migration and `ElectroMartDemoSeeder`).
+- VND has zero decimal places, so prices are stored as whole đồng minor units and formatted through the module's `Currency` and `Money` helpers (e.g. `₫19,290,000`).
+- Admins can configure additional active currencies, exchange rates and the base currency under **Shop → Settings** before catalogue or order data exists.
+- Cart totals, coupons, shipping rates, payment methods and order snapshots all follow the module's currency rules.
 
 ## Testing
 

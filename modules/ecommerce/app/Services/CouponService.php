@@ -8,6 +8,7 @@ use Modules\Ecommerce\Models\CouponUsage;
 use Modules\Ecommerce\Models\Order;
 use Modules\Ecommerce\Models\Variant;
 use Modules\Ecommerce\Support\CommerceException;
+use Modules\Ecommerce\Support\Currency;
 use Modules\Ecommerce\Support\Money;
 
 class CouponService
@@ -24,8 +25,10 @@ class CouponService
      * @param  array<int, array{variant_id?: string, product_id?: ?string, category_ids?: array<int, string>, unit_price?: int, quantity?: int}>|null  $lines
      * @return array{0: Coupon, 1: int}
      */
-    public function resolve(string $code, int $subtotal, ?string $userId, bool $lock = false, ?array $lines = null): array
+    public function resolve(string $code, int $subtotal, ?string $userId, bool $lock = false, ?array $lines = null, ?string $currency = null): array
     {
+        $currencyCode = $this->currencyCode($currency);
+
         $coupon = Coupon::query()
             ->where('code', mb_strtoupper(trim($code)))
             ->when($lock, fn ($query) => $query->lockForUpdate())
@@ -47,29 +50,33 @@ class CouponService
             throw CommerceException::make('coupon_invalid');
         }
 
-        if ($base < $coupon->min_subtotal) {
-            throw CommerceException::make('coupon_min_subtotal', ['amount' => Money::format($coupon->min_subtotal)]);
+        $minSubtotal = Currency::convertFromBase((int) $coupon->min_subtotal, $currencyCode);
+
+        if ($base < $minSubtotal) {
+            throw CommerceException::make('coupon_min_subtotal', ['amount' => Money::format($minSubtotal, $currencyCode)]);
         }
 
         if ($coupon->per_user_limit !== null && $userId !== null && $this->userUsageCount($coupon, $userId) >= $coupon->per_user_limit) {
             throw CommerceException::make('coupon_user_limit');
         }
 
-        return [$coupon, $this->discount($coupon, $base)];
+        return [$coupon, $this->discount($coupon, $base, $currencyCode)];
     }
 
-    public function discount(Coupon $coupon, int $subtotal): int
+    public function discount(Coupon $coupon, int $subtotal, ?string $currency = null): int
     {
         if ($coupon->free_shipping) {
             return 0;
         }
 
+        $currencyCode = $this->currencyCode($currency);
+
         $discount = $coupon->type === Coupon::TYPE_PERCENT
             ? intdiv($subtotal * $coupon->value, 100)
-            : $coupon->value;
+            : Currency::convertFromBase((int) $coupon->value, $currencyCode);
 
         if ($coupon->max_discount !== null) {
-            $discount = min($discount, $coupon->max_discount);
+            $discount = min($discount, Currency::convertFromBase((int) $coupon->max_discount, $currencyCode));
         }
 
         return min($discount, $subtotal);
@@ -81,8 +88,10 @@ class CouponService
      * @param  array<int, array<string, mixed>>  $lines
      * @return list<Coupon>
      */
-    public function autoCoupons(?string $userId, int $subtotal, array $lines): array
+    public function autoCoupons(?string $userId, int $subtotal, array $lines, ?string $currency = null): array
     {
+        $currencyCode = $this->currencyCode($currency);
+
         $coupons = Coupon::query()
             ->where('auto_apply', true)
             ->orderBy('created_at')
@@ -109,8 +118,9 @@ class CouponService
             }
 
             $base = $this->applicableSubtotal($coupon, $subtotal, $lines);
+            $minSubtotal = Currency::convertFromBase((int) $coupon->min_subtotal, $currencyCode);
 
-            if ($base === null || $base < $coupon->min_subtotal) {
+            if ($base === null || $base < $minSubtotal) {
                 continue;
             }
 
@@ -144,6 +154,15 @@ class CouponService
         if ($coupon->expires_at?->isPast()) {
             throw CommerceException::make('coupon_expired');
         }
+    }
+
+    protected function currencyCode(?string $currency): string
+    {
+        if ($currency === null || trim($currency) === '') {
+            return Currency::base();
+        }
+
+        return Currency::assertActive($currency);
     }
 
     protected function userUsageCount(Coupon $coupon, string $userId): int

@@ -4,7 +4,7 @@
     @include('ecommerce::partials.header')
 
     @php
-        $currency = (string) config('ecommerce.currency', 'USD');
+        $currency = \Modules\Ecommerce\Support\Currency::base();
         $money = fn (int $cents) => \Modules\Ecommerce\Support\Money::format($cents, $currency);
     @endphp
 
@@ -33,7 +33,8 @@
         </x-ui.card>
     </div>
 
-    <p class="mb-6 text-xs text-slate-500">{{ __('ecommerce.reports.range') }}: {{ $summary['from'] }} &rarr; {{ $summary['to'] }}</p>
+    <p class="mb-2 text-xs text-slate-500">{{ __('ecommerce.reports.range') }}: {{ $summary['from'] }} &rarr; {{ $summary['to'] }}</p>
+    <p class="mb-6 text-xs text-slate-500">{{ __('ecommerce.reports.base_currency', ['currency' => $currency]) }}</p>
 
     <div class="mb-6 grid gap-6 lg:grid-cols-2">
         <x-ui.card class="overflow-hidden">

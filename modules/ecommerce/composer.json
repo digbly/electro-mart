@@ -14,10 +14,16 @@
         "laravel/framework": "^12.0",
         "nwidart/laravel-modules": "^12.0"
     },
+    "require-dev": {
+        "orchestra/testbench": "^10.0",
+        "phpunit/phpunit": "^11.5.50"
+    },
     "extra": {
         "laravel": {
             "providers": [],
-            "aliases": {}
+            "aliases": {
+
+            }
         }
     },
     "autoload": {

@@ -4,7 +4,8 @@
     @include('ecommerce::partials.header')
 
     @php
-        $money = fn (?int $cents) => \Modules\Ecommerce\Support\Money::toDecimal($cents);
+        $baseCurrency = \Modules\Ecommerce\Support\Currency::base();
+        $money = fn (?int $cents) => \Modules\Ecommerce\Support\Money::toDecimal($cents, $baseCurrency);
         $value = $coupon->value === null ? '' : ($coupon->type === 'percent' ? $coupon->value : $money($coupon->value));
         $selectedProducts = session()->hasOldInput() ? (array) old('products', []) : ($coupon->exists ? $coupon->products->pluck('id')->all() : []);
         $selectedCategories = session()->hasOldInput() ? (array) old('categories', []) : ($coupon->exists ? $coupon->categories->pluck('id')->all() : []);
@@ -27,9 +28,9 @@
                     @endforeach
                 </x-ui.select>
 
-                <x-ui.input name="value" :label="__('ecommerce.fields.value')" :value="$value" inputmode="decimal" />
-                <x-ui.input name="min_subtotal" :label="__('ecommerce.fields.min_subtotal')" :value="$coupon->min_subtotal ? $money($coupon->min_subtotal) : ''" inputmode="decimal" />
-                <x-ui.input name="max_discount" :label="__('ecommerce.fields.max_discount')" :value="$money($coupon->max_discount)" inputmode="decimal" />
+                <x-ui.input name="value" :label="__('ecommerce.fields.value')" :value="$value" inputmode="decimal" :hint="__('ecommerce.fields.currency').': '.$baseCurrency" />
+                <x-ui.input name="min_subtotal" :label="__('ecommerce.fields.min_subtotal')" :value="$coupon->min_subtotal ? $money($coupon->min_subtotal) : ''" inputmode="decimal" :hint="__('ecommerce.fields.currency').': '.$baseCurrency" />
+                <x-ui.input name="max_discount" :label="__('ecommerce.fields.max_discount')" :value="$money($coupon->max_discount)" inputmode="decimal" :hint="__('ecommerce.fields.currency').': '.$baseCurrency" />
                 <x-ui.input name="usage_limit" type="number" min="1" :label="__('ecommerce.fields.usage_limit')" :value="$coupon->usage_limit" />
                 <x-ui.input name="per_user_limit" type="number" min="1" :label="__('ecommerce.fields.per_user_limit')" :value="$coupon->per_user_limit" />
                 <x-ui.input name="starts_at" type="datetime-local" :label="__('ecommerce.fields.starts_at')" :value="$coupon->starts_at?->format('Y-m-d\TH:i')" />

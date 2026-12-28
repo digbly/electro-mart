@@ -17,6 +17,7 @@ class Order extends Model
 
     protected $fillable = [
         'number', 'user_id', 'guest_token', 'status', 'payment_status', 'payment_method_id', 'payment_method', 'payment_method_name', 'currency',
+        'base_currency', 'exchange_rate', 'base_subtotal', 'base_discount', 'base_shipping_total', 'base_tax_total', 'base_total',
         'subtotal', 'discount', 'total', 'coupon_id', 'coupon_code', 'customer_name',
         'customer_email', 'customer_phone', 'customer_address', 'note', 'paid_at', 'cancelled_at',
         'shipping_zone_id', 'shipping_rate_id', 'shipping_method', 'shipping_total',
@@ -31,6 +32,12 @@ class Order extends Model
         'total' => 'integer',
         'shipping_total' => 'integer',
         'tax_total' => 'integer',
+        'exchange_rate' => 'decimal:8',
+        'base_subtotal' => 'integer',
+        'base_discount' => 'integer',
+        'base_shipping_total' => 'integer',
+        'base_tax_total' => 'integer',
+        'base_total' => 'integer',
         'paid_at' => 'datetime',
         'cancelled_at' => 'datetime',
     ];

@@ -5,6 +5,7 @@ namespace Modules\Ecommerce\Http\Requests;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 use Modules\Ecommerce\Models\Coupon;
+use Modules\Ecommerce\Support\Currency;
 use Modules\Ecommerce\Support\Money;
 
 class CouponRequest extends FormRequest
@@ -42,7 +43,8 @@ class CouponRequest extends FormRequest
      */
     public function rules(): array
     {
-        $money = 'regex:'.Money::PATTERN;
+        $currency = Currency::base();
+        $money = 'regex:'.Money::pattern($currency);
         $percent = $this->input('type') === Coupon::TYPE_PERCENT;
 
         return [
@@ -73,12 +75,13 @@ class CouponRequest extends FormRequest
     public function attributesForModel(): array
     {
         $data = $this->validated();
-        $cents = fn (?string $value): ?int => filled($value) ? Money::toCents($value) : null;
+        $currency = Currency::base();
+        $cents = fn (?string $value): ?int => filled($value) ? Money::toCents($value, $currency) : null;
 
         return [
             'code' => $data['code'],
             'type' => $data['type'],
-            'value' => $data['type'] === Coupon::TYPE_PERCENT ? (int) $data['value'] : Money::toCents($data['value']),
+            'value' => $data['type'] === Coupon::TYPE_PERCENT ? (int) $data['value'] : Money::toCents($data['value'], $currency),
             'min_subtotal' => $cents($data['min_subtotal'] ?? null) ?? 0,
             'max_discount' => $cents($data['max_discount'] ?? null),
             'usage_limit' => $data['usage_limit'] ?? null,

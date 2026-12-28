@@ -12,6 +12,7 @@ use Modules\Ecommerce\Models\Order;
 use Modules\Ecommerce\Payments\PaymentManager;
 use Modules\Ecommerce\Services\ShippingService;
 use Modules\Ecommerce\Support\CommerceException;
+use Modules\Ecommerce\Support\Currency;
 
 class CheckoutController extends FrontendController
 {
@@ -30,12 +31,15 @@ class CheckoutController extends FrontendController
                 ->with('warning', __('frontend.cart_empty_checkout'));
         }
 
+        $currency = $summary['currency'] ?? Currency::base();
+
         return $this->render('frontend.pages.checkout', [
             'heading' => __('frontend.checkout_title'),
             'cartSummary' => $summary,
-            'paymentMethods' => $this->paymentMethods(),
-            'shippingRates' => $this->shippingRates($summary),
+            'paymentMethods' => $this->paymentMethods($currency),
+            'shippingRates' => $this->shippingRates($summary, $currency),
             'defaultCountry' => 'VN',
+            'currency' => $currency,
         ]);
     }
 
@@ -121,60 +125,71 @@ class CheckoutController extends FrontendController
 
         return $this->render('frontend.pages.order-success', [
             'heading' => __('frontend.order_success'),
-            'order' => [
-                'id' => $order->getKey(),
-                'number' => $order->number,
-                'status' => $order->status->value,
-                'status_label' => $order->status->label(),
-                'payment_status' => $order->payment_status->value,
-                'payment_status_label' => $order->payment_status->label(),
-                'payment_method_name' => $order->payment_method_name ?: $order->paymentLabel(),
-                'paid_at' => $order->paid_at?->toIso8601String(),
-                'created_at' => $order->created_at?->toIso8601String(),
-                'customer_name' => $order->customer_name,
-                'customer_email' => $order->customer_email,
-                'customer_phone' => $order->customer_phone,
-                'customer_address' => $order->customer_address,
-                'note' => $order->note,
-                'shipping_method' => $order->shipping_method,
-                'subtotal' => (int) $order->subtotal,
-                'subtotal_formatted' => Price::format((int) $order->subtotal),
-                'discount' => (int) $order->discount,
-                'discount_formatted' => Price::format((int) $order->discount),
-                'shipping_total' => (int) $order->shipping_total,
-                'shipping_total_formatted' => Price::format((int) $order->shipping_total),
-                'tax_total' => (int) $order->tax_total,
-                'tax_total_formatted' => Price::format((int) $order->tax_total),
-                'total' => (int) $order->total,
-                'total_formatted' => Price::format((int) $order->total),
-                'coupon_code' => $order->coupon_code,
-                'items' => $order->items->map(fn ($item) => [
-                    'name' => $item->product_name,
-                    'variant_label' => $item->variant_label,
-                    'sku' => $item->sku,
-                    'quantity' => (int) $item->quantity,
-                    'unit_price' => (int) $item->unit_price,
-                    'unit_price_formatted' => Price::format((int) $item->unit_price),
-                    'total' => (int) $item->total,
-                    'total_formatted' => Price::format((int) $item->total),
-                ])->values()->all(),
-                'tax_lines' => $order->taxLines->map(fn ($line) => [
-                    'name' => $line->name,
-                    'amount_formatted' => Price::format((int) $line->amount),
-                    'rate' => number_format($line->rate_basis_points / 100, 2),
-                ])->values()->all(),
-                'is_pending' => $order->status === OrderStatus::Pending,
-            ],
+            'order' => $this->presentOrder($order),
             'instructions' => $instructions,
         ]);
     }
 
     /**
+     * @return array<string, mixed>
+     */
+    protected function presentOrder(Order $order): array
+    {
+        $currency = $order->currency ?: Currency::base();
+
+        return [
+            'id' => $order->getKey(),
+            'number' => $order->number,
+            'status' => $order->status->value,
+            'status_label' => $order->status->label(),
+            'payment_status' => $order->payment_status->value,
+            'payment_status_label' => $order->payment_status->label(),
+            'payment_method_name' => $order->payment_method_name ?: $order->paymentLabel(),
+            'paid_at' => $order->paid_at?->toIso8601String(),
+            'created_at' => $order->created_at?->toIso8601String(),
+            'customer_name' => $order->customer_name,
+            'customer_email' => $order->customer_email,
+            'customer_phone' => $order->customer_phone,
+            'customer_address' => $order->customer_address,
+            'note' => $order->note,
+            'shipping_method' => $order->shipping_method,
+            'currency' => $currency,
+            'subtotal' => (int) $order->subtotal,
+            'subtotal_formatted' => Price::format((int) $order->subtotal, $currency),
+            'discount' => (int) $order->discount,
+            'discount_formatted' => Price::format((int) $order->discount, $currency),
+            'shipping_total' => (int) $order->shipping_total,
+            'shipping_total_formatted' => Price::format((int) $order->shipping_total, $currency),
+            'tax_total' => (int) $order->tax_total,
+            'tax_total_formatted' => Price::format((int) $order->tax_total, $currency),
+            'total' => (int) $order->total,
+            'total_formatted' => Price::format((int) $order->total, $currency),
+            'coupon_code' => $order->coupon_code,
+            'items' => $order->items->map(fn ($item) => [
+                'name' => $item->product_name,
+                'variant_label' => $item->variant_label,
+                'sku' => $item->sku,
+                'quantity' => (int) $item->quantity,
+                'unit_price' => (int) $item->unit_price,
+                'unit_price_formatted' => Price::format((int) $item->unit_price, $currency),
+                'total' => (int) $item->total,
+                'total_formatted' => Price::format((int) $item->total, $currency),
+            ])->values()->all(),
+            'tax_lines' => $order->taxLines->map(fn ($line) => [
+                'name' => $line->name,
+                'amount_formatted' => Price::format((int) $line->amount, $currency),
+                'rate' => number_format($line->rate_basis_points / 100, 2),
+            ])->values()->all(),
+            'is_pending' => $order->status === OrderStatus::Pending,
+        ];
+    }
+
+    /**
      * @return array<int, array{id: string, name: string, driver: string, instructions: ?string}>
      */
-    protected function paymentMethods(): array
+    protected function paymentMethods(?string $currency = null): array
     {
-        return $this->payments->available()
+        return $this->payments->available($currency)
             ->map(fn ($method) => [
                 'id' => $method->getKey(),
                 'name' => $method->displayName(),
@@ -189,18 +204,23 @@ class CheckoutController extends FrontendController
      * @param  array<string, mixed>  $summary
      * @return array<int, array{id: string, name: string, type: string, amount: int, amount_formatted: string}>
      */
-    protected function shippingRates(array $summary): array
+    protected function shippingRates(array $summary, ?string $currency = null): array
     {
+        $currency ??= $summary['currency'] ?? Currency::base();
         $quantity = max(1, (int) ($summary['count'] ?? 1));
 
-        return $this->shipping->ratesFor('VN', null, (int) ($summary['subtotal'] ?? 0), $quantity)
-            ->map(fn ($rate) => [
-                'id' => $rate->getKey(),
-                'name' => $rate->name,
-                'type' => $rate->type,
-                'amount' => $this->shipping->amountFor($rate, $quantity),
-                'amount_formatted' => Price::format($this->shipping->amountFor($rate, $quantity)),
-            ])
+        return $this->shipping->ratesFor('VN', null, (int) ($summary['subtotal'] ?? 0), $quantity, $currency)
+            ->map(function ($rate) use ($quantity, $currency): array {
+                $amount = $this->shipping->amountFor($rate, $quantity, $currency);
+
+                return [
+                    'id' => $rate->getKey(),
+                    'name' => $rate->name,
+                    'type' => $rate->type,
+                    'amount' => $amount,
+                    'amount_formatted' => Price::format($amount, $currency),
+                ];
+            })
             ->values()
             ->all();
     }

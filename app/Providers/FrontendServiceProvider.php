@@ -38,30 +38,11 @@ class FrontendServiceProvider extends ServiceProvider
 {
     public function register(): void
     {
-        // The storefront uses Vietnamese đồng throughout the catalogue.
-        config([
-            'ecommerce.currency' => 'VND',
-            'ecommerce.currency_symbols' => array_merge(
-                (array) config('ecommerce.currency_symbols', []),
-                ['VND' => '₫']
-            ),
-        ]);
+        //
     }
 
     public function boot(): void
     {
-        config(['ecommerce.currency' => 'VND']);
-
-        $this->app->booted(function (): void {
-            config([
-                'ecommerce.currency' => 'VND',
-                'ecommerce.currency_symbols' => array_merge(
-                    (array) config('ecommerce.currency_symbols', []),
-                    ['VND' => '₫']
-                ),
-            ]);
-        });
-
         $this->registerSidebars();
         $this->registerWidgets();
         $this->registerNavLocations();

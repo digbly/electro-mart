@@ -6,6 +6,7 @@ use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Mail;
 use Modules\Ecommerce\Mail\OrderNotification;
 use Modules\Ecommerce\Models\Order;
+use Modules\Ecommerce\Support\Currency;
 use Modules\Ecommerce\Support\Money;
 use Throwable;
 
@@ -89,8 +90,8 @@ class OrderNotifier
 
     protected function formatTotal(Order $order): string
     {
-        $currency = $order->currency ?: config('ecommerce.currency', 'USD');
+        $currency = $order->currency ?: Currency::base();
 
-        return $currency.' '.Money::toDecimal((int) $order->total);
+        return $currency.' '.Money::toDecimal((int) $order->total, $currency);
     }
 }

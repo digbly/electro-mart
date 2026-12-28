@@ -29,5 +29,8 @@ interface PaymentGateway
     /** Online gateways leave unpaid orders that expire and release their stock. */
     public function isOnline(): bool;
 
+    /** Whether the gateway can charge orders in the given presentment currency. */
+    public function supportsCurrency(string $currency): bool;
+
     public function initiate(Order $order, PaymentMethod $method, string $returnUrl, string $cancelUrl): PaymentIntent;
 }

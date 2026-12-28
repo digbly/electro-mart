@@ -60,6 +60,7 @@ class ElectroMartDemoSeeder extends Seeder
         Setting::set('sitename', 'Electro Mart');
         Setting::set('multiple_language', 'prefix');
         Setting::set('language', 'en');
+        Setting::set('ecommerce_base_currency', 'VND');
 
         $this->translatedSetting('en', 'title', 'Electro Mart');
         $this->translatedSetting('en', 'description', 'Shop TVs, audio, fridges, laundry, air care, kitchen appliances, mobile gadgets and personal care products at Electro Mart.');
@@ -857,8 +858,8 @@ class ElectroMartDemoSeeder extends Seeder
                     $product,
                     'EM-'.strtoupper($slug).'-'.$variant['suffix'],
                     $variant['options'],
-                    (int) $variant['price'] * 100,
-                    $variant['compare'] !== null ? (int) $variant['compare'] * 100 : null,
+                    (int) $variant['price'],
+                    $variant['compare'] !== null ? (int) $variant['compare'] : null,
                     (int) $variant['stock'],
                     (int) $variant['position'],
                 );
@@ -868,8 +869,8 @@ class ElectroMartDemoSeeder extends Seeder
                 $product,
                 'EM-'.strtoupper($slug),
                 [],
-                (int) $data['price'] * 100,
-                $data['compare'] !== null ? (int) $data['compare'] * 100 : null,
+                (int) $data['price'],
+                $data['compare'] !== null ? (int) $data['compare'] : null,
                 (int) $data['stock'],
                 0,
             );
@@ -942,31 +943,31 @@ class ElectroMartDemoSeeder extends Seeder
                 'code' => 'EGA15',
                 'type' => Coupon::TYPE_PERCENT,
                 'value' => 15,
-                'min_subtotal' => 50_000_000,
-                'max_discount' => 500_000_000,
+                'min_subtotal' => 500_000,
+                'max_discount' => 5_000_000,
                 'free_shipping' => false,
             ],
             [
                 'code' => 'EGA30',
                 'type' => Coupon::TYPE_PERCENT,
                 'value' => 30,
-                'min_subtotal' => 150_000_000,
-                'max_discount' => 1_000_000_000,
+                'min_subtotal' => 1_500_000,
+                'max_discount' => 10_000_000,
                 'free_shipping' => false,
             ],
             [
                 'code' => 'EGA50',
                 'type' => Coupon::TYPE_PERCENT,
                 'value' => 50,
-                'min_subtotal' => 1_000_000_000,
-                'max_discount' => 2_000_000_000,
+                'min_subtotal' => 10_000_000,
+                'max_discount' => 20_000_000,
                 'free_shipping' => false,
             ],
             [
                 'code' => 'FSHIP',
                 'type' => Coupon::TYPE_FIXED,
                 'value' => 0,
-                'min_subtotal' => 20_000_000,
+                'min_subtotal' => 200_000,
                 'max_discount' => null,
                 'free_shipping' => true,
             ],
@@ -1060,7 +1061,7 @@ class ElectroMartDemoSeeder extends Seeder
             ['zone_id' => $zone->getKey(), 'name' => 'Standard delivery'],
             [
                 'type' => ShippingRate::TYPE_FLAT,
-                'price' => 3_000_000,
+                'price' => 30_000,
                 'min_subtotal' => null,
                 'max_subtotal' => null,
                 'is_active' => true,
@@ -1073,7 +1074,7 @@ class ElectroMartDemoSeeder extends Seeder
             [
                 'type' => ShippingRate::TYPE_FREE,
                 'price' => 0,
-                'min_subtotal' => 50_000_000,
+                'min_subtotal' => 500_000,
                 'max_subtotal' => null,
                 'is_active' => true,
                 'position' => 1,

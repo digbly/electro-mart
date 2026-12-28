@@ -16,6 +16,7 @@ use Modules\Ecommerce\Models\Category;
 use Modules\Ecommerce\Models\Product;
 use Modules\Ecommerce\Models\ProductPriceHistory;
 use Modules\Ecommerce\Models\Variant;
+use Modules\Ecommerce\Support\Currency;
 use Modules\Ecommerce\Support\Money;
 
 class ProductController extends Controller
@@ -58,7 +59,7 @@ class ProductController extends Controller
 
     public function edit(Product $product): View
     {
-        return $this->form($product->load(['translations', 'variants', 'categories', 'tags']));
+        return $this->form($product->load(['translations', 'variants.prices', 'categories', 'tags']));
     }
 
     public function store(ProductRequest $request): RedirectResponse
@@ -97,6 +98,8 @@ class ProductController extends Controller
             'product' => $product,
             'categories' => Category::query()->with('translations')->orderBy('position')->get(),
             'locales' => Language::formLocales(),
+            'baseCurrency' => Currency::base(),
+            'currencies' => $this->activeNonBaseCurrencies(),
             'images' => collect($images)
                 ->map(fn ($id) => ['id' => $id, 'preview' => $previews[$id] ?? null])
                 ->values()
@@ -139,18 +142,48 @@ class ProductController extends Controller
             return $old;
         }
 
+        $base = Currency::base();
+        $currencies = $this->activeNonBaseCurrencies();
+
         return [
             'options' => $product->options ?? [],
-            'variants' => $product->exists ? $product->variants->map(fn (Variant $variant) => [
-                'id' => $variant->id,
-                'values' => array_values($variant->options ?? []),
-                'sku' => (string) $variant->sku,
-                'price' => Money::toDecimal($variant->price),
-                'compare_at_price' => Money::toDecimal($variant->compare_at_price),
-                'stock' => $variant->stock,
-                'original_stock' => $variant->stock,
-                'is_active' => $variant->is_active,
-            ])->all() : [],
+            'variants' => $product->exists ? $product->variants->map(function (Variant $variant) use ($base, $currencies): array {
+                $prices = [];
+                $overrides = $variant->prices->keyBy(
+                    fn ($price): string => strtoupper(trim((string) $price->currency))
+                );
+
+                foreach ($currencies as $code) {
+                    $override = $overrides->get($code);
+
+                    $prices[$code] = [
+                        'price' => $override !== null ? Money::toDecimal($override->price, $code) : '',
+                        'compare_at_price' => $override !== null
+                            ? Money::toDecimal($override->compare_at_price, $code)
+                            : '',
+                    ];
+                }
+
+                return [
+                    'id' => $variant->id,
+                    'values' => array_values($variant->options ?? []),
+                    'sku' => (string) $variant->sku,
+                    'price' => Money::toDecimal($variant->price, $base),
+                    'compare_at_price' => Money::toDecimal($variant->compare_at_price, $base),
+                    'prices' => $prices,
+                    'stock' => $variant->stock,
+                    'original_stock' => $variant->stock,
+                    'is_active' => $variant->is_active,
+                ];
+            })->all() : [],
         ];
+    }
+
+    /**
+     * @return list<string>
+     */
+    protected function activeNonBaseCurrencies(): array
+    {
+        return Currency::activeNonBase();
     }
 }

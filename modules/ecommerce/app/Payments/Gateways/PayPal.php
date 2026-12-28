@@ -13,6 +13,7 @@ use Modules\Ecommerce\Payments\ClosesPayments;
 use Modules\Ecommerce\Payments\PaymentGateway;
 use Modules\Ecommerce\Payments\PaymentIntent;
 use Modules\Ecommerce\Support\CommerceException;
+use Modules\Ecommerce\Support\Currency;
 use Modules\Ecommerce\Support\Money;
 
 /**
@@ -52,6 +53,13 @@ class PayPal implements ClosesPayments, PaymentGateway
         return true;
     }
 
+    public function supportsCurrency(string $currency): bool
+    {
+        return in_array(strtoupper(trim($currency)), [
+            'USD', 'EUR', 'GBP', 'JPY', 'AUD', 'CAD', 'CNY', 'SGD', 'THB', 'MYR', 'PHP',
+        ], true);
+    }
+
     public function initiate(Order $order, PaymentMethod $method, string $returnUrl, string $cancelUrl): PaymentIntent
     {
         // An approval link is only dependable for a few hours.
@@ -66,14 +74,16 @@ class PayPal implements ClosesPayments, PaymentGateway
             return new PaymentIntent($open->redirect_url);
         }
 
+        $currency = strtoupper(trim((string) ($order->currency ?: Currency::base())));
+
         $response = $this->client($method)->post($this->url($method, '/v2/checkout/orders'), [
             'intent' => 'CAPTURE',
             'purchase_units' => [[
                 'reference_id' => $order->id,
                 'invoice_id' => $order->number,
                 'amount' => [
-                    'currency_code' => $order->currency,
-                    'value' => Money::toDecimal($order->total),
+                    'currency_code' => $currency,
+                    'value' => Money::toDecimal($order->total, $currency),
                 ],
             ]],
             'application_context' => [
@@ -95,7 +105,7 @@ class PayPal implements ClosesPayments, PaymentGateway
             'gateway' => $this->key(),
             'reference' => $response->json('id'),
             'amount' => $order->total,
-            'currency' => $order->currency,
+            'currency' => $currency,
             'redirect_url' => $approve,
             'expires_at' => now()->addHours(3),
         ]);

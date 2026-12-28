@@ -6,6 +6,7 @@ use Illuminate\Support\Collection;
 use InvalidArgumentException;
 use Modules\Ecommerce\Models\ShippingRate;
 use Modules\Ecommerce\Models\ShippingZone;
+use Modules\Ecommerce\Support\Currency;
 
 class ShippingService
 {
@@ -56,7 +57,7 @@ class ShippingService
      *
      * @return Collection<int, ShippingRate>
      */
-    public function ratesFor(?string $country, ?string $region, int $subtotal, int $quantity = 1): Collection
+    public function ratesFor(?string $country, ?string $region, int $subtotal, int $quantity = 1, ?string $currency = null): Collection
     {
         if ($subtotal < 0) {
             throw new InvalidArgumentException('Subtotal must be non-negative.');
@@ -65,6 +66,8 @@ class ShippingService
         if ($quantity < 1) {
             throw new InvalidArgumentException('Quantity must be at least one.');
         }
+
+        $currencyCode = $this->currencyCode($currency);
 
         $zones = $this->matchingZones($country, $region);
 
@@ -77,14 +80,20 @@ class ShippingService
         foreach ($zones as $zone) {
             $zoneRates = $zone->rates()
                 ->where('is_active', true)
-                ->where(fn ($query) => $query->whereNull('min_subtotal')->orWhere('min_subtotal', '<=', $subtotal))
-                ->where(fn ($query) => $query->whereNull('max_subtotal')->orWhere('max_subtotal', '>=', $subtotal))
                 ->orderBy('position')
                 ->orderBy('price')
                 ->orderBy('name')
                 ->get();
 
             foreach ($zoneRates as $rate) {
+                if ($rate->min_subtotal !== null && $subtotal < Currency::convertFromBase((int) $rate->min_subtotal, $currencyCode)) {
+                    continue;
+                }
+
+                if ($rate->max_subtotal !== null && $subtotal > Currency::convertFromBase((int) $rate->max_subtotal, $currencyCode)) {
+                    continue;
+                }
+
                 $rates->push($rate);
             }
         }
@@ -97,9 +106,10 @@ class ShippingService
      *
      * @return array{rate_id: string, zone_id: string, name: string, type: string, amount: int}|null
      */
-    public function quote(?string $country, ?string $region, int $subtotal, int $quantity = 1): ?array
+    public function quote(?string $country, ?string $region, int $subtotal, int $quantity = 1, ?string $currency = null): ?array
     {
-        $rate = $this->ratesFor($country, $region, $subtotal, $quantity)->first();
+        $currencyCode = $this->currencyCode($currency);
+        $rate = $this->ratesFor($country, $region, $subtotal, $quantity, $currencyCode)->first();
 
         if (! $rate) {
             return null;
@@ -110,17 +120,30 @@ class ShippingService
             'zone_id' => $rate->zone_id,
             'name' => $rate->name,
             'type' => $rate->type,
-            'amount' => $this->amountFor($rate, $quantity),
+            'amount' => $this->amountFor($rate, $quantity, $currencyCode),
         ];
     }
 
-    public function amountFor(ShippingRate $rate, int $quantity = 1): int
+    public function amountFor(ShippingRate $rate, int $quantity = 1, ?string $currency = null): int
     {
-        return match ($rate->type) {
+        $currencyCode = $this->currencyCode($currency);
+
+        $baseAmount = match ($rate->type) {
             ShippingRate::TYPE_FREE => 0,
             ShippingRate::TYPE_PER_ITEM => max(0, $rate->price * max(1, $quantity)),
             default => max(0, $rate->price),
         };
+
+        return Currency::convertFromBase($baseAmount, $currencyCode);
+    }
+
+    protected function currencyCode(?string $currency): string
+    {
+        if ($currency === null || trim($currency) === '') {
+            return Currency::base();
+        }
+
+        return Currency::assertActive($currency);
     }
 
     /**

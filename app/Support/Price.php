@@ -2,35 +2,28 @@
 
 namespace App\Support;
 
+use InvalidArgumentException;
+use Modules\Ecommerce\Support\Currency;
 use Modules\Ecommerce\Support\Money;
 
 /**
- * Formats the integer-cent amounts stored by the ecommerce module for display.
+ * Formats the integer minor units stored by the ecommerce module for display.
+ * Currency metadata and decimal rules come from the module's Currency helper.
  */
 class Price
 {
     public static function currency(): string
     {
-        return (string) config('ecommerce.currency', 'VND');
+        return Currency::base();
     }
 
-    public static function format(?int $cents, ?string $currency = null): string
+    public static function format(?int $minor, ?string $currency = null): string
     {
-        $cents ??= 0;
-        $currency = strtoupper($currency ?? self::currency());
-
-        if ($currency === 'VND') {
-            $negative = $cents < 0;
-            $amount = intdiv(abs($cents), 100);
-
-            return ($negative ? '-' : '').number_format($amount, 0, ',', '.').'₫';
-        }
-
-        return Money::format($cents, $currency);
+        return Money::format($minor ?? 0, $currency ?? self::currency());
     }
 
     /**
-     * Convert a whole currency amount typed in a filter form to cents.
+     * Convert a whole currency amount typed in a filter form to minor units.
      */
     public static function fromInput(mixed $amount): ?int
     {
@@ -38,6 +31,16 @@ class Price
             return null;
         }
 
-        return max(0, (int) round(((float) $amount) * 100));
+        $currency = self::currency();
+        $decimals = Currency::decimals($currency);
+        $normalized = number_format((float) $amount, $decimals, '.', '');
+
+        try {
+            $minor = Money::toCents($normalized, $currency);
+        } catch (InvalidArgumentException) {
+            return null;
+        }
+
+        return max(0, $minor);
     }
 }

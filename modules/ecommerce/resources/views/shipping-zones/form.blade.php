@@ -4,14 +4,15 @@
     @include('ecommerce::partials.header')
 
     @php
-        $money = fn (?int $cents) => \Modules\Ecommerce\Support\Money::toDecimal($cents);
+        $baseCurrency = \Modules\Ecommerce\Support\Currency::base();
+        $money = fn (?int $cents) => \Modules\Ecommerce\Support\Money::toDecimal($cents, $baseCurrency);
         $field = 'w-full rounded-xl border border-slate-200 bg-slate-50/80 px-3.5 py-2.5 text-sm text-slate-900 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 dark:border-white/[0.08] dark:bg-slate-900/60 dark:text-white';
 
         $defaultRate = [
             'id' => '',
             'name' => '',
             'type' => \Modules\Ecommerce\Models\ShippingRate::TYPE_FLAT,
-            'price' => '0.00',
+            'price' => \Modules\Ecommerce\Support\Money::toDecimal(0, $baseCurrency),
             'min_subtotal' => '',
             'max_subtotal' => '',
             'position' => 0,
@@ -111,11 +112,11 @@
                                 @endforeach
                             </x-ui.select>
 
-                            <x-ui.input name="rates[__INDEX__][price]" x-bind:name="`rates[${index}][price]`" :label="__('ecommerce.fields.price')" x-model="rate.price" inputmode="decimal" />
+                            <x-ui.input name="rates[__INDEX__][price]" x-bind:name="`rates[${index}][price]`" :label="__('ecommerce.fields.price')" x-model="rate.price" inputmode="decimal" :hint="__('ecommerce.fields.currency').': '.$baseCurrency" />
 
-                            <x-ui.input name="rates[__INDEX__][min_subtotal]" x-bind:name="`rates[${index}][min_subtotal]`" :label="__('ecommerce.fields.min_subtotal')" x-model="rate.min_subtotal" inputmode="decimal" />
+                            <x-ui.input name="rates[__INDEX__][min_subtotal]" x-bind:name="`rates[${index}][min_subtotal]`" :label="__('ecommerce.fields.min_subtotal')" x-model="rate.min_subtotal" inputmode="decimal" :hint="__('ecommerce.fields.currency').': '.$baseCurrency" />
 
-                            <x-ui.input name="rates[__INDEX__][max_subtotal]" x-bind:name="`rates[${index}][max_subtotal]`" :label="__('ecommerce.shipping.max_subtotal')" x-model="rate.max_subtotal" inputmode="decimal" />
+                            <x-ui.input name="rates[__INDEX__][max_subtotal]" x-bind:name="`rates[${index}][max_subtotal]`" :label="__('ecommerce.shipping.max_subtotal')" x-model="rate.max_subtotal" inputmode="decimal" :hint="__('ecommerce.fields.currency').': '.$baseCurrency" />
 
                             <x-ui.input name="rates[__INDEX__][position]" x-bind:name="`rates[${index}][position]`" type="number" min="0" :label="__('ecommerce.fields.position')" x-model="rate.position" />
                         </div>

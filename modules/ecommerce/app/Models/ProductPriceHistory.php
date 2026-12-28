@@ -9,7 +9,7 @@ class ProductPriceHistory extends Model
 {
     protected $table = 'ecommerce_product_price_history';
 
-    protected $fillable = ['variant_id', 'old_price', 'new_price', 'changed_by'];
+    protected $fillable = ['variant_id', 'currency', 'old_price', 'new_price', 'changed_by'];
 
     protected $casts = [
         'old_price' => 'integer',

@@ -15,6 +15,7 @@ use Modules\Ecommerce\Services\OrderNotifier;
 use Modules\Ecommerce\Services\ShippingService;
 use Modules\Ecommerce\Services\TaxService;
 use Modules\Ecommerce\Support\CommerceException;
+use Modules\Ecommerce\Support\Currency;
 
 class PlaceOrder
 {
@@ -40,20 +41,49 @@ class PlaceOrder
         string $paymentMethodId,
         array $customer,
         ?string $couponCode = null,
-        ?string $guestToken = null
+        ?string $guestToken = null,
+        ?string $currency = null
     ): Order {
         if ($lines === []) {
             throw CommerceException::make('cart_empty');
         }
 
-        $method = $this->payments->findAvailable($paymentMethodId);
+        $currencyCode = $currency === null || trim($currency) === ''
+            ? Currency::assertActive(Currency::base())
+            : Currency::assertActive($currency);
 
-        return DB::transaction(function () use ($userId, $lines, $method, $customer, $couponCode, $guestToken): Order {
+        $method = $this->payments->findAvailable($paymentMethodId, $currencyCode);
+
+        return DB::transaction(function () use ($userId, $lines, $method, $customer, $couponCode, $guestToken, $currencyCode): Order {
+            $baseCurrency = Currency::base();
+
+            if ($currencyCode === $baseCurrency) {
+                $rateSnapshot = '1';
+            } else {
+                // Lock and revalidate the currency inside the transaction so a
+                // concurrent deactivation or rate change cannot leak into the
+                // order snapshot.
+                $lockedCurrency = DB::table('ecommerce_currencies')
+                    ->where('code', $currencyCode)
+                    ->lockForUpdate()
+                    ->first();
+
+                if (! $lockedCurrency || ! filter_var($lockedCurrency->is_active, FILTER_VALIDATE_BOOLEAN)) {
+                    throw CommerceException::make('currency_unavailable');
+                }
+
+                $rateSnapshot = Currency::rate($currencyCode);
+
+                if ($rateSnapshot === null) {
+                    throw CommerceException::make('currency_unavailable');
+                }
+            }
+
             // A stable lock order keeps two concurrent orders from deadlocking.
             ksort($lines);
 
             $variants = Variant::query()
-                ->with(['product.translations', 'product.categories'])
+                ->with(['product.translations', 'product.categories', 'prices'])
                 ->whereIn('id', array_keys($lines))
                 ->orderBy('id')
                 ->lockForUpdate()
@@ -82,7 +112,8 @@ class PlaceOrder
                     throw CommerceException::make('out_of_stock', ['name' => $variant->product->displayName()]);
                 }
 
-                $total = $variant->price * $quantityLine;
+                $unitPrice = $variant->priceFor($currencyCode);
+                $total = $unitPrice * $quantityLine;
                 $subtotal += $total;
                 $quantity += $quantityLine;
                 $sold[] = [$variant, $quantityLine];
@@ -91,7 +122,7 @@ class PlaceOrder
                     'variant_id' => $variant->id,
                     'product_id' => $variant->product_id,
                     'category_ids' => $variant->product->categories->pluck('id')->all(),
-                    'unit_price' => $variant->price,
+                    'unit_price' => $unitPrice,
                     'quantity' => $quantityLine,
                 ];
 
@@ -100,7 +131,7 @@ class PlaceOrder
                     'product_name' => $variant->product->displayName(),
                     'variant_label' => $variant->label() ?: null,
                     'sku' => $variant->sku,
-                    'unit_price' => $variant->price,
+                    'unit_price' => $unitPrice,
                     'quantity' => $quantityLine,
                     'total' => $total,
                 ];
@@ -110,7 +141,7 @@ class PlaceOrder
             $discount = 0;
 
             if (blank($couponCode)) {
-                $auto = $this->coupons->autoCoupons($userId, $subtotal, $couponLines);
+                $auto = $this->coupons->autoCoupons($userId, $subtotal, $couponLines, $currencyCode);
 
                 if ($auto !== []) {
                     $couponCode = $auto[0]->code;
@@ -123,7 +154,8 @@ class PlaceOrder
                     $subtotal,
                     $userId,
                     lock: true,
-                    lines: $couponLines
+                    lines: $couponLines,
+                    currency: $currencyCode
                 );
             }
 
@@ -132,7 +164,7 @@ class PlaceOrder
             $shippingQuote = null;
 
             if (filled($customer['shipping_rate_id'] ?? null)) {
-                $rate = $this->shipping->ratesFor($country, $region, $subtotal, $quantity)
+                $rate = $this->shipping->ratesFor($country, $region, $subtotal, $quantity, $currencyCode)
                     ->firstWhere('id', $customer['shipping_rate_id']);
 
                 if (! $rate) {
@@ -144,10 +176,10 @@ class PlaceOrder
                     'zone_id' => $rate->zone_id,
                     'name' => $rate->name,
                     'type' => $rate->type,
-                    'amount' => $this->shipping->amountFor($rate, $quantity),
+                    'amount' => $this->shipping->amountFor($rate, $quantity, $currencyCode),
                 ];
             } else {
-                $shippingQuote = $this->shipping->quote($country, $region, $subtotal, $quantity);
+                $shippingQuote = $this->shipping->quote($country, $region, $subtotal, $quantity, $currencyCode);
             }
 
             $shippingTotal = $coupon?->free_shipping ? 0 : (int) ($shippingQuote['amount'] ?? 0);
@@ -159,6 +191,12 @@ class PlaceOrder
             $total = $taxable + $shippingTotal + ($inclusive ? 0 : $taxTotal);
             $free = $total === 0;
 
+            $baseSubtotal = Currency::convertToBaseWithRate($subtotal, $currencyCode, $rateSnapshot);
+            $baseDiscount = Currency::convertToBaseWithRate($discount, $currencyCode, $rateSnapshot);
+            $baseShippingTotal = Currency::convertToBaseWithRate($shippingTotal, $currencyCode, $rateSnapshot);
+            $baseTaxTotal = Currency::convertToBaseWithRate($taxTotal, $currencyCode, $rateSnapshot);
+            $baseTotal = Currency::convertToBaseWithRate($total, $currencyCode, $rateSnapshot);
+
             $order = Order::query()->create([
                 'number' => 'ORD-'.now()->format('ymd').'-'.Str::upper(Str::random(8)),
                 'user_id' => $userId,
@@ -169,7 +207,14 @@ class PlaceOrder
                 'payment_method_id' => $method->id,
                 'payment_method' => $method->driver,
                 'payment_method_name' => $method->displayName(),
-                'currency' => config('ecommerce.currency'),
+                'currency' => $currencyCode,
+                'base_currency' => $baseCurrency,
+                'exchange_rate' => $rateSnapshot,
+                'base_subtotal' => $baseSubtotal,
+                'base_discount' => $baseDiscount,
+                'base_shipping_total' => $baseShippingTotal,
+                'base_tax_total' => $baseTaxTotal,
+                'base_total' => $baseTotal,
                 'subtotal' => $subtotal,
                 'discount' => $discount,
                 'shipping_total' => $shippingTotal,

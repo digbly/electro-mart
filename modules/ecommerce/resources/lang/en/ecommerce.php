@@ -20,6 +20,8 @@ return [
         'related' => 'Related products', 'upsells' => 'Upsell products',
         'meta_title' => 'SEO title', 'meta_description' => 'SEO description',
         'price_history' => 'Price history', 'old_price' => 'Old price', 'new_price' => 'New price', 'changed_at' => 'Changed at',
+        'prices' => 'Prices by currency', 'price_currency' => 'Price (:currency)', 'compare_at_price_currency' => 'Compare-at (:currency)',
+        'auto_price' => 'Leave blank to convert from :base automatically.',
     ],
     'categories' => ['title' => 'Product categories', 'create' => 'New category', 'edit' => 'Edit category'],
     'coupons' => [
@@ -39,6 +41,11 @@ return [
     'settings' => [
         'title' => 'Shop settings', 'expiry_hours' => 'Cancel unpaid online orders after (hours)',
         'offline_expiry_hours' => 'Cancel unpaid offline orders after (hours)', 'offline_expiry_hint' => 'Set to 0 to disable automatic cancellation for COD and bank transfer orders.',
+        'base_currency' => 'Base currency', 'base_currency_hint' => 'All stored prices use the base currency. It can only be changed while no catalog or sales data exists.',
+        'currencies' => 'Currencies', 'currency_rate' => 'Exchange rate (1 :base = ? :currency)', 'currency_active' => 'Enabled',
+        'currency_rate_hint' => 'Enter how many units of this currency equal 1 :base. Enabled currencies need a rate greater than zero.',
+        'base_currency_locked' => 'The base currency can only be changed before products, coupons, shipping rates or orders exist.',
+        'currency_rate_required' => 'Enabled currency :currency needs an exchange rate greater than zero.',
     ],
     'shipping' => [
         'title' => 'Shipping zones', 'create' => 'New shipping zone', 'edit' => 'Edit shipping zone',
@@ -67,6 +74,7 @@ return [
         'revenue_paid' => 'Paid revenue', 'paid_orders_count' => 'Paid orders', 'average_order_value' => 'Average order value',
         'orders_count' => 'Orders by status', 'payment_counts' => 'Orders by payment status',
         'top_products' => 'Top products', 'daily_revenue' => 'Daily revenue', 'date' => 'Date', 'revenue' => 'Revenue',
+        'base_currency' => 'Amounts are shown in the base currency (:currency).',
     ],
     'fields' => [
         'driver' => 'Payment type',
@@ -76,7 +84,8 @@ return [
         'code' => 'Code', 'type' => 'Type', 'value' => 'Value', 'discount' => 'Discount', 'used' => 'Used', 'min_subtotal' => 'Minimum subtotal', 'max_discount' => 'Maximum discount',
         'usage_limit' => 'Total uses', 'per_user_limit' => 'Uses per customer', 'starts_at' => 'Starts at', 'expires_at' => 'Expires at',
         'order' => 'Order', 'customer' => 'Customer', 'total' => 'Total', 'subtotal' => 'Subtotal', 'payment_status' => 'Payment', 'payment_method' => 'Payment method',
-        'coupon' => 'Coupon code', 'phone' => 'Phone', 'address' => 'Address', 'note' => 'Note',
+        'coupon' => 'Coupon code', 'phone' => 'Phone', 'address' => 'Address', 'note' => 'Note', 'currency' => 'Currency',
+        'base_total' => 'Base total', 'exchange_rate' => 'Exchange rate',
     ],
     'product_status' => ['draft' => 'Draft', 'published' => 'Published'],
     'coupon_type' => ['percent' => 'Percentage', 'fixed' => 'Fixed amount'],
@@ -96,5 +105,9 @@ return [
         'payment_method_unavailable' => 'This payment method is not available.', 'order_not_payable' => 'This order cannot be paid.', 'gateway_error' => 'The payment provider rejected the request.',
         'status_transition' => 'This change is not allowed for the order.',
         'shipping_unavailable' => 'The selected shipping method is not available.',
+        'currency_unavailable' => 'This currency is not available.',
+        'currency_invalid' => 'This currency is not supported.',
+        'price_compare_currency' => 'Enter a price for :currency before setting a compare-at price.',
+        'base_currency_locked' => 'The base currency can only be changed before products, coupons, shipping rates or orders exist.',
     ],
 ];

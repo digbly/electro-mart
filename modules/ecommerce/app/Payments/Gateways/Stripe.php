@@ -12,6 +12,7 @@ use Modules\Ecommerce\Payments\ClosesPayments;
 use Modules\Ecommerce\Payments\PaymentGateway;
 use Modules\Ecommerce\Payments\PaymentIntent;
 use Modules\Ecommerce\Support\CommerceException;
+use Modules\Ecommerce\Support\Currency;
 
 /**
  * Stripe Checkout (hosted page).
@@ -48,6 +49,11 @@ class Stripe implements ClosesPayments, PaymentGateway
         return true;
     }
 
+    public function supportsCurrency(string $currency): bool
+    {
+        return Currency::isSupported($currency);
+    }
+
     public function initiate(Order $order, PaymentMethod $method, string $returnUrl, string $cancelUrl): PaymentIntent
     {
         // Reusing the open session stops a customer paying twice.
@@ -63,6 +69,8 @@ class Stripe implements ClosesPayments, PaymentGateway
             return new PaymentIntent($open->redirect_url);
         }
 
+        $currency = strtoupper(trim((string) ($order->currency ?: Currency::base())));
+
         $response = $this->client($method)->asForm()->post('https://api.stripe.com/v1/checkout/sessions', [
             'mode' => 'payment',
             'client_reference_id' => $order->id,
@@ -72,7 +80,7 @@ class Stripe implements ClosesPayments, PaymentGateway
             'line_items' => [[
                 'quantity' => 1,
                 'price_data' => [
-                    'currency' => strtolower($order->currency),
+                    'currency' => strtolower($currency),
                     'unit_amount' => $order->total,
                     'product_data' => ['name' => $order->number],
                 ],
@@ -89,7 +97,7 @@ class Stripe implements ClosesPayments, PaymentGateway
             'gateway' => $this->key(),
             'reference' => $response->json('id'),
             'amount' => $order->total,
-            'currency' => $order->currency,
+            'currency' => $currency,
             'redirect_url' => $response->json('url'),
             'expires_at' => now()->addHours(24),
         ]);

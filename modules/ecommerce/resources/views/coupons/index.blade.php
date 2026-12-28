@@ -21,7 +21,7 @@
                     @forelse ($coupons as $coupon)
                         <tr>
                             <td class="px-6 py-4 font-medium text-slate-900 dark:text-white">{{ $coupon->code }}</td>
-                            <td class="px-6 py-4">{{ $coupon->type === 'percent' ? $coupon->value.'%' : \Modules\Ecommerce\Support\Money::format($coupon->value) }}</td>
+                            <td class="px-6 py-4">{{ $coupon->type === 'percent' ? $coupon->value.'%' : \Modules\Ecommerce\Support\Money::format($coupon->value, \Modules\Ecommerce\Support\Currency::base()) }}</td>
                             <td class="px-6 py-4">
                                 <div class="flex flex-wrap gap-1.5">
                                     @if ($coupon->free_shipping)

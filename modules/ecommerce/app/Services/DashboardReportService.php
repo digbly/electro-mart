@@ -5,8 +5,11 @@ namespace Modules\Ecommerce\Services;
 use Carbon\Carbon;
 use Illuminate\Support\Carbon as SupportCarbon;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Log;
 use Modules\Ecommerce\Enums\OrderStatus;
 use Modules\Ecommerce\Enums\PaymentStatus;
+use Modules\Ecommerce\Support\CommerceException;
+use Modules\Ecommerce\Support\Currency;
 
 class DashboardReportService
 {
@@ -22,7 +25,7 @@ class DashboardReportService
             ->where('payment_status', PaymentStatus::Paid->value)
             ->whereBetween('paid_at', [$from, $to]);
 
-        $revenuePaid = (int) $paidQuery()->sum('total');
+        $revenuePaid = (int) ($paidQuery()->selectRaw('SUM(COALESCE(base_total, total)) as aggregate')->value('aggregate') ?? 0);
         $paidCount = (int) $paidQuery()->count();
 
         $ordersInRange = fn () => DB::table('ecommerce_orders')
@@ -44,33 +47,14 @@ class DashboardReportService
             $paymentCounts[(string) $row->payment_status] = (int) $row->aggregate;
         }
 
-        $topProducts = DB::table('ecommerce_order_items as oi')
-            ->join('ecommerce_orders as o', 'o.id', '=', 'oi.order_id')
-            ->whereBetween('o.created_at', [$from, $to])
-            ->groupBy('oi.product_name', 'oi.sku')
-            ->select(
-                'oi.product_name',
-                'oi.sku',
-                DB::raw('SUM(oi.quantity) as quantity'),
-                DB::raw('SUM(oi.total) as total')
-            )
-            ->orderByDesc(DB::raw('SUM(oi.quantity)'))
-            ->limit(10)
-            ->get()
-            ->map(fn ($row) => [
-                'product_name' => (string) $row->product_name,
-                'sku' => $row->sku,
-                'quantity' => (int) $row->quantity,
-                'total' => (int) $row->total,
-            ])
-            ->all();
+        $topProducts = $this->topProducts($from, $to);
 
         $dateExpression = DB::getDriverName() === 'sqlite'
             ? "strftime('%Y-%m-%d', paid_at)"
             : 'DATE(paid_at)';
 
         $dailyRevenue = $paidQuery()
-            ->select(DB::raw($dateExpression.' as day'), DB::raw('SUM(total) as total'))
+            ->select(DB::raw($dateExpression.' as day'), DB::raw('SUM(COALESCE(base_total, total)) as total'))
             ->groupBy(DB::raw($dateExpression))
             ->orderBy('day')
             ->get()
@@ -91,5 +75,96 @@ class DashboardReportService
             'top_products' => $topProducts,
             'daily_revenue' => $dailyRevenue,
         ];
+    }
+
+    /**
+     * @return list<array{product_name: string, sku: ?string, quantity: int, total: int}>
+     */
+    protected function topProducts(Carbon $from, Carbon $to): array
+    {
+        $baseCurrency = Currency::base();
+
+        $rows = DB::table('ecommerce_order_items as oi')
+            ->join('ecommerce_orders as o', 'o.id', '=', 'oi.order_id')
+            ->whereBetween('o.created_at', [$from, $to])
+            ->select(
+                'oi.product_name',
+                'oi.sku',
+                'oi.quantity',
+                'oi.total',
+                'o.currency',
+                'o.exchange_rate',
+                'o.base_currency'
+            )
+            ->cursor();
+
+        $grouped = [];
+
+        foreach ($rows as $row) {
+            $productName = (string) $row->product_name;
+            $sku = $row->sku === null ? null : (string) $row->sku;
+            $key = $productName."\0".($sku ?? '');
+
+            if (! isset($grouped[$key])) {
+                $grouped[$key] = [
+                    'product_name' => $productName,
+                    'sku' => $sku,
+                    'quantity' => 0,
+                    'total' => 0,
+                ];
+            }
+
+            $currency = strtoupper(trim((string) ($row->currency ?? '')));
+            $currency = $currency !== '' ? $currency : $baseCurrency;
+
+            $orderBaseCurrency = strtoupper(trim((string) ($row->base_currency ?? '')));
+            $orderBaseCurrency = $orderBaseCurrency !== '' ? $orderBaseCurrency : $baseCurrency;
+
+            $itemTotal = (int) $row->total;
+
+            if ($currency === $orderBaseCurrency) {
+                // The snapshot already recorded this item in its base currency
+                // (including legacy rows such as currency=base_currency=VND with
+                // a null exchange rate); converting again would mis-scale it.
+                $baseTotal = $itemTotal;
+            } else {
+                $rate = trim((string) ($row->exchange_rate ?? ''));
+
+                if ($rate === '') {
+                    $rate = Currency::rate($currency);
+                }
+
+                if ($rate === null) {
+                    // Without a usable rate we cannot know the currency's scale,
+                    // so skip the contribution instead of guessing 1:1.
+                    Log::warning('Report item skipped because its exchange rate is unavailable.', [
+                        'product_name' => $productName,
+                        'sku' => $sku,
+                        'currency' => $currency,
+                    ]);
+                    $baseTotal = 0;
+                } else {
+                    try {
+                        $baseTotal = Currency::convertToBaseWithRate($itemTotal, $currency, $rate);
+                    } catch (CommerceException) {
+                        Log::warning('Report item skipped because its exchange rate is invalid.', [
+                            'product_name' => $productName,
+                            'sku' => $sku,
+                            'currency' => $currency,
+                        ]);
+                        $baseTotal = 0;
+                    }
+                }
+            }
+
+            $grouped[$key]['quantity'] += (int) $row->quantity;
+            $grouped[$key]['total'] += $baseTotal;
+        }
+
+        $products = array_values($grouped);
+
+        usort($products, fn (array $a, array $b): int => $b['quantity'] <=> $a['quantity']);
+
+        return array_slice($products, 0, 10);
     }
 }

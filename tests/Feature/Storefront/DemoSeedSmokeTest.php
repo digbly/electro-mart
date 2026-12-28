@@ -5,6 +5,7 @@ namespace Tests\Feature\Storefront;
 use Database\Seeders\ElectroMartDemoSeeder;
 use Digbly\Core\Auth\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Modules\Ecommerce\Support\Currency;
 use Tests\TestCase;
 
 class DemoSeedSmokeTest extends TestCase
@@ -33,6 +34,8 @@ class DemoSeedSmokeTest extends TestCase
             ->assertOk()
             ->assertViewIs('frontend.pages.home');
 
+        $this->assertSame('VND', Currency::base());
+
         $this->get('/collections/all')
             ->assertOk()
             ->assertViewIs('frontend.pages.catalog')
@@ -44,7 +47,8 @@ class DemoSeedSmokeTest extends TestCase
 
         $this->get('/products/google-tivi-sony-4k-43-inch-kd-43x77l')
             ->assertOk()
-            ->assertViewIs('frontend.pages.product');
+            ->assertViewIs('frontend.pages.product')
+            ->assertSee('₫19,290,000');
 
         $this->get('/collections/tvs-sound')
             ->assertOk()
@@ -96,5 +100,10 @@ class DemoSeedSmokeTest extends TestCase
             ->get('/admin/menus')
             ->assertOk()
             ->assertSee('Primary category menu');
+
+        $this->actingAs($admin, 'web')
+            ->get('/admin/ecommerce/settings')
+            ->assertOk()
+            ->assertSee('ecommerce_base_currency', false);
     }
 }

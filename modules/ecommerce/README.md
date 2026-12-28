@@ -69,8 +69,8 @@ failures extend `CommerceException`. Refund handling remains manual.
 
 Create them under **Shop → Payment methods**: cash on delivery, bank transfer
 (the account details are the instructions), Stripe or PayPal, any number of
-each. Prices are USD, stored as integer cents. Credentials are encrypted with
-`APP_KEY`, so changing that key means entering them again.
+each. Credentials are encrypted with `APP_KEY`, so changing that key means
+entering them again.
 
 Save an online method to see its webhook URL, register it at the provider, then
 enter the secret the provider gives you.
@@ -95,6 +95,26 @@ $intent = app(\Modules\Ecommerce\Payments\PaymentManager::class)->pay($order, $r
 
 Show options with `$product->localizedOptions()` and a variant with `$variant->label()`.
 The `value` of an option never changes with the language.
+
+## Multi-currency
+
+Prices are stored as integer minor units of the shop's base currency
+(`ecommerce_base_currency`, USD by default). Configure currencies and manual
+exchange rates under **Shop → Settings**: rates are entered as **1 base = X
+foreign**. The base currency can only be changed while there is no catalogue or
+sales data. Supported currencies are USD, EUR, GBP, JPY, AUD, CAD, CNY, KRW,
+SGD, THB, IDR, MYR, PHP, INR and VND; JPY, KRW and VND have zero decimals.
+
+Pricing is hybrid: a variant uses an explicit price from
+`ecommerce_variant_prices` for the selected currency when present, otherwise
+it converts the base price using the configured rate. Fixed coupons and
+shipping rates are stored in the base currency and converted at checkout.
+Select the cart currency with `$cart->setCurrency($user, 'VND')` (or
+`setCurrencyGuest()`), then use the usual cart/checkout services. Orders
+snapshot their currency, exchange rate and base-currency totals, so later rate
+changes do not affect placed orders. Reports are shown in the base currency
+using those snapshots. Payment methods are filtered by the currencies their
+gateway supports.
 
 Cancelling an order or marking it paid expires its open Stripe session.
 

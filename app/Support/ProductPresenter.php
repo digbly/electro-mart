@@ -7,6 +7,7 @@ use Digbly\Core\Support\HtmlSanitizer;
 use Illuminate\Support\Collection;
 use Modules\Ecommerce\Models\Product;
 use Modules\Ecommerce\Models\Variant;
+use Modules\Ecommerce\Support\Currency;
 
 /**
  * Turns ecommerce models into the plain arrays the public Blade views consume.
@@ -28,10 +29,11 @@ class ProductPresenter
         $variants = self::variants($product);
         $active = $variants->filter(fn (Variant $variant) => (bool) $variant->is_active);
         $priced = $active->isNotEmpty() ? $active : $variants;
+        $currency = Currency::base();
 
-        $price = $priced->min('price');
+        $price = $priced->min(fn (Variant $variant) => $variant->priceFor($currency));
         $compareCandidates = $priced
-            ->pluck('compare_at_price')
+            ->map(fn (Variant $variant) => $variant->compareAtPriceFor($currency))
             ->filter(fn ($value) => $value !== null && $price !== null && (int) $value > (int) $price);
         $comparePrice = $compareCandidates->isNotEmpty() ? (int) $compareCandidates->max() : null;
         $discount = $comparePrice !== null && $comparePrice > 0
@@ -60,9 +62,9 @@ class ProductPresenter
             'image' => $image,
             'gallery' => $gallery,
             'price' => $price !== null ? (int) $price : 0,
-            'price_formatted' => Price::format($price !== null ? (int) $price : 0),
+            'price_formatted' => Price::format($price !== null ? (int) $price : 0, $currency),
             'compare_price' => $comparePrice,
-            'compare_price_formatted' => $comparePrice !== null ? Price::format($comparePrice) : null,
+            'compare_price_formatted' => $comparePrice !== null ? Price::format($comparePrice, $currency) : null,
             'discount_percent' => $discount,
             'on_sale' => $discount > 0,
             'in_stock' => $inStock,
@@ -82,22 +84,28 @@ class ProductPresenter
     {
         $card = self::card($product);
         $translation = self::translation($product);
+        $currency = Currency::base();
 
         $variants = self::variants($product)
             ->filter(fn (Variant $variant) => (bool) $variant->is_active)
-            ->map(fn (Variant $variant) => [
-                'id' => $variant->getKey(),
-                'sku' => $variant->sku,
-                'label' => $variant->label() ?: null,
-                'options' => $variant->options ?? [],
-                'price' => (int) $variant->price,
-                'price_formatted' => Price::format((int) $variant->price),
-                'compare_price' => $variant->compare_at_price !== null ? (int) $variant->compare_at_price : null,
-                'compare_price_formatted' => $variant->compare_at_price !== null ? Price::format((int) $variant->compare_at_price) : null,
-                'stock' => (int) $variant->stock,
-                'allow_backorder' => (bool) $variant->allow_backorder,
-                'in_stock' => $variant->allow_backorder || (int) $variant->stock > 0,
-            ])
+            ->map(function (Variant $variant) use ($currency): array {
+                $price = $variant->priceFor($currency);
+                $compare = $variant->compareAtPriceFor($currency);
+
+                return [
+                    'id' => $variant->getKey(),
+                    'sku' => $variant->sku,
+                    'label' => $variant->label() ?: null,
+                    'options' => $variant->options ?? [],
+                    'price' => $price,
+                    'price_formatted' => Price::format($price, $currency),
+                    'compare_price' => $compare,
+                    'compare_price_formatted' => $compare !== null ? Price::format($compare, $currency) : null,
+                    'stock' => (int) $variant->stock,
+                    'allow_backorder' => (bool) $variant->allow_backorder,
+                    'in_stock' => $variant->allow_backorder || (int) $variant->stock > 0,
+                ];
+            })
             ->values()
             ->all();
 

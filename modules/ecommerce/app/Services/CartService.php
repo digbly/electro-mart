@@ -10,6 +10,7 @@ use Modules\Ecommerce\Models\CartItem;
 use Modules\Ecommerce\Models\Order;
 use Modules\Ecommerce\Models\Variant;
 use Modules\Ecommerce\Support\CommerceException;
+use Modules\Ecommerce\Support\Currency;
 
 /**
  * Cart of a signed-in customer or a guest (identified by an opaque token).
@@ -25,6 +26,18 @@ class CartService
     public function cart(Authenticatable $user): Cart
     {
         return Cart::query()->firstOrCreate(['user_id' => $user->getAuthIdentifier()]);
+    }
+
+    public function currency(Authenticatable $user): string
+    {
+        return $this->cart($user)->currencyCode();
+    }
+
+    public function setCurrency(Authenticatable $user, string $currency): void
+    {
+        $code = Currency::assertActive($currency);
+
+        $this->cart($user)->update(['currency' => $code]);
     }
 
     public function add(Authenticatable $user, string $variantId, int $quantity = 1): void
@@ -80,7 +93,8 @@ class CartService
                 $lines,
                 $paymentMethodId,
                 $customer,
-                $cart->coupon_code
+                $cart->coupon_code,
+                currency: $cart->currencyCode()
             );
 
             $this->clearCart($cart);
@@ -104,7 +118,8 @@ class CartService
                 $paymentMethodId,
                 $customer,
                 $cart->coupon_code,
-                $guestToken
+                $guestToken,
+                $cart->currencyCode()
             );
 
             $this->clearCart($cart);
@@ -116,6 +131,18 @@ class CartService
     public function guestCart(string $token): Cart
     {
         return Cart::query()->firstOrCreate(['guest_token' => $token]);
+    }
+
+    public function currencyGuest(string $token): string
+    {
+        return $this->guestCart($token)->currencyCode();
+    }
+
+    public function setCurrencyGuest(string $token, string $currency): void
+    {
+        $code = Currency::assertActive($currency);
+
+        $this->guestCart($token)->update(['currency' => $code]);
     }
 
     public function addGuest(string $token, string $variantId, int $quantity = 1): void
@@ -232,8 +259,16 @@ class CartService
 
     protected function applyCouponToCart(Cart $cart, ?string $code, ?string $userId): void
     {
+        $currency = $cart->currencyCode();
+
         if ($code !== null) {
-            [$coupon] = $this->coupons->resolve($code, $this->subtotal($cart), $userId, lines: $this->lines($cart));
+            [$coupon] = $this->coupons->resolve(
+                $code,
+                $this->subtotal($cart),
+                $userId,
+                lines: $this->lines($cart),
+                currency: $currency
+            );
             $code = $coupon->code;
         }
 
@@ -245,13 +280,20 @@ class CartService
      */
     protected function totalsForCart(Cart $cart, ?string $userId): array
     {
+        $currency = $cart->currencyCode();
         $subtotal = $this->subtotal($cart);
         $discount = 0;
         $error = null;
 
         if ($cart->coupon_code !== null) {
             try {
-                [, $discount] = $this->coupons->resolve($cart->coupon_code, $subtotal, $userId, lines: $this->lines($cart));
+                [, $discount] = $this->coupons->resolve(
+                    $cart->coupon_code,
+                    $subtotal,
+                    $userId,
+                    lines: $this->lines($cart),
+                    currency: $currency
+                );
             } catch (CommerceException $exception) {
                 $error = $exception->getMessage();
             }
@@ -270,13 +312,15 @@ class CartService
      */
     protected function lines(Cart $cart): array
     {
-        return $cart->items()->with('variant.product.categories')->get()
+        $currency = $cart->currencyCode();
+
+        return $cart->items()->with(['variant.product.categories', 'variant.prices'])->get()
             ->filter(fn ($item) => $item->variant?->isPurchasable())
             ->map(fn ($item) => [
                 'variant_id' => $item->variant_id,
                 'product_id' => $item->variant->product_id,
                 'category_ids' => $item->variant->product->categories->pluck('id')->all(),
-                'unit_price' => $item->variant->price,
+                'unit_price' => $item->variant->priceFor($currency),
                 'quantity' => $item->quantity,
             ])
             ->values()
@@ -291,9 +335,11 @@ class CartService
 
     protected function subtotal(Cart $cart): int
     {
-        return (int) $cart->items()->with('variant.product')->get()
+        $currency = $cart->currencyCode();
+
+        return (int) $cart->items()->with(['variant.product', 'variant.prices'])->get()
             ->filter(fn ($item) => $item->variant?->isPurchasable())
-            ->sum(fn ($item) => $item->variant->price * $item->quantity);
+            ->sum(fn ($item) => $item->variant->priceFor($currency) * $item->quantity);
     }
 
     protected function assertAvailable(string $variantId, int $added, int $wanted): void

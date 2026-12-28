@@ -21,6 +21,7 @@ use Modules\Ecommerce\Services\OrderExportService;
 use Modules\Ecommerce\Services\OrderInvoiceService;
 use Modules\Ecommerce\Services\OrderNotifier;
 use Modules\Ecommerce\Support\CommerceException;
+use Modules\Ecommerce\Support\Currency;
 use Modules\Ecommerce\Support\Money;
 use Symfony\Component\HttpFoundation\Response;
 
@@ -111,6 +112,8 @@ class OrderController extends Controller
 
     public function create(): View
     {
+        $baseCurrency = Currency::base();
+
         $variants = Variant::query()
             ->with('product.translations')
             ->where('is_active', true)
@@ -123,7 +126,7 @@ class OrderController extends Controller
             ->map(fn (Variant $variant) => [
                 'id' => $variant->id,
                 'label' => trim($variant->product->displayName().' '.$variant->label())
-                    .' — '.Money::format($variant->price)
+                    .' — '.Money::format($variant->price, $baseCurrency)
                     .' ('.__('ecommerce.orders.in_stock', ['count' => $variant->stock]).')',
             ]);
 
@@ -134,7 +137,7 @@ class OrderController extends Controller
                 ->orderBy('name')
                 ->limit(1000)
                 ->get(['id', 'name', 'email']),
-            'methods' => $this->payments->available(),
+            'methods' => $this->payments->available($baseCurrency),
         ]);
     }
 
@@ -146,7 +149,8 @@ class OrderController extends Controller
                 $request->lines(),
                 $request->validated('payment_method_id'),
                 $request->validated(),
-                $request->validated('coupon_code')
+                $request->validated('coupon_code'),
+                currency: Currency::base()
             );
         } catch (CommerceException $exception) {
             return back()->withInput()->with('error', $exception->getMessage());

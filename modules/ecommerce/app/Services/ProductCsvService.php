@@ -8,6 +8,8 @@ use InvalidArgumentException;
 use Modules\Ecommerce\Models\Product;
 use Modules\Ecommerce\Models\ProductTranslation;
 use Modules\Ecommerce\Models\Variant;
+use Modules\Ecommerce\Models\VariantPrice;
+use Modules\Ecommerce\Support\Currency;
 use Modules\Ecommerce\Support\Money;
 use Throwable;
 
@@ -18,6 +20,25 @@ class ProductCsvService
         'price', 'compare_at_price', 'stock', 'is_active',
     ];
 
+    public function __construct(
+        protected ?PriceHistoryService $priceHistory = null
+    ) {}
+
+    /**
+     * @return list<string>
+     */
+    public function columns(): array
+    {
+        $columns = self::COLUMNS;
+
+        foreach ($this->currencyCodes() as $code) {
+            $columns[] = 'price_'.$code;
+            $columns[] = 'compare_at_price_'.$code;
+        }
+
+        return $columns;
+    }
+
     /**
      * Export products and their variants as CSV.
      *
@@ -26,8 +47,10 @@ class ProductCsvService
     public function export(iterable $products): string
     {
         $handle = fopen('php://temp', 'r+');
+        $baseCurrency = Currency::base();
+        $currencyCodes = $this->currencyCodes();
 
-        fputcsv($handle, self::COLUMNS, ',', '"', '');
+        fputcsv($handle, $this->columns(), ',', '"', '');
 
         foreach ($products as $product) {
             $translation = $product->translations->firstWhere('locale', app('translator')->getLocale())
@@ -44,25 +67,50 @@ class ProductCsvService
             $variants = $product->variants;
 
             if ($variants->isEmpty()) {
-                fputcsv($handle, array_merge($base, [
+                $row = array_merge($base, [
                     'sku' => '',
                     'price' => '',
                     'compare_at_price' => '',
                     'stock' => '',
                     'is_active' => '',
-                ]), ',', '"', '');
+                ]);
+
+                foreach ($currencyCodes as $code) {
+                    $row['price_'.$code] = '';
+                    $row['compare_at_price_'.$code] = '';
+                }
+
+                fputcsv($handle, $row, ',', '"', '');
 
                 continue;
             }
 
             foreach ($variants as $variant) {
-                fputcsv($handle, array_merge($base, [
+                $variant->loadMissing('prices');
+                $overrides = $variant->prices->keyBy(
+                    fn (VariantPrice $price): string => strtoupper(trim((string) $price->currency))
+                );
+
+                $row = array_merge($base, [
                     'sku' => $this->neutralize((string) ($variant->sku ?? '')),
-                    'price' => Money::toDecimal($variant->price),
-                    'compare_at_price' => Money::toDecimal($variant->compare_at_price),
+                    'price' => Money::toDecimal($variant->price, $baseCurrency),
+                    'compare_at_price' => Money::toDecimal($variant->compare_at_price, $baseCurrency),
                     'stock' => (string) $variant->stock,
                     'is_active' => $variant->is_active ? '1' : '0',
-                ]), ',', '"', '');
+                ]);
+
+                foreach ($currencyCodes as $code) {
+                    $override = $overrides->get($code);
+
+                    $row['price_'.$code] = $override !== null
+                        ? Money::toDecimal($override->price, $code)
+                        : '';
+                    $row['compare_at_price_'.$code] = $override !== null
+                        ? Money::toDecimal($override->compare_at_price, $code)
+                        : '';
+                }
+
+                fputcsv($handle, $row, ',', '"', '');
             }
         }
 
@@ -154,8 +202,15 @@ class ProductCsvService
             throw new InvalidArgumentException("Invalid status [{$status}].");
         }
 
-        $price = $this->parseMoney($row['price'] ?? '', 'price');
-        $compareAtPrice = $this->parseMoney($row['compare_at_price'] ?? '', 'compare_at_price');
+        $baseCurrency = Currency::base();
+        $price = $this->parseMoney($row['price'] ?? '', 'price', $baseCurrency);
+        $compareAtPrice = $this->parseMoney($row['compare_at_price'] ?? '', 'compare_at_price', $baseCurrency);
+
+        if ($price !== null && $compareAtPrice !== null && $compareAtPrice <= $price) {
+            throw new InvalidArgumentException(__('ecommerce.errors.compare_price'));
+        }
+
+        $currencyPrices = $this->parseCurrencyPrices($row);
 
         $stock = null;
 
@@ -262,12 +317,21 @@ class ProductCsvService
             $translation->save();
         }
 
+        $oldBasePrice = ($variant !== null && $variant->exists) ? (int) $variant->price : null;
+        $oldEffectivePrices = [];
+
+        if ($variant !== null && $variant->exists) {
+            foreach (array_keys($currencyPrices) as $code) {
+                $oldEffectivePrices[$code] = $this->effectivePriceFor($variant, $code);
+            }
+        }
+
         if ($variant === null || ! $variant->exists) {
             if ($price === null) {
                 throw new InvalidArgumentException('Price is required for a new variant.');
             }
 
-            $product->variants()->create([
+            $variant = $product->variants()->create([
                 'sku' => $sku !== '' ? $sku : null,
                 'options' => [],
                 'price' => $price,
@@ -294,19 +358,174 @@ class ProductCsvService
             }
 
             $variant->save();
+
+            if ($price !== null && $oldBasePrice !== null && $oldBasePrice !== $price) {
+                $this->history()->record(
+                    $variant,
+                    $oldBasePrice,
+                    $price,
+                    $this->userId(),
+                    $baseCurrency
+                );
+            }
         }
+
+        $this->syncCurrencyPrices($variant, $currencyPrices, $oldEffectivePrices, $this->userId());
 
         return $creating ? 'created' : 'updated';
     }
 
-    protected function parseMoney(string $value, string $field): ?int
+    /**
+     * @param  array<string, string>  $row
+     * @return array<string, array{price_provided: bool, price: ?int, compare_at_price: ?int}>
+     */
+    protected function parseCurrencyPrices(array $row): array
+    {
+        $parsed = [];
+        $acceptedCodes = $this->currencyCodes();
+        $baseCurrency = Currency::base();
+        $currencyColumns = [];
+
+        foreach ($row as $key => $value) {
+            if (! preg_match('/^(compare_at_price|price)_(.+)$/', (string) $key, $matches)) {
+                continue;
+            }
+
+            $kind = $matches[1];
+            $columnCode = strtoupper($matches[2]);
+            $code = Currency::normalize($columnCode);
+
+            if ($code === null) {
+                throw new InvalidArgumentException("Unsupported currency [{$columnCode}] for column [{$key}].");
+            }
+
+            if ($code === $baseCurrency) {
+                throw new InvalidArgumentException("Currency [{$code}] is the base currency; use [{$kind}] instead of [{$key}].");
+            }
+
+            if (! in_array($code, $acceptedCodes, true)) {
+                throw new InvalidArgumentException("Currency [{$code}] is not active for column [{$key}].");
+            }
+
+            if (isset($currencyColumns[$code][$kind])) {
+                throw new InvalidArgumentException("Duplicate currency column [{$key}] for [{$code}].");
+            }
+
+            $currencyColumns[$code][$kind] = (string) $key;
+        }
+
+        foreach ($currencyColumns as $code => $columns) {
+            $priceKey = $columns['price'] ?? null;
+            $compareKey = $columns['compare_at_price'] ?? null;
+
+            $rawPrice = $priceKey !== null ? trim((string) ($row[$priceKey] ?? '')) : '';
+            $rawCompare = $compareKey !== null ? trim((string) ($row[$compareKey] ?? '')) : '';
+
+            if ($rawPrice === '' && $rawCompare !== '') {
+                throw new InvalidArgumentException(
+                    __('ecommerce.errors.price_compare_currency', ['currency' => $code])
+                );
+            }
+
+            $priceMinor = $rawPrice === ''
+                ? null
+                : $this->parseMoney($rawPrice, 'price_'.$code, $code);
+            $compareMinor = $rawCompare === ''
+                ? null
+                : $this->parseMoney($rawCompare, 'compare_at_price_'.$code, $code);
+
+            if ($priceMinor !== null && $compareMinor !== null && $compareMinor <= $priceMinor) {
+                throw new InvalidArgumentException(__('ecommerce.errors.compare_price'));
+            }
+
+            $parsed[$code] = [
+                'price_provided' => $priceMinor !== null,
+                'price' => $priceMinor,
+                'compare_at_price' => $compareMinor,
+            ];
+        }
+
+        return $parsed;
+    }
+
+    /**
+     * @param  array<string, array{price_provided: bool, price: ?int, compare_at_price: ?int}>  $currencyPrices
+     * @param  array<string, ?int>  $oldEffectivePrices
+     */
+    protected function syncCurrencyPrices(
+        Variant $variant,
+        array $currencyPrices,
+        array $oldEffectivePrices,
+        ?string $userId
+    ): void {
+        foreach ($currencyPrices as $code => $data) {
+            if ($data['price_provided'] && $data['price'] !== null) {
+                VariantPrice::query()->updateOrCreate(
+                    ['variant_id' => $variant->getKey(), 'currency' => $code],
+                    ['price' => $data['price'], 'compare_at_price' => $data['compare_at_price']]
+                );
+                $newEffective = $data['price'];
+            } else {
+                $variant->prices()->where('currency', $code)->delete();
+                $newEffective = $this->fallbackPriceFor((int) $variant->price, $code);
+            }
+
+            if (array_key_exists($code, $oldEffectivePrices)) {
+                $oldEffective = $oldEffectivePrices[$code];
+
+                if ($oldEffective !== null && $newEffective !== null && $oldEffective !== $newEffective) {
+                    $this->history()->record($variant, $oldEffective, $newEffective, $userId, $code);
+                }
+            }
+        }
+    }
+
+    protected function effectivePriceFor(Variant $variant, string $code): ?int
+    {
+        try {
+            return $variant->priceFor($code);
+        } catch (Throwable) {
+            return null;
+        }
+    }
+
+    protected function fallbackPriceFor(int $baseMinor, string $code): ?int
+    {
+        try {
+            return Currency::convertFromBase($baseMinor, $code);
+        } catch (Throwable) {
+            return null;
+        }
+    }
+
+    /**
+     * @return list<string>
+     */
+    protected function currencyCodes(): array
+    {
+        return Currency::activeNonBase();
+    }
+
+    protected function history(): PriceHistoryService
+    {
+        return $this->priceHistory ??= app(PriceHistoryService::class);
+    }
+
+    protected function userId(): ?string
+    {
+        $userId = auth()->id();
+
+        return $userId !== null ? (string) $userId : null;
+    }
+
+    protected function parseMoney(string $value, string $field, ?string $currency = null): ?int
     {
         if ($value === '') {
             return null;
         }
 
         try {
-            return Money::toCents($value);
+            return Money::toCents($value, $currency ?? Currency::base());
         } catch (InvalidArgumentException) {
             throw new InvalidArgumentException("Invalid {$field} [{$value}].");
         }

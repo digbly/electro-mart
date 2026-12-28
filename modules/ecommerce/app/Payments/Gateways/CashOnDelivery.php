@@ -6,6 +6,7 @@ use Modules\Ecommerce\Models\Order;
 use Modules\Ecommerce\Models\PaymentMethod;
 use Modules\Ecommerce\Payments\PaymentGateway;
 use Modules\Ecommerce\Payments\PaymentIntent;
+use Modules\Ecommerce\Support\Currency;
 
 class CashOnDelivery implements PaymentGateway
 {
@@ -32,6 +33,11 @@ class CashOnDelivery implements PaymentGateway
     public function isOnline(): bool
     {
         return false;
+    }
+
+    public function supportsCurrency(string $currency): bool
+    {
+        return Currency::isSupported($currency);
     }
 
     public function initiate(Order $order, PaymentMethod $method, string $returnUrl, string $cancelUrl): PaymentIntent
