@@ -27,6 +27,7 @@ use Modules\Ecommerce\Models\ProductTranslation;
 use Modules\Ecommerce\Models\ShippingRate;
 use Modules\Ecommerce\Models\ShippingZone;
 use Modules\Ecommerce\Models\Variant;
+use Nwidart\Modules\Facades\Module;
 use Throwable;
 
 class ElectroMartDemoSeeder extends Seeder
@@ -40,6 +41,8 @@ class ElectroMartDemoSeeder extends Seeder
 
     public function run(): void
     {
+        Module::find('Ecommerce')?->enable();
+
         $this->seedSettings();
         $this->seedThemeSettings();
         $this->seedCategories();
