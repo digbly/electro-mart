@@ -592,13 +592,21 @@ class SeedElectroMartCommand extends Command
             }
 
             if ($media === null) {
-                try {
-                    $item->addMedia($path)
-                        ->usingFileName($expectedFile)
-                        ->toMediaCollection('default');
-                } catch (Throwable) {
-                    // Image conversions may be unavailable on some servers; the
-                    // original file is still stored by the media library.
+                $tempDir = storage_path('framework/demo-seed');
+                File::ensureDirectoryExists($tempDir);
+                $tempPath = $tempDir.'/'.uniqid('electro-mart-').'-'.$expectedFile;
+
+                if (@copy($path, $tempPath)) {
+                    try {
+                        $item->addMedia($tempPath)
+                            ->usingFileName($expectedFile)
+                            ->toMediaCollection('default');
+                    } catch (Throwable) {
+                        // Image conversions may be unavailable on some servers; the
+                        // original file is still stored by the media library.
+                    } finally {
+                        @unlink($tempPath);
+                    }
                 }
 
                 $item->refresh();

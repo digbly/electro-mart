@@ -137,7 +137,8 @@ routes/web.php                 # Locale-aware storefront routes
 - **Menus**: Appearance → Menus, then assign menus to the registered locations.
 - **Product catalogue**: manage products, categories, coupons, shipping, payments and orders from the Shop section in the admin sidebar.
 - **Translations**: edit `resources/lang/en/frontend.php` and `resources/lang/vi/frontend.php` (all keys must exist in both locales).
-- **Branding & images**: replace the SVG files under `public/images/electro-mart/` or upload media from the admin Media library.
+- **Branding & images**: replace the SVG files under `public/images/electro-mart/` and the real product photos under `database/data/electro-mart/images/products/`, or upload media from the admin Media library.
+- **Demo seeding**: run `php artisan electro-mart:seed` to (re)seed the bundled data idempotently on any environment.
 
 ### Adding a new homepage block
 
