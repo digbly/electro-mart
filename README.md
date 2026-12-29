@@ -40,7 +40,7 @@ Built with **Laravel 12 · Blade · Alpine.js · Tailwind CSS 4 · Vite 7**, usi
 
 The `php artisan electro-mart:seed` command installs an idempotent bilingual demo store from the bundled dataset in `database/data/electro-mart/store.json` and the real product photographs in `database/data/electro-mart/images/`:
 
-- 29 products across 13 categories with variants and prices in VND
+- 29 products across 13 categories with variants and prices in USD
 - 4 coupons (`EGA15`, `EGA30`, `EGA50`, `FSHIP`)
 - Cash on delivery and bank transfer payment methods
 - Vietnam shipping zone with standard and free shipping rates
@@ -109,7 +109,7 @@ database/
 ├── data/electro-mart/
 │   ├── store.json             # Bundled bilingual demo dataset (settings, catalogue, pages, menus)
 │   └── images/                # Real product photographs + logo seeded through the Media Library
-├── migrations/                # Includes the default VND base currency setting migration
+├── migrations/                # Includes the default USD base currency setting migration
 └── seeders/
     └── DatabaseSeeder.php     # Creates the default test user
 
@@ -150,8 +150,8 @@ routes/web.php                 # Locale-aware storefront routes
 
 The template uses the ecommerce module's multi-currency system (module v1.1.0):
 
-- The shop's base currency is set to **VND** by default through the `ecommerce_base_currency` setting (seeded by migration and `php artisan electro-mart:seed`).
-- VND has zero decimal places, so prices are stored as whole đồng minor units and formatted through the module's `Currency` and `Money` helpers (e.g. `₫19,290,000`).
+- The shop's base currency is set to **USD** by default through the `ecommerce_base_currency` setting (seeded by migration and `php artisan electro-mart:seed`).
+- USD has two decimal places, so prices are stored as integer cents and formatted through the module's `Currency` and `Money` helpers (e.g. `$771.60`).
 - Admins can configure additional active currencies, exchange rates and the base currency under **Shop → Settings** before catalogue or order data exists.
 - Cart totals, coupons, shipping rates, payment methods and order snapshots all follow the module's currency rules.
 

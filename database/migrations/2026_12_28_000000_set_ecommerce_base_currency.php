@@ -7,8 +7,8 @@ use Illuminate\Support\Facades\Schema;
 return new class extends Migration
 {
     /**
-     * Start the storefront with Vietnamese đồng as the base currency. Admins
-     * can still change it under Shop settings before adding catalogue data.
+     * Start the storefront with US dollars as the base currency. Admins can
+     * still change it under Shop settings before adding catalogue data.
      */
     public function up(): void
     {
@@ -22,7 +22,7 @@ return new class extends Migration
             DB::table('settings')->insert([
                 'code' => 'ecommerce_base_currency',
                 'translatable' => false,
-                'value' => 'VND',
+                'value' => 'USD',
             ]);
         }
     }
@@ -32,7 +32,7 @@ return new class extends Migration
         if (Schema::hasTable('settings')) {
             DB::table('settings')
                 ->where('code', 'ecommerce_base_currency')
-                ->where('value', 'VND')
+                ->where('value', 'USD')
                 ->delete();
         }
     }

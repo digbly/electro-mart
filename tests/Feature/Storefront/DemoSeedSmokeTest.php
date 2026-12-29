@@ -33,7 +33,7 @@ class DemoSeedSmokeTest extends TestCase
             ->assertOk()
             ->assertViewIs('frontend.pages.home');
 
-        $this->assertSame('VND', Currency::base());
+        $this->assertSame('USD', Currency::base());
 
         $this->get('/collections/all')
             ->assertOk()
@@ -47,7 +47,7 @@ class DemoSeedSmokeTest extends TestCase
         $this->get('/products/google-tivi-sony-4k-43-inch-kd-43x77l')
             ->assertOk()
             ->assertViewIs('frontend.pages.product')
-            ->assertSee('₫19,290,000');
+            ->assertSee('$771.60');
 
         $this->get('/collections/tvs-sound')
             ->assertOk()

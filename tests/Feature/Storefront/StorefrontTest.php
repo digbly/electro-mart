@@ -29,7 +29,7 @@ class StorefrontTest extends TestCase
         Setting::set('multiple_language', 'none');
     }
 
-    protected function makeProduct(string $slug = 'sony-tv', int $price = 19000000, int $compare = 22000000, int $stock = 10, array $attributes = []): array
+    protected function makeProduct(string $slug = 'sony-tv', int $price = 19000, int $compare = 22000, int $stock = 10, array $attributes = []): array
     {
         $product = Product::query()->create(array_merge([
             'status' => Product::STATUS_PUBLISHED,
@@ -98,7 +98,7 @@ class StorefrontTest extends TestCase
             'zone_id' => $zone->id,
             'name' => 'Standard',
             'type' => ShippingRate::TYPE_FLAT,
-            'price' => 30000,
+            'price' => 3000,
             'is_active' => true,
             'position' => 0,
         ]);
@@ -108,7 +108,7 @@ class StorefrontTest extends TestCase
 
     public function test_catalog_lists_published_products_with_filters(): void
     {
-        [$product, $variant] = $this->makeProduct('sony-tv', 19000000, 22000000, 10);
+        [$product, $variant] = $this->makeProduct('sony-tv', 19000, 22000, 10);
         $category = $this->makeCategory();
         $product->categories()->sync([$category->id]);
 
@@ -127,7 +127,7 @@ class StorefrontTest extends TestCase
             ->assertOk()
             ->assertViewIs('frontend.pages.catalog')
             ->assertSee('Sony Bravia sony-tv')
-            ->assertSee('₫19,000,000')
+            ->assertSee('$190.00')
             ->assertDontSee('Hidden product');
 
         $this->get('/collections/'.$category->translations()->first()->slug)
@@ -135,14 +135,14 @@ class StorefrontTest extends TestCase
             ->assertViewIs('frontend.pages.catalog')
             ->assertSee('Sony Bravia sony-tv');
 
-        $this->get('/collections/all?min_price=20000000')
+        $this->get('/collections/all?min_price=200')
             ->assertOk()
             ->assertDontSee('Sony Bravia sony-tv');
     }
 
     public function test_product_page_shows_variants_and_allows_review_submission(): void
     {
-        [$product, $variant] = $this->makeProduct('sony-tv', 19000000, 22000000, 10);
+        [$product, $variant] = $this->makeProduct('sony-tv', 19000, 22000, 10);
 
         $this->get('/products/sony-tv')
             ->assertOk()
@@ -166,7 +166,7 @@ class StorefrontTest extends TestCase
 
     public function test_guest_cart_add_update_apply_coupon_and_remove(): void
     {
-        [, $variant] = $this->makeProduct('sony-tv', 19000000, 22000000, 10);
+        [, $variant] = $this->makeProduct('sony-tv', 19000, 22000, 10);
         Coupon::query()->create([
             'code' => 'SAVE10',
             'type' => Coupon::TYPE_PERCENT,
@@ -182,13 +182,13 @@ class StorefrontTest extends TestCase
             ->assertOk()
             ->assertViewIs('frontend.pages.cart')
             ->assertSee('Sony Bravia sony-tv')
-            ->assertSee('₫38,000,000');
+            ->assertSee('$380.00');
 
         $this->patch("/cart/items/{$variant->id}", ['quantity' => 1])->assertRedirect('/cart');
-        $this->get('/cart')->assertSee('₫19,000,000');
+        $this->get('/cart')->assertSee('$190.00');
 
         $this->post('/cart/coupon', ['coupon_code' => 'SAVE10'])->assertRedirect();
-        $this->get('/cart')->assertSee('₫1,900,000');
+        $this->get('/cart')->assertSee('$19.00');
 
         $this->delete("/cart/items/{$variant->id}")->assertRedirect('/cart');
         $this->delete('/cart/coupon')->assertRedirect();
@@ -197,7 +197,7 @@ class StorefrontTest extends TestCase
 
     public function test_guest_can_checkout_with_cash_on_delivery(): void
     {
-        [$product, $variant] = $this->makeProduct('sony-tv', 19000000, 22000000, 5);
+        [$product, $variant] = $this->makeProduct('sony-tv', 19000, 22000, 5);
         [$method, $rate] = $this->seedPaymentAndShipping();
 
         $this->post('/cart/items', ['variant_id' => $variant->id, 'quantity' => 1]);
@@ -222,7 +222,7 @@ class StorefrontTest extends TestCase
 
         $this->assertSame(Order::query()->count(), 1);
         $this->assertSame('Nguyen Van A', $order->customer_name);
-        $this->assertSame(19000000 + 30000, (int) $order->total);
+        $this->assertSame(19000 + 3000, (int) $order->total);
         $this->assertSame(4, (int) $variant->fresh()->stock);
 
         $this->get('/orders/'.$order->number)
@@ -234,7 +234,7 @@ class StorefrontTest extends TestCase
 
     public function test_home_blocks_render_dynamic_storefront_content(): void
     {
-        [$product] = $this->makeProduct('sony-tv', 19000000, 22000000, 10);
+        [$product] = $this->makeProduct('sony-tv', 19000, 22000, 10);
         $category = $this->makeCategory();
         $product->categories()->sync([$category->id]);
 
@@ -242,7 +242,7 @@ class StorefrontTest extends TestCase
             'code' => 'EGA15',
             'type' => Coupon::TYPE_PERCENT,
             'value' => 15,
-            'min_subtotal' => 500000,
+            'min_subtotal' => 2000,
             'is_active' => true,
         ]);
 
@@ -295,7 +295,7 @@ class StorefrontTest extends TestCase
             'product_id' => $product->id,
             'sku' => 'VI-TV',
             'options' => [],
-            'price' => 1000000,
+            'price' => 100000,
             'stock' => 3,
             'is_active' => true,
         ]);
