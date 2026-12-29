@@ -1,0 +1,2810 @@
+{
+  "settings": {
+    "sitename": "Electro Mart",
+    "multiple_language": "prefix",
+    "language": "en",
+    "ecommerce_base_currency": "VND",
+    "logo": "logo.svg",
+    "translations": {
+      "en": {
+        "title": "Electro Mart",
+        "description": "Shop TVs, audio, fridges, laundry, air care, kitchen appliances, mobile gadgets and personal care products at Electro Mart."
+      },
+      "vi": {
+        "title": "Electro Mart",
+        "description": "Mua sắm Tivi, âm thanh, tủ lạnh, máy giặt, điện máy gia dụng và thiết bị công nghệ chính hãng tại Electro Mart."
+      }
+    }
+  },
+  "theme_settings": {
+    "hero_image": "/images/electro-mart/hero.svg",
+    "hero_eyebrow": "Welcome to Electro Mart",
+    "hero_title": "Smart appliances for a modern home",
+    "hero_subtitle": "Genuine TVs, speakers, fridges, laundry and kitchen appliances with fast delivery and 0% installment.",
+    "hero_cta_label": "Shop all deals",
+    "hero_cta_url": "/collections/all?sale=1",
+    "flash_sale_ends_at": null,
+    "announcement": "Free shipping on orders from 500,000₫ — 0% installment available",
+    "hotline": "1900 6750",
+    "hotline_hours": "8:00 - 20:00",
+    "support_phone": "1900 9999",
+    "warranty_phone": "1900 8888",
+    "email": "support@electromart.test",
+    "address": "70 Lu Gia Street, District 11, Ho Chi Minh City",
+    "tax_code": "0123456789",
+    "banner_primary_title": "TV & Sound deals",
+    "banner_primary_subtitle": "Save up to 30% on selected TVs, soundbars and karaoke speakers.",
+    "banner_primary_url": "/collections/all?sale=1",
+    "banner_secondary_title": "Kitchen & Cooling offers",
+    "banner_secondary_subtitle": "Inverter fridges, washing machines and air conditioners at great prices.",
+    "banner_secondary_url": "/collections/all?sale=1",
+    "footer_about": "Electro Mart is a trusted electrical appliances store offering genuine products, competitive prices, fast delivery and dedicated customer support.",
+    "footer_note": "© 2026 Electro Mart. All rights reserved.",
+    "newsletter_title": "Get the best deals first",
+    "newsletter_description": "Sign up for weekly promotions, new arrivals and appliance buying tips.",
+    "social_facebook": "https://www.facebook.com/electromart",
+    "social_youtube": "https://www.youtube.com/@electromart",
+    "social_tiktok": "https://www.tiktok.com/@electromart",
+    "social_instagram": "https://www.instagram.com/electromart",
+    "social_zalo": "https://zalo.me/electromart",
+    "chat_zalo_url": "https://zalo.me/electromart",
+    "chat_messenger_url": "https://m.me/electromart",
+    "home_page": "01a2bd05-61e3-734f-8dbb-ca2e9f82883b"
+  },
+  "categories": [
+    {
+      "slug": "tvs-sound",
+      "parent": null,
+      "position": 0,
+      "translations": {
+        "en": {
+          "name": "TVs, Audio & Karaoke",
+          "slug": "tvs-sound",
+          "description": "Smart TVs, soundbars, karaoke speakers and home audio."
+        },
+        "vi": {
+          "name": "Tivi, Loa, Âm thanh",
+          "slug": "tvs-sound-vi",
+          "description": "Tivi thông minh, loa thanh, loa karaoke và âm thanh gia đình."
+        }
+      }
+    },
+    {
+      "slug": "tvs",
+      "parent": "tvs-sound",
+      "position": 0,
+      "translations": {
+        "en": {
+          "name": "TVs",
+          "slug": "tvs",
+          "description": "Smart TVs and 4K LED, QLED televisions."
+        },
+        "vi": {
+          "name": "Tivi",
+          "slug": "tvs-vi",
+          "description": "Tivi thông minh, tivi LED 4K và QLED."
+        }
+      }
+    },
+    {
+      "slug": "fridges",
+      "parent": "refrigeration",
+      "position": 0,
+      "translations": {
+        "en": {
+          "name": "Fridges",
+          "slug": "fridges",
+          "description": "Inverter refrigerators, side-by-side and multi-door models."
+        },
+        "vi": {
+          "name": "Tủ lạnh",
+          "slug": "fridges-vi",
+          "description": "Tủ lạnh inverter, tủ lạnh side by side và nhiều cửa."
+        }
+      }
+    },
+    {
+      "slug": "cookers",
+      "parent": "kitchen",
+      "position": 0,
+      "translations": {
+        "en": {
+          "name": "Cookers",
+          "slug": "cookers",
+          "description": "Rice cookers and electric cooking appliances."
+        },
+        "vi": {
+          "name": "Nồi cơm điện",
+          "slug": "cookers-vi",
+          "description": "Nồi cơm điện và thiết bị nấu nướng điện."
+        }
+      }
+    },
+    {
+      "slug": "refrigeration",
+      "parent": null,
+      "position": 1,
+      "translations": {
+        "en": {
+          "name": "Refrigeration",
+          "slug": "refrigeration",
+          "description": "Inverter fridges, freezers and coolers for every kitchen."
+        },
+        "vi": {
+          "name": "Tủ lạnh, Tủ đông, Tủ mát",
+          "slug": "refrigeration-vi",
+          "description": "Tủ lạnh inverter, tủ đông và tủ mát cho mọi gian bếp."
+        }
+      }
+    },
+    {
+      "slug": "speakers",
+      "parent": "tvs-sound",
+      "position": 1,
+      "translations": {
+        "en": {
+          "name": "Speakers",
+          "slug": "speakers",
+          "description": "Bluetooth speakers and computer speakers."
+        },
+        "vi": {
+          "name": "Loa",
+          "slug": "speakers-vi",
+          "description": "Loa Bluetooth và loa vi tính."
+        }
+      }
+    },
+    {
+      "slug": "laundry",
+      "parent": null,
+      "position": 2,
+      "translations": {
+        "en": {
+          "name": "Laundry",
+          "slug": "laundry",
+          "description": "Washing machines and dryers with inverter technology."
+        },
+        "vi": {
+          "name": "Máy giặt, Máy sấy",
+          "slug": "laundry-vi",
+          "description": "Máy giặt và máy sấy ứng dụng công nghệ inverter."
+        }
+      }
+    },
+    {
+      "slug": "karaoke",
+      "parent": "tvs-sound",
+      "position": 2,
+      "translations": {
+        "en": {
+          "name": "Karaoke",
+          "slug": "karaoke",
+          "description": "Portable karaoke speakers and trolley speakers."
+        },
+        "vi": {
+          "name": "Karaoke",
+          "slug": "karaoke-vi",
+          "description": "Loa karaoke xách tay và loa kéo karaoke."
+        }
+      }
+    },
+    {
+      "slug": "air-care",
+      "parent": null,
+      "position": 3,
+      "translations": {
+        "en": {
+          "name": "Air Conditioning & Fans",
+          "slug": "air-care",
+          "description": "Inverter air conditioners, air coolers and fans."
+        },
+        "vi": {
+          "name": "Máy lạnh, Quạt điều hoà",
+          "slug": "air-care-vi",
+          "description": "Máy lạnh inverter, quạt điều hoà và quạt làm mát."
+        }
+      }
+    },
+    {
+      "slug": "kitchen",
+      "parent": null,
+      "position": 4,
+      "translations": {
+        "en": {
+          "name": "Kitchen Appliances",
+          "slug": "kitchen",
+          "description": "Microwaves, rice cookers and essential kitchen helpers."
+        },
+        "vi": {
+          "name": "Đồ dùng nhà bếp",
+          "slug": "kitchen-vi",
+          "description": "Lò vi sóng, nồi cơm điện và đồ dùng nhà bếp thiết yếu."
+        }
+      }
+    },
+    {
+      "slug": "home-living",
+      "parent": null,
+      "position": 5,
+      "translations": {
+        "en": {
+          "name": "Home & Living",
+          "slug": "home-living",
+          "description": "Vacuum cleaners, water purifiers and home comfort products."
+        },
+        "vi": {
+          "name": "Gia dụng gia đình",
+          "slug": "home-living-vi",
+          "description": "Máy hút bụi, máy lọc nước và thiết bị tiện ích gia đình."
+        }
+      }
+    },
+    {
+      "slug": "mobile-gadgets",
+      "parent": null,
+      "position": 6,
+      "translations": {
+        "en": {
+          "name": "Mobile & Gadgets",
+          "slug": "mobile-gadgets",
+          "description": "Smartphones, tablets and mobile accessories."
+        },
+        "vi": {
+          "name": "Thiết bị di động",
+          "slug": "mobile-gadgets-vi",
+          "description": "Điện thoại thông minh, máy tính bảng và phụ kiện di động."
+        }
+      }
+    },
+    {
+      "slug": "health-beauty",
+      "parent": null,
+      "position": 7,
+      "translations": {
+        "en": {
+          "name": "Health & Beauty",
+          "slug": "health-beauty",
+          "description": "Hair dryers, shavers and personal care appliances."
+        },
+        "vi": {
+          "name": "Gia dụng sức khoẻ",
+          "slug": "health-beauty-vi",
+          "description": "Máy sấy tóc, máy cạo râu và thiết bị chăm sóc cá nhân."
+        }
+      }
+    }
+  ],
+  "products": [
+    {
+      "slug": "google-tivi-sony-4k-43-inch-kd-43x77l",
+      "status": "published",
+      "brand": "Sony",
+      "options": [],
+      "images": [
+        "products/google-tivi-sony-4k-43-inch-kd-43x77l.jpg"
+      ],
+      "rating_avg": 4.8,
+      "rating_count": 32,
+      "categories": [
+        "tvs-sound",
+        "tvs"
+      ],
+      "translations": {
+        "en": {
+          "name": "Google Tivi Sony 4K 43 inch KD-43X77L",
+          "slug": "google-tivi-sony-4k-43-inch-kd-43x77l",
+          "description": "43-inch 4K Google TV with Sony X-Reality PRO picture processing, Dolby Audio and built-in Chromecast.",
+          "content": "<p>43-inch 4K Google TV with Sony X-Reality PRO picture processing, Dolby Audio and built-in Chromecast.</p>\n<h2>Key features</h2>\n<ul>\n<li>Genuine Google Tivi Sony 4K 43 inch KD-43X77L covered by the manufacturer warranty.</li>\n<li>Modern design with energy-efficient operation for everyday family use.</li>\n<li>Fast nationwide delivery with installation guidance and setup support.</li>\n</ul>\n<h2>Electro Mart service</h2>\n<p>Free standard delivery on orders from 500,000₫, 0% installment with eligible cards and a 30-day return policy for manufacturer defects.</p>",
+          "meta_title": "Google Tivi Sony 4K 43 inch KD-43X77L",
+          "meta_description": "43-inch 4K Google TV with Sony X-Reality PRO picture processing, Dolby Audio and built-in Chromecast."
+        },
+        "vi": {
+          "name": "Google Tivi Sony 4K 43 inch KD-43X77L",
+          "slug": "google-tivi-sony-4k-43-inch-kd-43x77l-vi",
+          "description": "Tivi Google TV 4K 43 inch với bộ xử lý hình ảnh X-Reality PRO, Dolby Audio và Chromecast tích hợp.",
+          "content": "<p>Tivi Google TV 4K 43 inch với bộ xử lý hình ảnh X-Reality PRO, Dolby Audio và Chromecast tích hợp.</p>\n<h2>Đặc điểm nổi bật</h2>\n<ul>\n<li>Sản phẩm chính hãng Google Tivi Sony 4K 43 inch KD-43X77L, bảo hành theo tiêu chuẩn nhà sản xuất.</li>\n<li>Thiết kế hiện đại, vận hành tiết kiệm điện và thân thiện với gia đình.</li>\n<li>Giao hàng nhanh trên toàn quốc, hỗ trợ lắp đặt và hướng dẫn sử dụng.</li>\n</ul>\n<h2>Dịch vụ tại Electro Mart</h2>\n<p>Miễn phí giao hàng cho đơn từ 500.000₫, trả góp 0% qua thẻ tín dụng và hỗ trợ đổi trả trong 30 ngày nếu lỗi kỹ thuật từ nhà sản xuất.</p>",
+          "meta_title": "Google Tivi Sony 4K 43 inch KD-43X77L",
+          "meta_description": "Tivi Google TV 4K 43 inch với bộ xử lý hình ảnh X-Reality PRO, Dolby Audio và Chromecast tích hợp."
+        }
+      },
+      "variants": [
+        {
+          "sku": "EM-GOOGLE-TIVI-SONY-4K-43-INCH-KD-43X77L",
+          "options": [],
+          "price": 19290000,
+          "compare_at_price": 22870000,
+          "stock": 18,
+          "allow_backorder": false,
+          "low_stock_threshold": null,
+          "is_active": true,
+          "position": 0
+        }
+      ]
+    },
+    {
+      "slug": "google-tivi-qled-tcl-4k-tcl69b",
+      "status": "published",
+      "brand": "TCL",
+      "options": [],
+      "images": [
+        "products/google-tivi-qled-tcl-4k-tcl69b.jpg"
+      ],
+      "rating_avg": 4.7,
+      "rating_count": 24,
+      "categories": [
+        "tvs-sound",
+        "tvs"
+      ],
+      "translations": {
+        "en": {
+          "name": "Google Tivi QLED TCL 4K TCL69B",
+          "slug": "google-tivi-qled-tcl-4k-tcl69b",
+          "description": "QLED 4K Google TV with HDR10+, Dolby Vision and a slim bezel-less design for immersive entertainment.",
+          "content": "<p>QLED 4K Google TV with HDR10+, Dolby Vision and a slim bezel-less design for immersive entertainment.</p>\n<h2>Key features</h2>\n<ul>\n<li>Genuine Google Tivi QLED TCL 4K TCL69B covered by the manufacturer warranty.</li>\n<li>Modern design with energy-efficient operation for everyday family use.</li>\n<li>Fast nationwide delivery with installation guidance and setup support.</li>\n</ul>\n<h2>Electro Mart service</h2>\n<p>Free standard delivery on orders from 500,000₫, 0% installment with eligible cards and a 30-day return policy for manufacturer defects.</p>",
+          "meta_title": "Google Tivi QLED TCL 4K TCL69B",
+          "meta_description": "QLED 4K Google TV with HDR10+, Dolby Vision and a slim bezel-less design for immersive entertainment."
+        },
+        "vi": {
+          "name": "Google Tivi QLED TCL 4K TCL69B",
+          "slug": "google-tivi-qled-tcl-4k-tcl69b-vi",
+          "description": "Tivi Google QLED 4K hỗ trợ HDR10+, Dolby Vision với thiết kế viền mỏng mang lại trải nghiệm giải trí sống động.",
+          "content": "<p>Tivi Google QLED 4K hỗ trợ HDR10+, Dolby Vision với thiết kế viền mỏng mang lại trải nghiệm giải trí sống động.</p>\n<h2>Đặc điểm nổi bật</h2>\n<ul>\n<li>Sản phẩm chính hãng Google Tivi QLED TCL 4K TCL69B, bảo hành theo tiêu chuẩn nhà sản xuất.</li>\n<li>Thiết kế hiện đại, vận hành tiết kiệm điện và thân thiện với gia đình.</li>\n<li>Giao hàng nhanh trên toàn quốc, hỗ trợ lắp đặt và hướng dẫn sử dụng.</li>\n</ul>\n<h2>Dịch vụ tại Electro Mart</h2>\n<p>Miễn phí giao hàng cho đơn từ 500.000₫, trả góp 0% qua thẻ tín dụng và hỗ trợ đổi trả trong 30 ngày nếu lỗi kỹ thuật từ nhà sản xuất.</p>",
+          "meta_title": "Google Tivi QLED TCL 4K TCL69B",
+          "meta_description": "Tivi Google QLED 4K hỗ trợ HDR10+, Dolby Vision với thiết kế viền mỏng mang lại trải nghiệm giải trí sống động."
+        }
+      },
+      "variants": [
+        {
+          "sku": "EM-GOOGLE-TIVI-QLED-TCL-4K-TCL69B",
+          "options": [],
+          "price": 14990000,
+          "compare_at_price": 17490000,
+          "stock": 12,
+          "allow_backorder": false,
+          "low_stock_threshold": null,
+          "is_active": true,
+          "position": 0
+        }
+      ]
+    },
+    {
+      "slug": "android-tivi-aqua-43-inch",
+      "status": "published",
+      "brand": "Aqua",
+      "options": [],
+      "images": [
+        "products/android-tivi-aqua-43-inch.jpg"
+      ],
+      "rating_avg": 4.5,
+      "rating_count": 18,
+      "categories": [
+        "tvs-sound",
+        "tvs"
+      ],
+      "translations": {
+        "en": {
+          "name": "Android Tivi Aqua 43 inch",
+          "slug": "android-tivi-aqua-43-inch",
+          "description": "Affordable 43-inch Android TV with Full HD display, Google Play Store and voice remote.",
+          "content": "<p>Affordable 43-inch Android TV with Full HD display, Google Play Store and voice remote.</p>\n<h2>Key features</h2>\n<ul>\n<li>Genuine Android Tivi Aqua 43 inch covered by the manufacturer warranty.</li>\n<li>Modern design with energy-efficient operation for everyday family use.</li>\n<li>Fast nationwide delivery with installation guidance and setup support.</li>\n</ul>\n<h2>Electro Mart service</h2>\n<p>Free standard delivery on orders from 500,000₫, 0% installment with eligible cards and a 30-day return policy for manufacturer defects.</p>",
+          "meta_title": "Android Tivi Aqua 43 inch",
+          "meta_description": "Affordable 43-inch Android TV with Full HD display, Google Play Store and voice remote."
+        },
+        "vi": {
+          "name": "Android Tivi Aqua 43 inch",
+          "slug": "android-tivi-aqua-43-inch-vi",
+          "description": "Tivi Android 43 inch Full HD với Google Play Store và điều khiển bằng giọng nói, giá hợp lý.",
+          "content": "<p>Tivi Android 43 inch Full HD với Google Play Store và điều khiển bằng giọng nói, giá hợp lý.</p>\n<h2>Đặc điểm nổi bật</h2>\n<ul>\n<li>Sản phẩm chính hãng Android Tivi Aqua 43 inch, bảo hành theo tiêu chuẩn nhà sản xuất.</li>\n<li>Thiết kế hiện đại, vận hành tiết kiệm điện và thân thiện với gia đình.</li>\n<li>Giao hàng nhanh trên toàn quốc, hỗ trợ lắp đặt và hướng dẫn sử dụng.</li>\n</ul>\n<h2>Dịch vụ tại Electro Mart</h2>\n<p>Miễn phí giao hàng cho đơn từ 500.000₫, trả góp 0% qua thẻ tín dụng và hỗ trợ đổi trả trong 30 ngày nếu lỗi kỹ thuật từ nhà sản xuất.</p>",
+          "meta_title": "Android Tivi Aqua 43 inch",
+          "meta_description": "Tivi Android 43 inch Full HD với Google Play Store và điều khiển bằng giọng nói, giá hợp lý."
+        }
+      },
+      "variants": [
+        {
+          "sku": "EM-ANDROID-TIVI-AQUA-43-INCH",
+          "options": [],
+          "price": 7690000,
+          "compare_at_price": 9190000,
+          "stock": 20,
+          "allow_backorder": false,
+          "low_stock_threshold": null,
+          "is_active": true,
+          "position": 0
+        }
+      ]
+    },
+    {
+      "slug": "google-tivi-led-hisense-4k-a6500k",
+      "status": "published",
+      "brand": "Hisense",
+      "options": [],
+      "images": [
+        "products/google-tivi-led-hisense-4k-a6500k.jpg"
+      ],
+      "rating_avg": 4.6,
+      "rating_count": 15,
+      "categories": [
+        "tvs-sound",
+        "tvs"
+      ],
+      "translations": {
+        "en": {
+          "name": "Google Tivi LED Hisense 4K A6500K",
+          "slug": "google-tivi-led-hisense-4k-a6500k",
+          "description": "4K UHD LED Google TV with Dolby Vision, Dolby Atmos and game mode for smooth gaming.",
+          "content": "<p>4K UHD LED Google TV with Dolby Vision, Dolby Atmos and game mode for smooth gaming.</p>\n<h2>Key features</h2>\n<ul>\n<li>Genuine Google Tivi LED Hisense 4K A6500K covered by the manufacturer warranty.</li>\n<li>Modern design with energy-efficient operation for everyday family use.</li>\n<li>Fast nationwide delivery with installation guidance and setup support.</li>\n</ul>\n<h2>Electro Mart service</h2>\n<p>Free standard delivery on orders from 500,000₫, 0% installment with eligible cards and a 30-day return policy for manufacturer defects.</p>",
+          "meta_title": "Google Tivi LED Hisense 4K A6500K",
+          "meta_description": "4K UHD LED Google TV with Dolby Vision, Dolby Atmos and game mode for smooth gaming."
+        },
+        "vi": {
+          "name": "Google Tivi LED Hisense 4K A6500K",
+          "slug": "google-tivi-led-hisense-4k-a6500k-vi",
+          "description": "Tivi Google LED 4K UHD hỗ trợ Dolby Vision, Dolby Atmos và chế độ game mượt mà.",
+          "content": "<p>Tivi Google LED 4K UHD hỗ trợ Dolby Vision, Dolby Atmos và chế độ game mượt mà.</p>\n<h2>Đặc điểm nổi bật</h2>\n<ul>\n<li>Sản phẩm chính hãng Google Tivi LED Hisense 4K A6500K, bảo hành theo tiêu chuẩn nhà sản xuất.</li>\n<li>Thiết kế hiện đại, vận hành tiết kiệm điện và thân thiện với gia đình.</li>\n<li>Giao hàng nhanh trên toàn quốc, hỗ trợ lắp đặt và hướng dẫn sử dụng.</li>\n</ul>\n<h2>Dịch vụ tại Electro Mart</h2>\n<p>Miễn phí giao hàng cho đơn từ 500.000₫, trả góp 0% qua thẻ tín dụng và hỗ trợ đổi trả trong 30 ngày nếu lỗi kỹ thuật từ nhà sản xuất.</p>",
+          "meta_title": "Google Tivi LED Hisense 4K A6500K",
+          "meta_description": "Tivi Google LED 4K UHD hỗ trợ Dolby Vision, Dolby Atmos và chế độ game mượt mà."
+        }
+      },
+      "variants": [
+        {
+          "sku": "EM-GOOGLE-TIVI-LED-HISENSE-4K-A6500K",
+          "options": [],
+          "price": 11990000,
+          "compare_at_price": 13990000,
+          "stock": 9,
+          "allow_backorder": false,
+          "low_stock_threshold": null,
+          "is_active": true,
+          "position": 0
+        }
+      ]
+    },
+    {
+      "slug": "google-tivi-tcl-4k-p635",
+      "status": "published",
+      "brand": "TCL",
+      "options": [],
+      "images": [
+        "products/google-tivi-tcl-4k-p635.jpg"
+      ],
+      "rating_avg": 4.5,
+      "rating_count": 22,
+      "categories": [
+        "tvs-sound",
+        "tvs"
+      ],
+      "translations": {
+        "en": {
+          "name": "Google Tivi TCL 4K P635",
+          "slug": "google-tivi-tcl-4k-p635",
+          "description": "4K HDR Google TV with micro-dimming, Dolby Audio and a fast Google TV interface.",
+          "content": "<p>4K HDR Google TV with micro-dimming, Dolby Audio and a fast Google TV interface.</p>\n<h2>Key features</h2>\n<ul>\n<li>Genuine Google Tivi TCL 4K P635 covered by the manufacturer warranty.</li>\n<li>Modern design with energy-efficient operation for everyday family use.</li>\n<li>Fast nationwide delivery with installation guidance and setup support.</li>\n</ul>\n<h2>Electro Mart service</h2>\n<p>Free standard delivery on orders from 500,000₫, 0% installment with eligible cards and a 30-day return policy for manufacturer defects.</p>",
+          "meta_title": "Google Tivi TCL 4K P635",
+          "meta_description": "4K HDR Google TV with micro-dimming, Dolby Audio and a fast Google TV interface."
+        },
+        "vi": {
+          "name": "Google Tivi TCL 4K P635",
+          "slug": "google-tivi-tcl-4k-p635-vi",
+          "description": "Tivi Google 4K HDR với công nghệ micro-dimming, Dolby Audio và giao diện Google TV mượt mà.",
+          "content": "<p>Tivi Google 4K HDR với công nghệ micro-dimming, Dolby Audio và giao diện Google TV mượt mà.</p>\n<h2>Đặc điểm nổi bật</h2>\n<ul>\n<li>Sản phẩm chính hãng Google Tivi TCL 4K P635, bảo hành theo tiêu chuẩn nhà sản xuất.</li>\n<li>Thiết kế hiện đại, vận hành tiết kiệm điện và thân thiện với gia đình.</li>\n<li>Giao hàng nhanh trên toàn quốc, hỗ trợ lắp đặt và hướng dẫn sử dụng.</li>\n</ul>\n<h2>Dịch vụ tại Electro Mart</h2>\n<p>Miễn phí giao hàng cho đơn từ 500.000₫, trả góp 0% qua thẻ tín dụng và hỗ trợ đổi trả trong 30 ngày nếu lỗi kỹ thuật từ nhà sản xuất.</p>",
+          "meta_title": "Google Tivi TCL 4K P635",
+          "meta_description": "Tivi Google 4K HDR với công nghệ micro-dimming, Dolby Audio và giao diện Google TV mượt mà."
+        }
+      },
+      "variants": [
+        {
+          "sku": "EM-GOOGLE-TIVI-TCL-4K-P635",
+          "options": [],
+          "price": 9490000,
+          "compare_at_price": 11490000,
+          "stock": 0,
+          "allow_backorder": false,
+          "low_stock_threshold": null,
+          "is_active": true,
+          "position": 0
+        }
+      ]
+    },
+    {
+      "slug": "loa-karaoke-xach-tay-sumico-bella-42",
+      "status": "published",
+      "brand": "Sumico",
+      "options": [
+        {
+          "name": "color",
+          "values": [
+            "black",
+            "red"
+          ],
+          "translations": {
+            "en": {
+              "name": "Color",
+              "values": [
+                "Black",
+                "Red"
+              ]
+            },
+            "vi": {
+              "name": "Màu sắc",
+              "values": [
+                "Đen",
+                "Đỏ"
+              ]
+            }
+          }
+        }
+      ],
+      "images": [
+        "products/loa-karaoke-xach-tay-sumico-bella-42.jpg"
+      ],
+      "rating_avg": 4.6,
+      "rating_count": 21,
+      "categories": [
+        "tvs-sound",
+        "karaoke"
+      ],
+      "translations": {
+        "en": {
+          "name": "Sumico BELLA 42 Portable Karaoke Speaker",
+          "slug": "loa-karaoke-xach-tay-sumico-bella-42",
+          "description": "Portable 100W karaoke speaker with Bluetooth, wireless microphone, USB port and long-lasting battery.",
+          "content": "<p>Portable 100W karaoke speaker with Bluetooth, wireless microphone, USB port and long-lasting battery.</p>\n<h2>Key features</h2>\n<ul>\n<li>Genuine Sumico BELLA 42 Portable Karaoke Speaker covered by the manufacturer warranty.</li>\n<li>Modern design with energy-efficient operation for everyday family use.</li>\n<li>Fast nationwide delivery with installation guidance and setup support.</li>\n</ul>\n<h2>Electro Mart service</h2>\n<p>Free standard delivery on orders from 500,000₫, 0% installment with eligible cards and a 30-day return policy for manufacturer defects.</p>",
+          "meta_title": "Sumico BELLA 42 Portable Karaoke Speaker",
+          "meta_description": "Portable 100W karaoke speaker with Bluetooth, wireless microphone, USB port and long-lasting battery."
+        },
+        "vi": {
+          "name": "Loa karaoke xách tay Sumico BELLA 42",
+          "slug": "loa-karaoke-xach-tay-sumico-bella-42-vi",
+          "description": "Loa karaoke xách tay công suất 100W, Bluetooth, micro không dây, cổng USB và pin bền bỉ.",
+          "content": "<p>Loa karaoke xách tay công suất 100W, Bluetooth, micro không dây, cổng USB và pin bền bỉ.</p>\n<h2>Đặc điểm nổi bật</h2>\n<ul>\n<li>Sản phẩm chính hãng Loa karaoke xách tay Sumico BELLA 42, bảo hành theo tiêu chuẩn nhà sản xuất.</li>\n<li>Thiết kế hiện đại, vận hành tiết kiệm điện và thân thiện với gia đình.</li>\n<li>Giao hàng nhanh trên toàn quốc, hỗ trợ lắp đặt và hướng dẫn sử dụng.</li>\n</ul>\n<h2>Dịch vụ tại Electro Mart</h2>\n<p>Miễn phí giao hàng cho đơn từ 500.000₫, trả góp 0% qua thẻ tín dụng và hỗ trợ đổi trả trong 30 ngày nếu lỗi kỹ thuật từ nhà sản xuất.</p>",
+          "meta_title": "Loa karaoke xách tay Sumico BELLA 42",
+          "meta_description": "Loa karaoke xách tay công suất 100W, Bluetooth, micro không dây, cổng USB và pin bền bỉ."
+        }
+      },
+      "variants": [
+        {
+          "sku": "EM-LOA-KARAOKE-XACH-TAY-SUMICO-BELLA-42-BLK",
+          "options": {
+            "color": "black"
+          },
+          "price": 6290000,
+          "compare_at_price": 7490000,
+          "stock": 8,
+          "allow_backorder": false,
+          "low_stock_threshold": null,
+          "is_active": true,
+          "position": 0
+        },
+        {
+          "sku": "EM-LOA-KARAOKE-XACH-TAY-SUMICO-BELLA-42-RED",
+          "options": {
+            "color": "red"
+          },
+          "price": 6290000,
+          "compare_at_price": 7490000,
+          "stock": 6,
+          "allow_backorder": false,
+          "low_stock_threshold": null,
+          "is_active": true,
+          "position": 1
+        }
+      ]
+    },
+    {
+      "slug": "loa-keo-karaoke-birici-nb-6889-1200w",
+      "status": "published",
+      "brand": "Birici",
+      "options": [],
+      "images": [
+        "products/loa-keo-karaoke-birici-nb-6889-1200w.jpg"
+      ],
+      "rating_avg": 4.7,
+      "rating_count": 11,
+      "categories": [
+        "tvs-sound",
+        "karaoke"
+      ],
+      "translations": {
+        "en": {
+          "name": "Birici NB-6889 1200W Karaoke Trolley Speaker",
+          "slug": "loa-keo-karaoke-birici-nb-6889-1200w",
+          "description": "Powerful 1200W karaoke trolley speaker with dual wireless microphones, RGB light and sturdy wheels.",
+          "content": "<p>Powerful 1200W karaoke trolley speaker with dual wireless microphones, RGB light and sturdy wheels.</p>\n<h2>Key features</h2>\n<ul>\n<li>Genuine Birici NB-6889 1200W Karaoke Trolley Speaker covered by the manufacturer warranty.</li>\n<li>Modern design with energy-efficient operation for everyday family use.</li>\n<li>Fast nationwide delivery with installation guidance and setup support.</li>\n</ul>\n<h2>Electro Mart service</h2>\n<p>Free standard delivery on orders from 500,000₫, 0% installment with eligible cards and a 30-day return policy for manufacturer defects.</p>",
+          "meta_title": "Birici NB-6889 1200W Karaoke Trolley Speaker",
+          "meta_description": "Powerful 1200W karaoke trolley speaker with dual wireless microphones, RGB light and sturdy wheels."
+        },
+        "vi": {
+          "name": "Loa kéo karaoke Birici NB-6889 1200W",
+          "slug": "loa-keo-karaoke-birici-nb-6889-1200w-vi",
+          "description": "Loa kéo karaoke công suất 1200W, hai micro không dây, đèn LED RGB và bánh xe chắc chắn.",
+          "content": "<p>Loa kéo karaoke công suất 1200W, hai micro không dây, đèn LED RGB và bánh xe chắc chắn.</p>\n<h2>Đặc điểm nổi bật</h2>\n<ul>\n<li>Sản phẩm chính hãng Loa kéo karaoke Birici NB-6889 1200W, bảo hành theo tiêu chuẩn nhà sản xuất.</li>\n<li>Thiết kế hiện đại, vận hành tiết kiệm điện và thân thiện với gia đình.</li>\n<li>Giao hàng nhanh trên toàn quốc, hỗ trợ lắp đặt và hướng dẫn sử dụng.</li>\n</ul>\n<h2>Dịch vụ tại Electro Mart</h2>\n<p>Miễn phí giao hàng cho đơn từ 500.000₫, trả góp 0% qua thẻ tín dụng và hỗ trợ đổi trả trong 30 ngày nếu lỗi kỹ thuật từ nhà sản xuất.</p>",
+          "meta_title": "Loa kéo karaoke Birici NB-6889 1200W",
+          "meta_description": "Loa kéo karaoke công suất 1200W, hai micro không dây, đèn LED RGB và bánh xe chắc chắn."
+        }
+      },
+      "variants": [
+        {
+          "sku": "EM-LOA-KEO-KARAOKE-BIRICI-NB-6889-1200W",
+          "options": [],
+          "price": 8990000,
+          "compare_at_price": null,
+          "stock": 7,
+          "allow_backorder": false,
+          "low_stock_threshold": null,
+          "is_active": true,
+          "position": 0
+        }
+      ]
+    },
+    {
+      "slug": "loa-keo-nanomax-pro-9500-3600w",
+      "status": "published",
+      "brand": "Nanomax",
+      "options": [],
+      "images": [
+        "products/loa-keo-nanomax-pro-9500-3600w.jpg"
+      ],
+      "rating_avg": 4.8,
+      "rating_count": 9,
+      "categories": [
+        "tvs-sound",
+        "karaoke"
+      ],
+      "translations": {
+        "en": {
+          "name": "Nanomax Pro-9500 3600W Karaoke Trolley Speaker",
+          "slug": "loa-keo-nanomax-pro-9500-3600w",
+          "description": "Professional 3600W karaoke speaker system with dual woofers, digital display and wireless microphones.",
+          "content": "<p>Professional 3600W karaoke speaker system with dual woofers, digital display and wireless microphones.</p>\n<h2>Key features</h2>\n<ul>\n<li>Genuine Nanomax Pro-9500 3600W Karaoke Trolley Speaker covered by the manufacturer warranty.</li>\n<li>Modern design with energy-efficient operation for everyday family use.</li>\n<li>Fast nationwide delivery with installation guidance and setup support.</li>\n</ul>\n<h2>Electro Mart service</h2>\n<p>Free standard delivery on orders from 500,000₫, 0% installment with eligible cards and a 30-day return policy for manufacturer defects.</p>",
+          "meta_title": "Nanomax Pro-9500 3600W Karaoke Trolley Speaker",
+          "meta_description": "Professional 3600W karaoke speaker system with dual woofers, digital display and wireless microphones."
+        },
+        "vi": {
+          "name": "Loa kéo Nanomax Pro-9500 3600W",
+          "slug": "loa-keo-nanomax-pro-9500-3600w-vi",
+          "description": "Loa kéo karaoke chuyên nghiệp công suất 3600W, hai loa bass, màn hình số và micro không dây.",
+          "content": "<p>Loa kéo karaoke chuyên nghiệp công suất 3600W, hai loa bass, màn hình số và micro không dây.</p>\n<h2>Đặc điểm nổi bật</h2>\n<ul>\n<li>Sản phẩm chính hãng Loa kéo Nanomax Pro-9500 3600W, bảo hành theo tiêu chuẩn nhà sản xuất.</li>\n<li>Thiết kế hiện đại, vận hành tiết kiệm điện và thân thiện với gia đình.</li>\n<li>Giao hàng nhanh trên toàn quốc, hỗ trợ lắp đặt và hướng dẫn sử dụng.</li>\n</ul>\n<h2>Dịch vụ tại Electro Mart</h2>\n<p>Miễn phí giao hàng cho đơn từ 500.000₫, trả góp 0% qua thẻ tín dụng và hỗ trợ đổi trả trong 30 ngày nếu lỗi kỹ thuật từ nhà sản xuất.</p>",
+          "meta_title": "Loa kéo Nanomax Pro-9500 3600W",
+          "meta_description": "Loa kéo karaoke chuyên nghiệp công suất 3600W, hai loa bass, màn hình số và micro không dây."
+        }
+      },
+      "variants": [
+        {
+          "sku": "EM-LOA-KEO-NANOMAX-PRO-9500-3600W",
+          "options": [],
+          "price": 15900000,
+          "compare_at_price": 17900000,
+          "stock": 0,
+          "allow_backorder": false,
+          "low_stock_threshold": null,
+          "is_active": true,
+          "position": 0
+        }
+      ]
+    },
+    {
+      "slug": "loa-bluetooth-jbl-charge-5",
+      "status": "published",
+      "brand": "JBL",
+      "options": [
+        {
+          "name": "color",
+          "values": [
+            "black",
+            "blue",
+            "red"
+          ],
+          "translations": {
+            "en": {
+              "name": "Color",
+              "values": [
+                "Black",
+                "Blue",
+                "Red"
+              ]
+            },
+            "vi": {
+              "name": "Màu sắc",
+              "values": [
+                "Đen",
+                "Xanh dương",
+                "Đỏ"
+              ]
+            }
+          }
+        }
+      ],
+      "images": [
+        "products/loa-bluetooth-jbl-charge-5.jpg"
+      ],
+      "rating_avg": 4.9,
+      "rating_count": 45,
+      "categories": [
+        "tvs-sound",
+        "speakers"
+      ],
+      "translations": {
+        "en": {
+          "name": "JBL Charge 5 Bluetooth Speaker",
+          "slug": "loa-bluetooth-jbl-charge-5",
+          "description": "Waterproof portable Bluetooth speaker with JBL Pro Sound, 20-hour battery and built-in power bank.",
+          "content": "<p>Waterproof portable Bluetooth speaker with JBL Pro Sound, 20-hour battery and built-in power bank.</p>\n<h2>Key features</h2>\n<ul>\n<li>Genuine JBL Charge 5 Bluetooth Speaker covered by the manufacturer warranty.</li>\n<li>Modern design with energy-efficient operation for everyday family use.</li>\n<li>Fast nationwide delivery with installation guidance and setup support.</li>\n</ul>\n<h2>Electro Mart service</h2>\n<p>Free standard delivery on orders from 500,000₫, 0% installment with eligible cards and a 30-day return policy for manufacturer defects.</p>",
+          "meta_title": "JBL Charge 5 Bluetooth Speaker",
+          "meta_description": "Waterproof portable Bluetooth speaker with JBL Pro Sound, 20-hour battery and built-in power bank."
+        },
+        "vi": {
+          "name": "Loa Bluetooth JBL Charge 5",
+          "slug": "loa-bluetooth-jbl-charge-5-vi",
+          "description": "Loa Bluetooth di động chống nước với JBL Pro Sound, pin 20 giờ và sạc dự phòng tích hợp.",
+          "content": "<p>Loa Bluetooth di động chống nước với JBL Pro Sound, pin 20 giờ và sạc dự phòng tích hợp.</p>\n<h2>Đặc điểm nổi bật</h2>\n<ul>\n<li>Sản phẩm chính hãng Loa Bluetooth JBL Charge 5, bảo hành theo tiêu chuẩn nhà sản xuất.</li>\n<li>Thiết kế hiện đại, vận hành tiết kiệm điện và thân thiện với gia đình.</li>\n<li>Giao hàng nhanh trên toàn quốc, hỗ trợ lắp đặt và hướng dẫn sử dụng.</li>\n</ul>\n<h2>Dịch vụ tại Electro Mart</h2>\n<p>Miễn phí giao hàng cho đơn từ 500.000₫, trả góp 0% qua thẻ tín dụng và hỗ trợ đổi trả trong 30 ngày nếu lỗi kỹ thuật từ nhà sản xuất.</p>",
+          "meta_title": "Loa Bluetooth JBL Charge 5",
+          "meta_description": "Loa Bluetooth di động chống nước với JBL Pro Sound, pin 20 giờ và sạc dự phòng tích hợp."
+        }
+      },
+      "variants": [
+        {
+          "sku": "EM-LOA-BLUETOOTH-JBL-CHARGE-5-BLK",
+          "options": {
+            "color": "black"
+          },
+          "price": 3490000,
+          "compare_at_price": 4290000,
+          "stock": 10,
+          "allow_backorder": false,
+          "low_stock_threshold": null,
+          "is_active": true,
+          "position": 0
+        },
+        {
+          "sku": "EM-LOA-BLUETOOTH-JBL-CHARGE-5-BLU",
+          "options": {
+            "color": "blue"
+          },
+          "price": 3490000,
+          "compare_at_price": 4290000,
+          "stock": 8,
+          "allow_backorder": false,
+          "low_stock_threshold": null,
+          "is_active": true,
+          "position": 1
+        },
+        {
+          "sku": "EM-LOA-BLUETOOTH-JBL-CHARGE-5-RED",
+          "options": {
+            "color": "red"
+          },
+          "price": 3590000,
+          "compare_at_price": 4290000,
+          "stock": 8,
+          "allow_backorder": false,
+          "low_stock_threshold": null,
+          "is_active": true,
+          "position": 2
+        }
+      ]
+    },
+    {
+      "slug": "loa-vi-tinh-bluetooth-enkor-s2880",
+      "status": "published",
+      "brand": "Enkor",
+      "options": [],
+      "images": [
+        "products/loa-vi-tinh-bluetooth-enkor-s2880.jpg"
+      ],
+      "rating_avg": 4.4,
+      "rating_count": 12,
+      "categories": [
+        "tvs-sound",
+        "speakers"
+      ],
+      "translations": {
+        "en": {
+          "name": "Enkor S2880 Bluetooth Computer Speaker",
+          "slug": "loa-vi-tinh-bluetooth-enkor-s2880",
+          "description": "Compact 2.1 computer speaker with Bluetooth, USB and AUX input, rich bass and LED volume control.",
+          "content": "<p>Compact 2.1 computer speaker with Bluetooth, USB and AUX input, rich bass and LED volume control.</p>\n<h2>Key features</h2>\n<ul>\n<li>Genuine Enkor S2880 Bluetooth Computer Speaker covered by the manufacturer warranty.</li>\n<li>Modern design with energy-efficient operation for everyday family use.</li>\n<li>Fast nationwide delivery with installation guidance and setup support.</li>\n</ul>\n<h2>Electro Mart service</h2>\n<p>Free standard delivery on orders from 500,000₫, 0% installment with eligible cards and a 30-day return policy for manufacturer defects.</p>",
+          "meta_title": "Enkor S2880 Bluetooth Computer Speaker",
+          "meta_description": "Compact 2.1 computer speaker with Bluetooth, USB and AUX input, rich bass and LED volume control."
+        },
+        "vi": {
+          "name": "Loa vi tính Bluetooth Enkor S2880",
+          "slug": "loa-vi-tinh-bluetooth-enkor-s2880-vi",
+          "description": "Loa vi tính 2.1 nhỏ gọn với Bluetooth, cổng USB, AUX, âm bass mạnh mẽ và núm chỉnh âm lượng LED.",
+          "content": "<p>Loa vi tính 2.1 nhỏ gọn với Bluetooth, cổng USB, AUX, âm bass mạnh mẽ và núm chỉnh âm lượng LED.</p>\n<h2>Đặc điểm nổi bật</h2>\n<ul>\n<li>Sản phẩm chính hãng Loa vi tính Bluetooth Enkor S2880, bảo hành theo tiêu chuẩn nhà sản xuất.</li>\n<li>Thiết kế hiện đại, vận hành tiết kiệm điện và thân thiện với gia đình.</li>\n<li>Giao hàng nhanh trên toàn quốc, hỗ trợ lắp đặt và hướng dẫn sử dụng.</li>\n</ul>\n<h2>Dịch vụ tại Electro Mart</h2>\n<p>Miễn phí giao hàng cho đơn từ 500.000₫, trả góp 0% qua thẻ tín dụng và hỗ trợ đổi trả trong 30 ngày nếu lỗi kỹ thuật từ nhà sản xuất.</p>",
+          "meta_title": "Loa vi tính Bluetooth Enkor S2880",
+          "meta_description": "Loa vi tính 2.1 nhỏ gọn với Bluetooth, cổng USB, AUX, âm bass mạnh mẽ và núm chỉnh âm lượng LED."
+        }
+      },
+      "variants": [
+        {
+          "sku": "EM-LOA-VI-TINH-BLUETOOTH-ENKOR-S2880",
+          "options": [],
+          "price": 1290000,
+          "compare_at_price": 1590000,
+          "stock": 40,
+          "allow_backorder": false,
+          "low_stock_threshold": null,
+          "is_active": true,
+          "position": 0
+        }
+      ]
+    },
+    {
+      "slug": "tu-lanh-toshiba-inverter-180-lit",
+      "status": "published",
+      "brand": "Toshiba",
+      "options": [],
+      "images": [
+        "products/tu-lanh-toshiba-inverter-180-lit.jpg"
+      ],
+      "rating_avg": 4.6,
+      "rating_count": 17,
+      "categories": [
+        "refrigeration",
+        "fridges"
+      ],
+      "translations": {
+        "en": {
+          "name": "Toshiba Inverter 180L Fridge",
+          "slug": "tu-lanh-toshiba-inverter-180-lit",
+          "description": "180-litre inverter refrigerator with Origin Fresh cooling, energy saving and a compact two-door design.",
+          "content": "<p>180-litre inverter refrigerator with Origin Fresh cooling, energy saving and a compact two-door design.</p>\n<h2>Key features</h2>\n<ul>\n<li>Genuine Toshiba Inverter 180L Fridge covered by the manufacturer warranty.</li>\n<li>Modern design with energy-efficient operation for everyday family use.</li>\n<li>Fast nationwide delivery with installation guidance and setup support.</li>\n</ul>\n<h2>Electro Mart service</h2>\n<p>Free standard delivery on orders from 500,000₫, 0% installment with eligible cards and a 30-day return policy for manufacturer defects.</p>",
+          "meta_title": "Toshiba Inverter 180L Fridge",
+          "meta_description": "180-litre inverter refrigerator with Origin Fresh cooling, energy saving and a compact two-door design."
+        },
+        "vi": {
+          "name": "Tủ lạnh Toshiba Inverter 180 lít",
+          "slug": "tu-lanh-toshiba-inverter-180-lit-vi",
+          "description": "Tủ lạnh inverter 180 lít với công nghệ Origin Fresh, tiết kiệm điện và thiết kế hai cánh gọn gàng.",
+          "content": "<p>Tủ lạnh inverter 180 lít với công nghệ Origin Fresh, tiết kiệm điện và thiết kế hai cánh gọn gàng.</p>\n<h2>Đặc điểm nổi bật</h2>\n<ul>\n<li>Sản phẩm chính hãng Tủ lạnh Toshiba Inverter 180 lít, bảo hành theo tiêu chuẩn nhà sản xuất.</li>\n<li>Thiết kế hiện đại, vận hành tiết kiệm điện và thân thiện với gia đình.</li>\n<li>Giao hàng nhanh trên toàn quốc, hỗ trợ lắp đặt và hướng dẫn sử dụng.</li>\n</ul>\n<h2>Dịch vụ tại Electro Mart</h2>\n<p>Miễn phí giao hàng cho đơn từ 500.000₫, trả góp 0% qua thẻ tín dụng và hỗ trợ đổi trả trong 30 ngày nếu lỗi kỹ thuật từ nhà sản xuất.</p>",
+          "meta_title": "Tủ lạnh Toshiba Inverter 180 lít",
+          "meta_description": "Tủ lạnh inverter 180 lít với công nghệ Origin Fresh, tiết kiệm điện và thiết kế hai cánh gọn gàng."
+        }
+      },
+      "variants": [
+        {
+          "sku": "EM-TU-LANH-TOSHIBA-INVERTER-180-LIT",
+          "options": [],
+          "price": 7990000,
+          "compare_at_price": 9490000,
+          "stock": 10,
+          "allow_backorder": false,
+          "low_stock_threshold": null,
+          "is_active": true,
+          "position": 0
+        }
+      ]
+    },
+    {
+      "slug": "tu-lanh-samsung-inverter-583-lit-side-by-side",
+      "status": "published",
+      "brand": "Samsung",
+      "options": [],
+      "images": [
+        "products/tu-lanh-samsung-inverter-583-lit-side-by-side.jpg"
+      ],
+      "rating_avg": 4.8,
+      "rating_count": 8,
+      "categories": [
+        "refrigeration",
+        "fridges"
+      ],
+      "translations": {
+        "en": {
+          "name": "Samsung Inverter 583L Side By Side Fridge",
+          "slug": "tu-lanh-samsung-inverter-583-lit-side-by-side",
+          "description": "Spacious 583-litre side-by-side fridge with Digital Inverter, SpaceMax interior and a water dispenser.",
+          "content": "<p>Spacious 583-litre side-by-side fridge with Digital Inverter, SpaceMax interior and a water dispenser.</p>\n<h2>Key features</h2>\n<ul>\n<li>Genuine Samsung Inverter 583L Side By Side Fridge covered by the manufacturer warranty.</li>\n<li>Modern design with energy-efficient operation for everyday family use.</li>\n<li>Fast nationwide delivery with installation guidance and setup support.</li>\n</ul>\n<h2>Electro Mart service</h2>\n<p>Free standard delivery on orders from 500,000₫, 0% installment with eligible cards and a 30-day return policy for manufacturer defects.</p>",
+          "meta_title": "Samsung Inverter 583L Side By Side Fridge",
+          "meta_description": "Spacious 583-litre side-by-side fridge with Digital Inverter, SpaceMax interior and a water dispenser."
+        },
+        "vi": {
+          "name": "Tủ lạnh Samsung Inverter 583 lít Side By Side",
+          "slug": "tu-lanh-samsung-inverter-583-lit-side-by-side-vi",
+          "description": "Tủ lạnh Side By Side 583 lít với Digital Inverter, công nghệ SpaceMax và ngăn lấy nước tiện lợi.",
+          "content": "<p>Tủ lạnh Side By Side 583 lít với Digital Inverter, công nghệ SpaceMax và ngăn lấy nước tiện lợi.</p>\n<h2>Đặc điểm nổi bật</h2>\n<ul>\n<li>Sản phẩm chính hãng Tủ lạnh Samsung Inverter 583 lít Side By Side, bảo hành theo tiêu chuẩn nhà sản xuất.</li>\n<li>Thiết kế hiện đại, vận hành tiết kiệm điện và thân thiện với gia đình.</li>\n<li>Giao hàng nhanh trên toàn quốc, hỗ trợ lắp đặt và hướng dẫn sử dụng.</li>\n</ul>\n<h2>Dịch vụ tại Electro Mart</h2>\n<p>Miễn phí giao hàng cho đơn từ 500.000₫, trả góp 0% qua thẻ tín dụng và hỗ trợ đổi trả trong 30 ngày nếu lỗi kỹ thuật từ nhà sản xuất.</p>",
+          "meta_title": "Tủ lạnh Samsung Inverter 583 lít Side By Side",
+          "meta_description": "Tủ lạnh Side By Side 583 lít với Digital Inverter, công nghệ SpaceMax và ngăn lấy nước tiện lợi."
+        }
+      },
+      "variants": [
+        {
+          "sku": "EM-TU-LANH-SAMSUNG-INVERTER-583-LIT-SIDE-BY-SIDE",
+          "options": [],
+          "price": 24990000,
+          "compare_at_price": 29990000,
+          "stock": 5,
+          "allow_backorder": false,
+          "low_stock_threshold": null,
+          "is_active": true,
+          "position": 0
+        }
+      ]
+    },
+    {
+      "slug": "tu-lanh-panasonic-inverter-234-lit",
+      "status": "published",
+      "brand": "Panasonic",
+      "options": [],
+      "images": [
+        "products/tu-lanh-panasonic-inverter-234-lit.jpg"
+      ],
+      "rating_avg": 4.7,
+      "rating_count": 19,
+      "categories": [
+        "refrigeration",
+        "fridges"
+      ],
+      "translations": {
+        "en": {
+          "name": "Panasonic Inverter 234L Fridge",
+          "slug": "tu-lanh-panasonic-inverter-234-lit",
+          "description": "234-litre inverter fridge with Ag Clean deodorising, Prime Fresh freezing and quiet operation.",
+          "content": "<p>234-litre inverter fridge with Ag Clean deodorising, Prime Fresh freezing and quiet operation.</p>\n<h2>Key features</h2>\n<ul>\n<li>Genuine Panasonic Inverter 234L Fridge covered by the manufacturer warranty.</li>\n<li>Modern design with energy-efficient operation for everyday family use.</li>\n<li>Fast nationwide delivery with installation guidance and setup support.</li>\n</ul>\n<h2>Electro Mart service</h2>\n<p>Free standard delivery on orders from 500,000₫, 0% installment with eligible cards and a 30-day return policy for manufacturer defects.</p>",
+          "meta_title": "Panasonic Inverter 234L Fridge",
+          "meta_description": "234-litre inverter fridge with Ag Clean deodorising, Prime Fresh freezing and quiet operation."
+        },
+        "vi": {
+          "name": "Tủ lạnh Panasonic Inverter 234 lít",
+          "slug": "tu-lanh-panasonic-inverter-234-lit-vi",
+          "description": "Tủ lạnh inverter 234 lít với khử mùi Ag Clean, cấp đông mềm Prime Fresh và vận hành êm ái.",
+          "content": "<p>Tủ lạnh inverter 234 lít với khử mùi Ag Clean, cấp đông mềm Prime Fresh và vận hành êm ái.</p>\n<h2>Đặc điểm nổi bật</h2>\n<ul>\n<li>Sản phẩm chính hãng Tủ lạnh Panasonic Inverter 234 lít, bảo hành theo tiêu chuẩn nhà sản xuất.</li>\n<li>Thiết kế hiện đại, vận hành tiết kiệm điện và thân thiện với gia đình.</li>\n<li>Giao hàng nhanh trên toàn quốc, hỗ trợ lắp đặt và hướng dẫn sử dụng.</li>\n</ul>\n<h2>Dịch vụ tại Electro Mart</h2>\n<p>Miễn phí giao hàng cho đơn từ 500.000₫, trả góp 0% qua thẻ tín dụng và hỗ trợ đổi trả trong 30 ngày nếu lỗi kỹ thuật từ nhà sản xuất.</p>",
+          "meta_title": "Tủ lạnh Panasonic Inverter 234 lít",
+          "meta_description": "Tủ lạnh inverter 234 lít với khử mùi Ag Clean, cấp đông mềm Prime Fresh và vận hành êm ái."
+        }
+      },
+      "variants": [
+        {
+          "sku": "EM-TU-LANH-PANASONIC-INVERTER-234-LIT",
+          "options": [],
+          "price": 10490000,
+          "compare_at_price": null,
+          "stock": 11,
+          "allow_backorder": false,
+          "low_stock_threshold": null,
+          "is_active": true,
+          "position": 0
+        }
+      ]
+    },
+    {
+      "slug": "tu-lanh-sharp-inverter-181-lit",
+      "status": "published",
+      "brand": "Sharp",
+      "options": [],
+      "images": [
+        "products/tu-lanh-sharp-inverter-181-lit.jpg"
+      ],
+      "rating_avg": 4.5,
+      "rating_count": 14,
+      "categories": [
+        "refrigeration",
+        "fridges"
+      ],
+      "translations": {
+        "en": {
+          "name": "Sharp Inverter 181L Fridge",
+          "slug": "tu-lanh-sharp-inverter-181-lit",
+          "description": "181-litre inverter fridge with Plasmacluster Ion technology, energy-efficient cooling and a sleek finish.",
+          "content": "<p>181-litre inverter fridge with Plasmacluster Ion technology, energy-efficient cooling and a sleek finish.</p>\n<h2>Key features</h2>\n<ul>\n<li>Genuine Sharp Inverter 181L Fridge covered by the manufacturer warranty.</li>\n<li>Modern design with energy-efficient operation for everyday family use.</li>\n<li>Fast nationwide delivery with installation guidance and setup support.</li>\n</ul>\n<h2>Electro Mart service</h2>\n<p>Free standard delivery on orders from 500,000₫, 0% installment with eligible cards and a 30-day return policy for manufacturer defects.</p>",
+          "meta_title": "Sharp Inverter 181L Fridge",
+          "meta_description": "181-litre inverter fridge with Plasmacluster Ion technology, energy-efficient cooling and a sleek finish."
+        },
+        "vi": {
+          "name": "Tủ lạnh Sharp Inverter 181 lít",
+          "slug": "tu-lanh-sharp-inverter-181-lit-vi",
+          "description": "Tủ lạnh inverter 181 lít với công nghệ Plasmacluster Ion, làm lạnh tiết kiệm điện và kiểu dáng sang trọng.",
+          "content": "<p>Tủ lạnh inverter 181 lít với công nghệ Plasmacluster Ion, làm lạnh tiết kiệm điện và kiểu dáng sang trọng.</p>\n<h2>Đặc điểm nổi bật</h2>\n<ul>\n<li>Sản phẩm chính hãng Tủ lạnh Sharp Inverter 181 lít, bảo hành theo tiêu chuẩn nhà sản xuất.</li>\n<li>Thiết kế hiện đại, vận hành tiết kiệm điện và thân thiện với gia đình.</li>\n<li>Giao hàng nhanh trên toàn quốc, hỗ trợ lắp đặt và hướng dẫn sử dụng.</li>\n</ul>\n<h2>Dịch vụ tại Electro Mart</h2>\n<p>Miễn phí giao hàng cho đơn từ 500.000₫, trả góp 0% qua thẻ tín dụng và hỗ trợ đổi trả trong 30 ngày nếu lỗi kỹ thuật từ nhà sản xuất.</p>",
+          "meta_title": "Tủ lạnh Sharp Inverter 181 lít",
+          "meta_description": "Tủ lạnh inverter 181 lít với công nghệ Plasmacluster Ion, làm lạnh tiết kiệm điện và kiểu dáng sang trọng."
+        }
+      },
+      "variants": [
+        {
+          "sku": "EM-TU-LANH-SHARP-INVERTER-181-LIT",
+          "options": [],
+          "price": 6990000,
+          "compare_at_price": 8290000,
+          "stock": 13,
+          "allow_backorder": false,
+          "low_stock_threshold": null,
+          "is_active": true,
+          "position": 0
+        }
+      ]
+    },
+    {
+      "slug": "tu-lanh-aqua-inverter-550-lit",
+      "status": "published",
+      "brand": "Aqua",
+      "options": [],
+      "images": [
+        "products/tu-lanh-aqua-inverter-550-lit.jpg"
+      ],
+      "rating_avg": 4.5,
+      "rating_count": 10,
+      "categories": [
+        "refrigeration",
+        "fridges"
+      ],
+      "translations": {
+        "en": {
+          "name": "Aqua Inverter 550L Fridge",
+          "slug": "tu-lanh-aqua-inverter-550-lit",
+          "description": "550-litre multi-door inverter fridge with Inverter inverter compressor, door cooling and a large fresh zone.",
+          "content": "<p>550-litre multi-door inverter fridge with Inverter inverter compressor, door cooling and a large fresh zone.</p>\n<h2>Key features</h2>\n<ul>\n<li>Genuine Aqua Inverter 550L Fridge covered by the manufacturer warranty.</li>\n<li>Modern design with energy-efficient operation for everyday family use.</li>\n<li>Fast nationwide delivery with installation guidance and setup support.</li>\n</ul>\n<h2>Electro Mart service</h2>\n<p>Free standard delivery on orders from 500,000₫, 0% installment with eligible cards and a 30-day return policy for manufacturer defects.</p>",
+          "meta_title": "Aqua Inverter 550L Fridge",
+          "meta_description": "550-litre multi-door inverter fridge with Inverter inverter compressor, door cooling and a large fresh zone."
+        },
+        "vi": {
+          "name": "Tủ lạnh Aqua Inverter 550 lít",
+          "slug": "tu-lanh-aqua-inverter-550-lit-vi",
+          "description": "Tủ lạnh inverter 550 lít nhiều cửa với máy nén inverter, làm mát cánh cửa và ngăn tươi rộng rãi.",
+          "content": "<p>Tủ lạnh inverter 550 lít nhiều cửa với máy nén inverter, làm mát cánh cửa và ngăn tươi rộng rãi.</p>\n<h2>Đặc điểm nổi bật</h2>\n<ul>\n<li>Sản phẩm chính hãng Tủ lạnh Aqua Inverter 550 lít, bảo hành theo tiêu chuẩn nhà sản xuất.</li>\n<li>Thiết kế hiện đại, vận hành tiết kiệm điện và thân thiện với gia đình.</li>\n<li>Giao hàng nhanh trên toàn quốc, hỗ trợ lắp đặt và hướng dẫn sử dụng.</li>\n</ul>\n<h2>Dịch vụ tại Electro Mart</h2>\n<p>Miễn phí giao hàng cho đơn từ 500.000₫, trả góp 0% qua thẻ tín dụng và hỗ trợ đổi trả trong 30 ngày nếu lỗi kỹ thuật từ nhà sản xuất.</p>",
+          "meta_title": "Tủ lạnh Aqua Inverter 550 lít",
+          "meta_description": "Tủ lạnh inverter 550 lít nhiều cửa với máy nén inverter, làm mát cánh cửa và ngăn tươi rộng rãi."
+        }
+      },
+      "variants": [
+        {
+          "sku": "EM-TU-LANH-AQUA-INVERTER-550-LIT",
+          "options": [],
+          "price": 14490000,
+          "compare_at_price": null,
+          "stock": 6,
+          "allow_backorder": false,
+          "low_stock_threshold": null,
+          "is_active": true,
+          "position": 0
+        }
+      ]
+    },
+    {
+      "slug": "may-giat-aqua-inverter-10-kg",
+      "status": "published",
+      "brand": "Aqua",
+      "options": [],
+      "images": [
+        "products/may-giat-aqua-inverter-10-kg.jpg"
+      ],
+      "rating_avg": 4.6,
+      "rating_count": 23,
+      "categories": [
+        "laundry"
+      ],
+      "translations": {
+        "en": {
+          "name": "Aqua Inverter 10kg Washing Machine",
+          "slug": "may-giat-aqua-inverter-10-kg",
+          "description": "10kg top-load inverter washing machine with AI smart washing, quick wash and a durable stainless drum.",
+          "content": "<p>10kg top-load inverter washing machine with AI smart washing, quick wash and a durable stainless drum.</p>\n<h2>Key features</h2>\n<ul>\n<li>Genuine Aqua Inverter 10kg Washing Machine covered by the manufacturer warranty.</li>\n<li>Modern design with energy-efficient operation for everyday family use.</li>\n<li>Fast nationwide delivery with installation guidance and setup support.</li>\n</ul>\n<h2>Electro Mart service</h2>\n<p>Free standard delivery on orders from 500,000₫, 0% installment with eligible cards and a 30-day return policy for manufacturer defects.</p>",
+          "meta_title": "Aqua Inverter 10kg Washing Machine",
+          "meta_description": "10kg top-load inverter washing machine with AI smart washing, quick wash and a durable stainless drum."
+        },
+        "vi": {
+          "name": "Máy giặt Aqua Inverter 10 kg",
+          "slug": "may-giat-aqua-inverter-10-kg-vi",
+          "description": "Máy giặt cửa trên inverter 10 kg với AI thông minh, giặt nhanh và lồng thép không gỉ bền bỉ.",
+          "content": "<p>Máy giặt cửa trên inverter 10 kg với AI thông minh, giặt nhanh và lồng thép không gỉ bền bỉ.</p>\n<h2>Đặc điểm nổi bật</h2>\n<ul>\n<li>Sản phẩm chính hãng Máy giặt Aqua Inverter 10 kg, bảo hành theo tiêu chuẩn nhà sản xuất.</li>\n<li>Thiết kế hiện đại, vận hành tiết kiệm điện và thân thiện với gia đình.</li>\n<li>Giao hàng nhanh trên toàn quốc, hỗ trợ lắp đặt và hướng dẫn sử dụng.</li>\n</ul>\n<h2>Dịch vụ tại Electro Mart</h2>\n<p>Miễn phí giao hàng cho đơn từ 500.000₫, trả góp 0% qua thẻ tín dụng và hỗ trợ đổi trả trong 30 ngày nếu lỗi kỹ thuật từ nhà sản xuất.</p>",
+          "meta_title": "Máy giặt Aqua Inverter 10 kg",
+          "meta_description": "Máy giặt cửa trên inverter 10 kg với AI thông minh, giặt nhanh và lồng thép không gỉ bền bỉ."
+        }
+      },
+      "variants": [
+        {
+          "sku": "EM-MAY-GIAT-AQUA-INVERTER-10-KG",
+          "options": [],
+          "price": 8990000,
+          "compare_at_price": 10490000,
+          "stock": 9,
+          "allow_backorder": false,
+          "low_stock_threshold": null,
+          "is_active": true,
+          "position": 0
+        }
+      ]
+    },
+    {
+      "slug": "may-giat-lg-inverter-9-kg",
+      "status": "published",
+      "brand": "LG",
+      "options": [],
+      "images": [
+        "products/may-giat-lg-inverter-9-kg.jpg"
+      ],
+      "rating_avg": 4.8,
+      "rating_count": 27,
+      "categories": [
+        "laundry"
+      ],
+      "translations": {
+        "en": {
+          "name": "LG Inverter 9kg Washing Machine",
+          "slug": "may-giat-lg-inverter-9-kg",
+          "description": "9kg front-load inverter washing machine with AI DD fabric care, Steam and a quiet direct-drive motor.",
+          "content": "<p>9kg front-load inverter washing machine with AI DD fabric care, Steam and a quiet direct-drive motor.</p>\n<h2>Key features</h2>\n<ul>\n<li>Genuine LG Inverter 9kg Washing Machine covered by the manufacturer warranty.</li>\n<li>Modern design with energy-efficient operation for everyday family use.</li>\n<li>Fast nationwide delivery with installation guidance and setup support.</li>\n</ul>\n<h2>Electro Mart service</h2>\n<p>Free standard delivery on orders from 500,000₫, 0% installment with eligible cards and a 30-day return policy for manufacturer defects.</p>",
+          "meta_title": "LG Inverter 9kg Washing Machine",
+          "meta_description": "9kg front-load inverter washing machine with AI DD fabric care, Steam and a quiet direct-drive motor."
+        },
+        "vi": {
+          "name": "Máy giặt LG Inverter 9 kg",
+          "slug": "may-giat-lg-inverter-9-kg-vi",
+          "description": "Máy giặt cửa trước inverter 9 kg với AI DD bảo vệ vải, Steam và động cơ trực tiếp êm ái.",
+          "content": "<p>Máy giặt cửa trước inverter 9 kg với AI DD bảo vệ vải, Steam và động cơ trực tiếp êm ái.</p>\n<h2>Đặc điểm nổi bật</h2>\n<ul>\n<li>Sản phẩm chính hãng Máy giặt LG Inverter 9 kg, bảo hành theo tiêu chuẩn nhà sản xuất.</li>\n<li>Thiết kế hiện đại, vận hành tiết kiệm điện và thân thiện với gia đình.</li>\n<li>Giao hàng nhanh trên toàn quốc, hỗ trợ lắp đặt và hướng dẫn sử dụng.</li>\n</ul>\n<h2>Dịch vụ tại Electro Mart</h2>\n<p>Miễn phí giao hàng cho đơn từ 500.000₫, trả góp 0% qua thẻ tín dụng và hỗ trợ đổi trả trong 30 ngày nếu lỗi kỹ thuật từ nhà sản xuất.</p>",
+          "meta_title": "Máy giặt LG Inverter 9 kg",
+          "meta_description": "Máy giặt cửa trước inverter 9 kg với AI DD bảo vệ vải, Steam và động cơ trực tiếp êm ái."
+        }
+      },
+      "variants": [
+        {
+          "sku": "EM-MAY-GIAT-LG-INVERTER-9-KG",
+          "options": [],
+          "price": 11490000,
+          "compare_at_price": null,
+          "stock": 8,
+          "allow_backorder": false,
+          "low_stock_threshold": null,
+          "is_active": true,
+          "position": 0
+        }
+      ]
+    },
+    {
+      "slug": "may-giat-electrolux-inverter-10-kg",
+      "status": "published",
+      "brand": "Electrolux",
+      "options": [],
+      "images": [
+        "products/may-giat-electrolux-inverter-10-kg.jpg"
+      ],
+      "rating_avg": 4.7,
+      "rating_count": 9,
+      "categories": [
+        "laundry"
+      ],
+      "translations": {
+        "en": {
+          "name": "Electrolux Inverter 10kg Washing Machine",
+          "slug": "may-giat-electrolux-inverter-10-kg",
+          "description": "10kg front-load inverter washing machine with SensorWash, EcoInverter motor and a time-saver program.",
+          "content": "<p>10kg front-load inverter washing machine with SensorWash, EcoInverter motor and a time-saver program.</p>\n<h2>Key features</h2>\n<ul>\n<li>Genuine Electrolux Inverter 10kg Washing Machine covered by the manufacturer warranty.</li>\n<li>Modern design with energy-efficient operation for everyday family use.</li>\n<li>Fast nationwide delivery with installation guidance and setup support.</li>\n</ul>\n<h2>Electro Mart service</h2>\n<p>Free standard delivery on orders from 500,000₫, 0% installment with eligible cards and a 30-day return policy for manufacturer defects.</p>",
+          "meta_title": "Electrolux Inverter 10kg Washing Machine",
+          "meta_description": "10kg front-load inverter washing machine with SensorWash, EcoInverter motor and a time-saver program."
+        },
+        "vi": {
+          "name": "Máy giặt Electrolux Inverter 10 kg",
+          "slug": "may-giat-electrolux-inverter-10-kg-vi",
+          "description": "Máy giặt cửa trước inverter 10 kg với SensorWash, động cơ EcoInverter và chương trình tiết kiệm thời gian.",
+          "content": "<p>Máy giặt cửa trước inverter 10 kg với SensorWash, động cơ EcoInverter và chương trình tiết kiệm thời gian.</p>\n<h2>Đặc điểm nổi bật</h2>\n<ul>\n<li>Sản phẩm chính hãng Máy giặt Electrolux Inverter 10 kg, bảo hành theo tiêu chuẩn nhà sản xuất.</li>\n<li>Thiết kế hiện đại, vận hành tiết kiệm điện và thân thiện với gia đình.</li>\n<li>Giao hàng nhanh trên toàn quốc, hỗ trợ lắp đặt và hướng dẫn sử dụng.</li>\n</ul>\n<h2>Dịch vụ tại Electro Mart</h2>\n<p>Miễn phí giao hàng cho đơn từ 500.000₫, trả góp 0% qua thẻ tín dụng và hỗ trợ đổi trả trong 30 ngày nếu lỗi kỹ thuật từ nhà sản xuất.</p>",
+          "meta_title": "Máy giặt Electrolux Inverter 10 kg",
+          "meta_description": "Máy giặt cửa trước inverter 10 kg với SensorWash, động cơ EcoInverter và chương trình tiết kiệm thời gian."
+        }
+      },
+      "variants": [
+        {
+          "sku": "EM-MAY-GIAT-ELECTROLUX-INVERTER-10-KG",
+          "options": [],
+          "price": 13990000,
+          "compare_at_price": 15990000,
+          "stock": 5,
+          "allow_backorder": false,
+          "low_stock_threshold": null,
+          "is_active": true,
+          "position": 0
+        }
+      ]
+    },
+    {
+      "slug": "may-lanh-panasonic-inverter-1-5-hp",
+      "status": "published",
+      "brand": "Panasonic",
+      "options": [],
+      "images": [
+        "products/may-lanh-panasonic-inverter-1-5-hp.jpg"
+      ],
+      "rating_avg": 4.7,
+      "rating_count": 20,
+      "categories": [
+        "air-care"
+      ],
+      "translations": {
+        "en": {
+          "name": "Panasonic Inverter 1.5 HP Air Conditioner",
+          "slug": "may-lanh-panasonic-inverter-1-5-hp",
+          "description": "Energy-saving 1.5 HP inverter air conditioner with nanoe-X air purification and quiet cooling.",
+          "content": "<p>Energy-saving 1.5 HP inverter air conditioner with nanoe-X air purification and quiet cooling.</p>\n<h2>Key features</h2>\n<ul>\n<li>Genuine Panasonic Inverter 1.5 HP Air Conditioner covered by the manufacturer warranty.</li>\n<li>Modern design with energy-efficient operation for everyday family use.</li>\n<li>Fast nationwide delivery with installation guidance and setup support.</li>\n</ul>\n<h2>Electro Mart service</h2>\n<p>Free standard delivery on orders from 500,000₫, 0% installment with eligible cards and a 30-day return policy for manufacturer defects.</p>",
+          "meta_title": "Panasonic Inverter 1.5 HP Air Conditioner",
+          "meta_description": "Energy-saving 1.5 HP inverter air conditioner with nanoe-X air purification and quiet cooling."
+        },
+        "vi": {
+          "name": "Máy lạnh Panasonic Inverter 1.5 HP",
+          "slug": "may-lanh-panasonic-inverter-1-5-hp-vi",
+          "description": "Máy lạnh inverter 1.5 HP tiết kiệm điện với công nghệ lọc khí nanoe-X và làm lạnh êm ái.",
+          "content": "<p>Máy lạnh inverter 1.5 HP tiết kiệm điện với công nghệ lọc khí nanoe-X và làm lạnh êm ái.</p>\n<h2>Đặc điểm nổi bật</h2>\n<ul>\n<li>Sản phẩm chính hãng Máy lạnh Panasonic Inverter 1.5 HP, bảo hành theo tiêu chuẩn nhà sản xuất.</li>\n<li>Thiết kế hiện đại, vận hành tiết kiệm điện và thân thiện với gia đình.</li>\n<li>Giao hàng nhanh trên toàn quốc, hỗ trợ lắp đặt và hướng dẫn sử dụng.</li>\n</ul>\n<h2>Dịch vụ tại Electro Mart</h2>\n<p>Miễn phí giao hàng cho đơn từ 500.000₫, trả góp 0% qua thẻ tín dụng và hỗ trợ đổi trả trong 30 ngày nếu lỗi kỹ thuật từ nhà sản xuất.</p>",
+          "meta_title": "Máy lạnh Panasonic Inverter 1.5 HP",
+          "meta_description": "Máy lạnh inverter 1.5 HP tiết kiệm điện với công nghệ lọc khí nanoe-X và làm lạnh êm ái."
+        }
+      },
+      "variants": [
+        {
+          "sku": "EM-MAY-LANH-PANASONIC-INVERTER-1-5-HP",
+          "options": [],
+          "price": 12990000,
+          "compare_at_price": 14990000,
+          "stock": 12,
+          "allow_backorder": false,
+          "low_stock_threshold": null,
+          "is_active": true,
+          "position": 0
+        }
+      ]
+    },
+    {
+      "slug": "quat-dieu-hoa-sunhouse",
+      "status": "published",
+      "brand": "Sunhouse",
+      "options": [],
+      "images": [
+        "products/quat-dieu-hoa-sunhouse.jpg"
+      ],
+      "rating_avg": 4.4,
+      "rating_count": 11,
+      "categories": [
+        "air-care"
+      ],
+      "translations": {
+        "en": {
+          "name": "Sunhouse Air Cooler",
+          "slug": "quat-dieu-hoa-sunhouse",
+          "description": "Portable evaporative air cooler with 3-in-1 cooling, humidifying and air purifying, plus a 20-litre tank.",
+          "content": "<p>Portable evaporative air cooler with 3-in-1 cooling, humidifying and air purifying, plus a 20-litre tank.</p>\n<h2>Key features</h2>\n<ul>\n<li>Genuine Sunhouse Air Cooler covered by the manufacturer warranty.</li>\n<li>Modern design with energy-efficient operation for everyday family use.</li>\n<li>Fast nationwide delivery with installation guidance and setup support.</li>\n</ul>\n<h2>Electro Mart service</h2>\n<p>Free standard delivery on orders from 500,000₫, 0% installment with eligible cards and a 30-day return policy for manufacturer defects.</p>",
+          "meta_title": "Sunhouse Air Cooler",
+          "meta_description": "Portable evaporative air cooler with 3-in-1 cooling, humidifying and air purifying, plus a 20-litre tank."
+        },
+        "vi": {
+          "name": "Quạt điều hoà Sunhouse",
+          "slug": "quat-dieu-hoa-sunhouse-vi",
+          "description": "Quạt điều hoà di động 3 trong 1 làm mát, tạo ẩm và lọc khí, bình nước 20 lít.",
+          "content": "<p>Quạt điều hoà di động 3 trong 1 làm mát, tạo ẩm và lọc khí, bình nước 20 lít.</p>\n<h2>Đặc điểm nổi bật</h2>\n<ul>\n<li>Sản phẩm chính hãng Quạt điều hoà Sunhouse, bảo hành theo tiêu chuẩn nhà sản xuất.</li>\n<li>Thiết kế hiện đại, vận hành tiết kiệm điện và thân thiện với gia đình.</li>\n<li>Giao hàng nhanh trên toàn quốc, hỗ trợ lắp đặt và hướng dẫn sử dụng.</li>\n</ul>\n<h2>Dịch vụ tại Electro Mart</h2>\n<p>Miễn phí giao hàng cho đơn từ 500.000₫, trả góp 0% qua thẻ tín dụng và hỗ trợ đổi trả trong 30 ngày nếu lỗi kỹ thuật từ nhà sản xuất.</p>",
+          "meta_title": "Quạt điều hoà Sunhouse",
+          "meta_description": "Quạt điều hoà di động 3 trong 1 làm mát, tạo ẩm và lọc khí, bình nước 20 lít."
+        }
+      },
+      "variants": [
+        {
+          "sku": "EM-QUAT-DIEU-HOA-SUNHOUSE",
+          "options": [],
+          "price": 2990000,
+          "compare_at_price": 3690000,
+          "stock": 30,
+          "allow_backorder": false,
+          "low_stock_threshold": null,
+          "is_active": true,
+          "position": 0
+        }
+      ]
+    },
+    {
+      "slug": "may-lanh-casper-inverter-1-hp",
+      "status": "published",
+      "brand": "Casper",
+      "options": [],
+      "images": [
+        "products/may-lanh-casper-inverter-1-hp.jpg"
+      ],
+      "rating_avg": 4.5,
+      "rating_count": 13,
+      "categories": [
+        "air-care"
+      ],
+      "translations": {
+        "en": {
+          "name": "Casper Inverter 1 HP Air Conditioner",
+          "slug": "may-lanh-casper-inverter-1-hp",
+          "description": "Compact 1 HP inverter air conditioner with UV sterilisation, fast cooling and low noise operation.",
+          "content": "<p>Compact 1 HP inverter air conditioner with UV sterilisation, fast cooling and low noise operation.</p>\n<h2>Key features</h2>\n<ul>\n<li>Genuine Casper Inverter 1 HP Air Conditioner covered by the manufacturer warranty.</li>\n<li>Modern design with energy-efficient operation for everyday family use.</li>\n<li>Fast nationwide delivery with installation guidance and setup support.</li>\n</ul>\n<h2>Electro Mart service</h2>\n<p>Free standard delivery on orders from 500,000₫, 0% installment with eligible cards and a 30-day return policy for manufacturer defects.</p>",
+          "meta_title": "Casper Inverter 1 HP Air Conditioner",
+          "meta_description": "Compact 1 HP inverter air conditioner with UV sterilisation, fast cooling and low noise operation."
+        },
+        "vi": {
+          "name": "Máy lạnh Casper Inverter 1 HP",
+          "slug": "may-lanh-casper-inverter-1-hp-vi",
+          "description": "Máy lạnh inverter 1 HP nhỏ gọn với khử khuẩn UV, làm lạnh nhanh và vận hành ít tiếng ồn.",
+          "content": "<p>Máy lạnh inverter 1 HP nhỏ gọn với khử khuẩn UV, làm lạnh nhanh và vận hành ít tiếng ồn.</p>\n<h2>Đặc điểm nổi bật</h2>\n<ul>\n<li>Sản phẩm chính hãng Máy lạnh Casper Inverter 1 HP, bảo hành theo tiêu chuẩn nhà sản xuất.</li>\n<li>Thiết kế hiện đại, vận hành tiết kiệm điện và thân thiện với gia đình.</li>\n<li>Giao hàng nhanh trên toàn quốc, hỗ trợ lắp đặt và hướng dẫn sử dụng.</li>\n</ul>\n<h2>Dịch vụ tại Electro Mart</h2>\n<p>Miễn phí giao hàng cho đơn từ 500.000₫, trả góp 0% qua thẻ tín dụng và hỗ trợ đổi trả trong 30 ngày nếu lỗi kỹ thuật từ nhà sản xuất.</p>",
+          "meta_title": "Máy lạnh Casper Inverter 1 HP",
+          "meta_description": "Máy lạnh inverter 1 HP nhỏ gọn với khử khuẩn UV, làm lạnh nhanh và vận hành ít tiếng ồn."
+        }
+      },
+      "variants": [
+        {
+          "sku": "EM-MAY-LANH-CASPER-INVERTER-1-HP",
+          "options": [],
+          "price": 6490000,
+          "compare_at_price": null,
+          "stock": 15,
+          "allow_backorder": false,
+          "low_stock_threshold": null,
+          "is_active": true,
+          "position": 0
+        }
+      ]
+    },
+    {
+      "slug": "lo-vi-song-sharp",
+      "status": "published",
+      "brand": "Sharp",
+      "options": [],
+      "images": [
+        "products/lo-vi-song-sharp.jpg"
+      ],
+      "rating_avg": 4.6,
+      "rating_count": 21,
+      "categories": [
+        "kitchen"
+      ],
+      "translations": {
+        "en": {
+          "name": "Sharp Microwave Oven",
+          "slug": "lo-vi-song-sharp",
+          "description": "23-litre microwave oven with 10 power levels, grill function and easy-clean interior.",
+          "content": "<p>23-litre microwave oven with 10 power levels, grill function and easy-clean interior.</p>\n<h2>Key features</h2>\n<ul>\n<li>Genuine Sharp Microwave Oven covered by the manufacturer warranty.</li>\n<li>Modern design with energy-efficient operation for everyday family use.</li>\n<li>Fast nationwide delivery with installation guidance and setup support.</li>\n</ul>\n<h2>Electro Mart service</h2>\n<p>Free standard delivery on orders from 500,000₫, 0% installment with eligible cards and a 30-day return policy for manufacturer defects.</p>",
+          "meta_title": "Sharp Microwave Oven",
+          "meta_description": "23-litre microwave oven with 10 power levels, grill function and easy-clean interior."
+        },
+        "vi": {
+          "name": "Lò vi sóng Sharp",
+          "slug": "lo-vi-song-sharp-vi",
+          "description": "Lò vi sóng 23 lít với 10 mức công suất, chức năng nướng và khoang lò dễ vệ sinh.",
+          "content": "<p>Lò vi sóng 23 lít với 10 mức công suất, chức năng nướng và khoang lò dễ vệ sinh.</p>\n<h2>Đặc điểm nổi bật</h2>\n<ul>\n<li>Sản phẩm chính hãng Lò vi sóng Sharp, bảo hành theo tiêu chuẩn nhà sản xuất.</li>\n<li>Thiết kế hiện đại, vận hành tiết kiệm điện và thân thiện với gia đình.</li>\n<li>Giao hàng nhanh trên toàn quốc, hỗ trợ lắp đặt và hướng dẫn sử dụng.</li>\n</ul>\n<h2>Dịch vụ tại Electro Mart</h2>\n<p>Miễn phí giao hàng cho đơn từ 500.000₫, trả góp 0% qua thẻ tín dụng và hỗ trợ đổi trả trong 30 ngày nếu lỗi kỹ thuật từ nhà sản xuất.</p>",
+          "meta_title": "Lò vi sóng Sharp",
+          "meta_description": "Lò vi sóng 23 lít với 10 mức công suất, chức năng nướng và khoang lò dễ vệ sinh."
+        }
+      },
+      "variants": [
+        {
+          "sku": "EM-LO-VI-SONG-SHARP",
+          "options": [],
+          "price": 2290000,
+          "compare_at_price": 2790000,
+          "stock": 18,
+          "allow_backorder": false,
+          "low_stock_threshold": null,
+          "is_active": true,
+          "position": 0
+        }
+      ]
+    },
+    {
+      "slug": "noi-com-dien-tu-toshiba",
+      "status": "published",
+      "brand": "Toshiba",
+      "options": [],
+      "images": [
+        "products/noi-com-dien-tu-toshiba.jpg"
+      ],
+      "rating_avg": 4.7,
+      "rating_count": 30,
+      "categories": [
+        "kitchen",
+        "cookers"
+      ],
+      "translations": {
+        "en": {
+          "name": "Toshiba Electric Rice Cooker",
+          "slug": "noi-com-dien-tu-toshiba",
+          "description": "1.8-litre digital rice cooker with fuzzy logic, 12 cooking programs and a keep-warm timer.",
+          "content": "<p>1.8-litre digital rice cooker with fuzzy logic, 12 cooking programs and a keep-warm timer.</p>\n<h2>Key features</h2>\n<ul>\n<li>Genuine Toshiba Electric Rice Cooker covered by the manufacturer warranty.</li>\n<li>Modern design with energy-efficient operation for everyday family use.</li>\n<li>Fast nationwide delivery with installation guidance and setup support.</li>\n</ul>\n<h2>Electro Mart service</h2>\n<p>Free standard delivery on orders from 500,000₫, 0% installment with eligible cards and a 30-day return policy for manufacturer defects.</p>",
+          "meta_title": "Toshiba Electric Rice Cooker",
+          "meta_description": "1.8-litre digital rice cooker with fuzzy logic, 12 cooking programs and a keep-warm timer."
+        },
+        "vi": {
+          "name": "Nồi cơm điện tử Toshiba",
+          "slug": "noi-com-dien-tu-toshiba-vi",
+          "description": "Nồi cơm điện tử 1.8 lít với công nghệ fuzzy logic, 12 chương trình nấu và hẹn giờ giữ ấm.",
+          "content": "<p>Nồi cơm điện tử 1.8 lít với công nghệ fuzzy logic, 12 chương trình nấu và hẹn giờ giữ ấm.</p>\n<h2>Đặc điểm nổi bật</h2>\n<ul>\n<li>Sản phẩm chính hãng Nồi cơm điện tử Toshiba, bảo hành theo tiêu chuẩn nhà sản xuất.</li>\n<li>Thiết kế hiện đại, vận hành tiết kiệm điện và thân thiện với gia đình.</li>\n<li>Giao hàng nhanh trên toàn quốc, hỗ trợ lắp đặt và hướng dẫn sử dụng.</li>\n</ul>\n<h2>Dịch vụ tại Electro Mart</h2>\n<p>Miễn phí giao hàng cho đơn từ 500.000₫, trả góp 0% qua thẻ tín dụng và hỗ trợ đổi trả trong 30 ngày nếu lỗi kỹ thuật từ nhà sản xuất.</p>",
+          "meta_title": "Nồi cơm điện tử Toshiba",
+          "meta_description": "Nồi cơm điện tử 1.8 lít với công nghệ fuzzy logic, 12 chương trình nấu và hẹn giờ giữ ấm."
+        }
+      },
+      "variants": [
+        {
+          "sku": "EM-NOI-COM-DIEN-TU-TOSHIBA",
+          "options": [],
+          "price": 1590000,
+          "compare_at_price": 1990000,
+          "stock": 22,
+          "allow_backorder": false,
+          "low_stock_threshold": null,
+          "is_active": true,
+          "position": 0
+        }
+      ]
+    },
+    {
+      "slug": "may-hut-bui-electrolux-cam-tay",
+      "status": "published",
+      "brand": "Electrolux",
+      "options": [],
+      "images": [
+        "products/may-hut-bui-electrolux-cam-tay.jpg"
+      ],
+      "rating_avg": 4.5,
+      "rating_count": 16,
+      "categories": [
+        "home-living"
+      ],
+      "translations": {
+        "en": {
+          "name": "Electrolux Cordless Handheld Vacuum Cleaner",
+          "slug": "may-hut-bui-electrolux-cam-tay",
+          "description": "Lightweight cordless vacuum cleaner with strong suction, washable filter and up to 45 minutes of runtime.",
+          "content": "<p>Lightweight cordless vacuum cleaner with strong suction, washable filter and up to 45 minutes of runtime.</p>\n<h2>Key features</h2>\n<ul>\n<li>Genuine Electrolux Cordless Handheld Vacuum Cleaner covered by the manufacturer warranty.</li>\n<li>Modern design with energy-efficient operation for everyday family use.</li>\n<li>Fast nationwide delivery with installation guidance and setup support.</li>\n</ul>\n<h2>Electro Mart service</h2>\n<p>Free standard delivery on orders from 500,000₫, 0% installment with eligible cards and a 30-day return policy for manufacturer defects.</p>",
+          "meta_title": "Electrolux Cordless Handheld Vacuum Cleaner",
+          "meta_description": "Lightweight cordless vacuum cleaner with strong suction, washable filter and up to 45 minutes of runtime."
+        },
+        "vi": {
+          "name": "Máy hút bụi Electrolux cầm tay",
+          "slug": "may-hut-bui-electrolux-cam-tay-vi",
+          "description": "Máy hút bụi không dây nhẹ nhàng, lực hút mạnh, lọc rửa được và thời gian sử dụng tới 45 phút.",
+          "content": "<p>Máy hút bụi không dây nhẹ nhàng, lực hút mạnh, lọc rửa được và thời gian sử dụng tới 45 phút.</p>\n<h2>Đặc điểm nổi bật</h2>\n<ul>\n<li>Sản phẩm chính hãng Máy hút bụi Electrolux cầm tay, bảo hành theo tiêu chuẩn nhà sản xuất.</li>\n<li>Thiết kế hiện đại, vận hành tiết kiệm điện và thân thiện với gia đình.</li>\n<li>Giao hàng nhanh trên toàn quốc, hỗ trợ lắp đặt và hướng dẫn sử dụng.</li>\n</ul>\n<h2>Dịch vụ tại Electro Mart</h2>\n<p>Miễn phí giao hàng cho đơn từ 500.000₫, trả góp 0% qua thẻ tín dụng và hỗ trợ đổi trả trong 30 ngày nếu lỗi kỹ thuật từ nhà sản xuất.</p>",
+          "meta_title": "Máy hút bụi Electrolux cầm tay",
+          "meta_description": "Máy hút bụi không dây nhẹ nhàng, lực hút mạnh, lọc rửa được và thời gian sử dụng tới 45 phút."
+        }
+      },
+      "variants": [
+        {
+          "sku": "EM-MAY-HUT-BUI-ELECTROLUX-CAM-TAY",
+          "options": [],
+          "price": 4290000,
+          "compare_at_price": 4990000,
+          "stock": 10,
+          "allow_backorder": false,
+          "low_stock_threshold": null,
+          "is_active": true,
+          "position": 0
+        }
+      ]
+    },
+    {
+      "slug": "may-loc-nuoc-aqua-9-loi",
+      "status": "published",
+      "brand": "Aqua",
+      "options": [],
+      "images": [
+        "products/may-loc-nuoc-aqua-9-loi.jpg"
+      ],
+      "rating_avg": 4.4,
+      "rating_count": 7,
+      "categories": [
+        "home-living"
+      ],
+      "translations": {
+        "en": {
+          "name": "Aqua 9-Stage Water Purifier",
+          "slug": "may-loc-nuoc-aqua-9-loi",
+          "description": "9-stage RO water purifier with mineral cartridge, hot and cold water and a compact under-sink design.",
+          "content": "<p>9-stage RO water purifier with mineral cartridge, hot and cold water and a compact under-sink design.</p>\n<h2>Key features</h2>\n<ul>\n<li>Genuine Aqua 9-Stage Water Purifier covered by the manufacturer warranty.</li>\n<li>Modern design with energy-efficient operation for everyday family use.</li>\n<li>Fast nationwide delivery with installation guidance and setup support.</li>\n</ul>\n<h2>Electro Mart service</h2>\n<p>Free standard delivery on orders from 500,000₫, 0% installment with eligible cards and a 30-day return policy for manufacturer defects.</p>",
+          "meta_title": "Aqua 9-Stage Water Purifier",
+          "meta_description": "9-stage RO water purifier with mineral cartridge, hot and cold water and a compact under-sink design."
+        },
+        "vi": {
+          "name": "Máy lọc nước Aqua 9 lõi",
+          "slug": "may-loc-nuoc-aqua-9-loi-vi",
+          "description": "Máy lọc nước RO 9 lõi với lõi khoáng, nước nóng lạnh và thiết kế gọn gàng dưới bồn rửa.",
+          "content": "<p>Máy lọc nước RO 9 lõi với lõi khoáng, nước nóng lạnh và thiết kế gọn gàng dưới bồn rửa.</p>\n<h2>Đặc điểm nổi bật</h2>\n<ul>\n<li>Sản phẩm chính hãng Máy lọc nước Aqua 9 lõi, bảo hành theo tiêu chuẩn nhà sản xuất.</li>\n<li>Thiết kế hiện đại, vận hành tiết kiệm điện và thân thiện với gia đình.</li>\n<li>Giao hàng nhanh trên toàn quốc, hỗ trợ lắp đặt và hướng dẫn sử dụng.</li>\n</ul>\n<h2>Dịch vụ tại Electro Mart</h2>\n<p>Miễn phí giao hàng cho đơn từ 500.000₫, trả góp 0% qua thẻ tín dụng và hỗ trợ đổi trả trong 30 ngày nếu lỗi kỹ thuật từ nhà sản xuất.</p>",
+          "meta_title": "Máy lọc nước Aqua 9 lõi",
+          "meta_description": "Máy lọc nước RO 9 lõi với lõi khoáng, nước nóng lạnh và thiết kế gọn gàng dưới bồn rửa."
+        }
+      },
+      "variants": [
+        {
+          "sku": "EM-MAY-LOC-NUOC-AQUA-9-LOI",
+          "options": [],
+          "price": 5490000,
+          "compare_at_price": null,
+          "stock": 8,
+          "allow_backorder": false,
+          "low_stock_threshold": null,
+          "is_active": true,
+          "position": 0
+        }
+      ]
+    },
+    {
+      "slug": "dien-thoai-samsung-galaxy-a56",
+      "status": "published",
+      "brand": "Samsung",
+      "options": [],
+      "images": [
+        "products/dien-thoai-samsung-galaxy-a56.jpg"
+      ],
+      "rating_avg": 4.7,
+      "rating_count": 34,
+      "categories": [
+        "mobile-gadgets"
+      ],
+      "translations": {
+        "en": {
+          "name": "Samsung Galaxy A56 Smartphone",
+          "slug": "dien-thoai-samsung-galaxy-a56",
+          "description": "5G smartphone with a 6.7-inch Super AMOLED display, 50MP OIS camera, long battery life and 4 years of updates.",
+          "content": "<p>5G smartphone with a 6.7-inch Super AMOLED display, 50MP OIS camera, long battery life and 4 years of updates.</p>\n<h2>Key features</h2>\n<ul>\n<li>Genuine Samsung Galaxy A56 Smartphone covered by the manufacturer warranty.</li>\n<li>Modern design with energy-efficient operation for everyday family use.</li>\n<li>Fast nationwide delivery with installation guidance and setup support.</li>\n</ul>\n<h2>Electro Mart service</h2>\n<p>Free standard delivery on orders from 500,000₫, 0% installment with eligible cards and a 30-day return policy for manufacturer defects.</p>",
+          "meta_title": "Samsung Galaxy A56 Smartphone",
+          "meta_description": "5G smartphone with a 6.7-inch Super AMOLED display, 50MP OIS camera, long battery life and 4 years of updates."
+        },
+        "vi": {
+          "name": "Điện thoại Samsung Galaxy A56",
+          "slug": "dien-thoai-samsung-galaxy-a56-vi",
+          "description": "Điện thoại 5G với màn hình Super AMOLED 6.7 inch, camera 50MP chống rung OIS, pin bền bỉ và 4 năm cập nhật.",
+          "content": "<p>Điện thoại 5G với màn hình Super AMOLED 6.7 inch, camera 50MP chống rung OIS, pin bền bỉ và 4 năm cập nhật.</p>\n<h2>Đặc điểm nổi bật</h2>\n<ul>\n<li>Sản phẩm chính hãng Điện thoại Samsung Galaxy A56, bảo hành theo tiêu chuẩn nhà sản xuất.</li>\n<li>Thiết kế hiện đại, vận hành tiết kiệm điện và thân thiện với gia đình.</li>\n<li>Giao hàng nhanh trên toàn quốc, hỗ trợ lắp đặt và hướng dẫn sử dụng.</li>\n</ul>\n<h2>Dịch vụ tại Electro Mart</h2>\n<p>Miễn phí giao hàng cho đơn từ 500.000₫, trả góp 0% qua thẻ tín dụng và hỗ trợ đổi trả trong 30 ngày nếu lỗi kỹ thuật từ nhà sản xuất.</p>",
+          "meta_title": "Điện thoại Samsung Galaxy A56",
+          "meta_description": "Điện thoại 5G với màn hình Super AMOLED 6.7 inch, camera 50MP chống rung OIS, pin bền bỉ và 4 năm cập nhật."
+        }
+      },
+      "variants": [
+        {
+          "sku": "EM-DIEN-THOAI-SAMSUNG-GALAXY-A56",
+          "options": [],
+          "price": 8490000,
+          "compare_at_price": 9490000,
+          "stock": 25,
+          "allow_backorder": false,
+          "low_stock_threshold": null,
+          "is_active": true,
+          "position": 0
+        }
+      ]
+    },
+    {
+      "slug": "may-tinh-bang-samsung-galaxy-tab-a9-plus",
+      "status": "published",
+      "brand": "Samsung",
+      "options": [],
+      "images": [
+        "products/may-tinh-bang-samsung-galaxy-tab-a9-plus.jpg"
+      ],
+      "rating_avg": 4.6,
+      "rating_count": 12,
+      "categories": [
+        "mobile-gadgets"
+      ],
+      "translations": {
+        "en": {
+          "name": "Samsung Galaxy Tab A9+ Tablet",
+          "slug": "may-tinh-bang-samsung-galaxy-tab-a9-plus",
+          "description": "11-inch tablet with a 90Hz display, quad speakers, 64GB storage and expandable microSD slot.",
+          "content": "<p>11-inch tablet with a 90Hz display, quad speakers, 64GB storage and expandable microSD slot.</p>\n<h2>Key features</h2>\n<ul>\n<li>Genuine Samsung Galaxy Tab A9+ Tablet covered by the manufacturer warranty.</li>\n<li>Modern design with energy-efficient operation for everyday family use.</li>\n<li>Fast nationwide delivery with installation guidance and setup support.</li>\n</ul>\n<h2>Electro Mart service</h2>\n<p>Free standard delivery on orders from 500,000₫, 0% installment with eligible cards and a 30-day return policy for manufacturer defects.</p>",
+          "meta_title": "Samsung Galaxy Tab A9+ Tablet",
+          "meta_description": "11-inch tablet with a 90Hz display, quad speakers, 64GB storage and expandable microSD slot."
+        },
+        "vi": {
+          "name": "Máy tính bảng Samsung Galaxy Tab A9+",
+          "slug": "may-tinh-bang-samsung-galaxy-tab-a9-plus-vi",
+          "description": "Máy tính bảng 11 inch màn hình 90Hz, bốn loa, bộ nhớ 64GB và khe thẻ microSD mở rộng.",
+          "content": "<p>Máy tính bảng 11 inch màn hình 90Hz, bốn loa, bộ nhớ 64GB và khe thẻ microSD mở rộng.</p>\n<h2>Đặc điểm nổi bật</h2>\n<ul>\n<li>Sản phẩm chính hãng Máy tính bảng Samsung Galaxy Tab A9+, bảo hành theo tiêu chuẩn nhà sản xuất.</li>\n<li>Thiết kế hiện đại, vận hành tiết kiệm điện và thân thiện với gia đình.</li>\n<li>Giao hàng nhanh trên toàn quốc, hỗ trợ lắp đặt và hướng dẫn sử dụng.</li>\n</ul>\n<h2>Dịch vụ tại Electro Mart</h2>\n<p>Miễn phí giao hàng cho đơn từ 500.000₫, trả góp 0% qua thẻ tín dụng và hỗ trợ đổi trả trong 30 ngày nếu lỗi kỹ thuật từ nhà sản xuất.</p>",
+          "meta_title": "Máy tính bảng Samsung Galaxy Tab A9+",
+          "meta_description": "Máy tính bảng 11 inch màn hình 90Hz, bốn loa, bộ nhớ 64GB và khe thẻ microSD mở rộng."
+        }
+      },
+      "variants": [
+        {
+          "sku": "EM-MAY-TINH-BANG-SAMSUNG-GALAXY-TAB-A9-PLUS",
+          "options": [],
+          "price": 6490000,
+          "compare_at_price": 7490000,
+          "stock": 12,
+          "allow_backorder": false,
+          "low_stock_threshold": null,
+          "is_active": true,
+          "position": 0
+        }
+      ]
+    },
+    {
+      "slug": "may-say-toc-panasonic",
+      "status": "published",
+      "brand": "Panasonic",
+      "options": [],
+      "images": [
+        "products/may-say-toc-panasonic.jpg"
+      ],
+      "rating_avg": 4.6,
+      "rating_count": 22,
+      "categories": [
+        "health-beauty"
+      ],
+      "translations": {
+        "en": {
+          "name": "Panasonic Hair Dryer",
+          "slug": "may-say-toc-panasonic",
+          "description": "Compact 1600W hair dryer with 3 heat settings, cool shot and a lightweight ergonomic handle.",
+          "content": "<p>Compact 1600W hair dryer with 3 heat settings, cool shot and a lightweight ergonomic handle.</p>\n<h2>Key features</h2>\n<ul>\n<li>Genuine Panasonic Hair Dryer covered by the manufacturer warranty.</li>\n<li>Modern design with energy-efficient operation for everyday family use.</li>\n<li>Fast nationwide delivery with installation guidance and setup support.</li>\n</ul>\n<h2>Electro Mart service</h2>\n<p>Free standard delivery on orders from 500,000₫, 0% installment with eligible cards and a 30-day return policy for manufacturer defects.</p>",
+          "meta_title": "Panasonic Hair Dryer",
+          "meta_description": "Compact 1600W hair dryer with 3 heat settings, cool shot and a lightweight ergonomic handle."
+        },
+        "vi": {
+          "name": "Máy sấy tóc Panasonic",
+          "slug": "may-say-toc-panasonic-vi",
+          "description": "Máy sấy tóc 1600W nhỏ gọn với 3 mức nhiệt, chức năng làm mát và tay cầm nhẹ dễ sử dụng.",
+          "content": "<p>Máy sấy tóc 1600W nhỏ gọn với 3 mức nhiệt, chức năng làm mát và tay cầm nhẹ dễ sử dụng.</p>\n<h2>Đặc điểm nổi bật</h2>\n<ul>\n<li>Sản phẩm chính hãng Máy sấy tóc Panasonic, bảo hành theo tiêu chuẩn nhà sản xuất.</li>\n<li>Thiết kế hiện đại, vận hành tiết kiệm điện và thân thiện với gia đình.</li>\n<li>Giao hàng nhanh trên toàn quốc, hỗ trợ lắp đặt và hướng dẫn sử dụng.</li>\n</ul>\n<h2>Dịch vụ tại Electro Mart</h2>\n<p>Miễn phí giao hàng cho đơn từ 500.000₫, trả góp 0% qua thẻ tín dụng và hỗ trợ đổi trả trong 30 ngày nếu lỗi kỹ thuật từ nhà sản xuất.</p>",
+          "meta_title": "Máy sấy tóc Panasonic",
+          "meta_description": "Máy sấy tóc 1600W nhỏ gọn với 3 mức nhiệt, chức năng làm mát và tay cầm nhẹ dễ sử dụng."
+        }
+      },
+      "variants": [
+        {
+          "sku": "EM-MAY-SAY-TOC-PANASONIC",
+          "options": [],
+          "price": 890000,
+          "compare_at_price": 1090000,
+          "stock": 35,
+          "allow_backorder": false,
+          "low_stock_threshold": null,
+          "is_active": true,
+          "position": 0
+        }
+      ]
+    },
+    {
+      "slug": "may-cao-rau-panasonic-es-ll21",
+      "status": "published",
+      "brand": "Panasonic",
+      "options": [],
+      "images": [
+        "products/may-cao-rau-panasonic-es-ll21.jpg"
+      ],
+      "rating_avg": 4.5,
+      "rating_count": 15,
+      "categories": [
+        "health-beauty"
+      ],
+      "translations": {
+        "en": {
+          "name": "Panasonic ES-LL21 Electric Shaver",
+          "slug": "may-cao-rau-panasonic-es-ll21",
+          "description": "Wet and dry electric shaver with 3 blades, flexible head and a 50-minute runtime on a full charge.",
+          "content": "<p>Wet and dry electric shaver with 3 blades, flexible head and a 50-minute runtime on a full charge.</p>\n<h2>Key features</h2>\n<ul>\n<li>Genuine Panasonic ES-LL21 Electric Shaver covered by the manufacturer warranty.</li>\n<li>Modern design with energy-efficient operation for everyday family use.</li>\n<li>Fast nationwide delivery with installation guidance and setup support.</li>\n</ul>\n<h2>Electro Mart service</h2>\n<p>Free standard delivery on orders from 500,000₫, 0% installment with eligible cards and a 30-day return policy for manufacturer defects.</p>",
+          "meta_title": "Panasonic ES-LL21 Electric Shaver",
+          "meta_description": "Wet and dry electric shaver with 3 blades, flexible head and a 50-minute runtime on a full charge."
+        },
+        "vi": {
+          "name": "Máy cạo râu Panasonic ES-LL21",
+          "slug": "may-cao-rau-panasonic-es-ll21-vi",
+          "description": "Máy cạo râu khô và ướt với 3 lưỡi cắt, đầu linh hoạt và thời lượng pin 50 phút.",
+          "content": "<p>Máy cạo râu khô và ướt với 3 lưỡi cắt, đầu linh hoạt và thời lượng pin 50 phút.</p>\n<h2>Đặc điểm nổi bật</h2>\n<ul>\n<li>Sản phẩm chính hãng Máy cạo râu Panasonic ES-LL21, bảo hành theo tiêu chuẩn nhà sản xuất.</li>\n<li>Thiết kế hiện đại, vận hành tiết kiệm điện và thân thiện với gia đình.</li>\n<li>Giao hàng nhanh trên toàn quốc, hỗ trợ lắp đặt và hướng dẫn sử dụng.</li>\n</ul>\n<h2>Dịch vụ tại Electro Mart</h2>\n<p>Miễn phí giao hàng cho đơn từ 500.000₫, trả góp 0% qua thẻ tín dụng và hỗ trợ đổi trả trong 30 ngày nếu lỗi kỹ thuật từ nhà sản xuất.</p>",
+          "meta_title": "Máy cạo râu Panasonic ES-LL21",
+          "meta_description": "Máy cạo râu khô và ướt với 3 lưỡi cắt, đầu linh hoạt và thời lượng pin 50 phút."
+        }
+      },
+      "variants": [
+        {
+          "sku": "EM-MAY-CAO-RAU-PANASONIC-ES-LL21",
+          "options": [],
+          "price": 1290000,
+          "compare_at_price": 1590000,
+          "stock": 19,
+          "allow_backorder": false,
+          "low_stock_threshold": null,
+          "is_active": true,
+          "position": 0
+        }
+      ]
+    }
+  ],
+  "coupons": [
+    {
+      "code": "EGA15",
+      "type": "percent",
+      "value": 15,
+      "min_subtotal": 500000,
+      "max_discount": 5000000,
+      "usage_limit": null,
+      "per_user_limit": null,
+      "free_shipping": false,
+      "auto_apply": false,
+      "stackable": true,
+      "is_active": true,
+      "expires_in_days": 30
+    },
+    {
+      "code": "EGA30",
+      "type": "percent",
+      "value": 30,
+      "min_subtotal": 1500000,
+      "max_discount": 10000000,
+      "usage_limit": null,
+      "per_user_limit": null,
+      "free_shipping": false,
+      "auto_apply": false,
+      "stackable": true,
+      "is_active": true,
+      "expires_in_days": 30
+    },
+    {
+      "code": "EGA50",
+      "type": "percent",
+      "value": 50,
+      "min_subtotal": 10000000,
+      "max_discount": 20000000,
+      "usage_limit": null,
+      "per_user_limit": null,
+      "free_shipping": false,
+      "auto_apply": false,
+      "stackable": true,
+      "is_active": true,
+      "expires_in_days": 30
+    },
+    {
+      "code": "FSHIP",
+      "type": "fixed",
+      "value": 0,
+      "min_subtotal": 200000,
+      "max_discount": null,
+      "usage_limit": null,
+      "per_user_limit": null,
+      "free_shipping": true,
+      "auto_apply": false,
+      "stackable": true,
+      "is_active": true,
+      "expires_in_days": 30
+    }
+  ],
+  "payment_methods": [
+    {
+      "driver": "cod",
+      "config": {},
+      "is_active": true,
+      "position": 0,
+      "translations": {
+        "en": {
+          "name": "Cash on delivery",
+          "instructions": "Pay in cash when your order is delivered."
+        },
+        "vi": {
+          "name": "Thanh toán khi nhận hàng",
+          "instructions": "Thanh toán bằng tiền mặt khi nhận hàng."
+        }
+      }
+    },
+    {
+      "driver": "bank_transfer",
+      "config": {},
+      "is_active": true,
+      "position": 1,
+      "translations": {
+        "en": {
+          "name": "Bank transfer",
+          "instructions": "Transfer to account 000000 and include your order number as the payment reference."
+        },
+        "vi": {
+          "name": "Chuyển khoản ngân hàng",
+          "instructions": "Chuyển khoản tới tài khoản 000000 và ghi mã đơn hàng trong nội dung chuyển khoản."
+        }
+      }
+    }
+  ],
+  "shipping_zones": [
+    {
+      "name": "Vietnam",
+      "countries": [
+        "VN"
+      ],
+      "regions": null,
+      "is_active": true,
+      "position": 0,
+      "rates": [
+        {
+          "name": "Standard delivery",
+          "type": "flat",
+          "price": 30000,
+          "min_subtotal": null,
+          "max_subtotal": null,
+          "is_active": true,
+          "position": 0
+        },
+        {
+          "name": "Free shipping",
+          "type": "free",
+          "price": 0,
+          "min_subtotal": 500000,
+          "max_subtotal": null,
+          "is_active": true,
+          "position": 1
+        }
+      ]
+    }
+  ],
+  "blog_categories": [
+    {
+      "slug": "news",
+      "translations": {
+        "en": {
+          "name": "News",
+          "slug": "news",
+          "description": "Latest promotions and product news from Electro Mart."
+        },
+        "vi": {
+          "name": "Tin tức",
+          "slug": "news-vi",
+          "description": "Tin khuyến mãi và sản phẩm mới nhất tại Electro Mart."
+        }
+      }
+    },
+    {
+      "slug": "guides",
+      "translations": {
+        "en": {
+          "name": "Buying guides",
+          "slug": "guides",
+          "description": "Practical guides to choose the right appliances for your home."
+        },
+        "vi": {
+          "name": "Cẩm nang",
+          "slug": "guides-vi",
+          "description": "Cẩm nang chọn mua thiết bị điện máy phù hợp cho gia đình."
+        }
+      }
+    },
+    {
+      "slug": "tips",
+      "translations": {
+        "en": {
+          "name": "Tips",
+          "slug": "tips",
+          "description": "Troubleshooting tips and tricks for everyday appliance care."
+        },
+        "vi": {
+          "name": "Mẹo hay",
+          "slug": "tips-vi",
+          "description": "Mẹo xử lý sự cố và chăm sóc đồ điện máy hằng ngày."
+        }
+      }
+    }
+  ],
+  "posts": [
+    {
+      "slug": "fixing-aqua-washing-machine-ea-error",
+      "status": "published",
+      "views": 1840,
+      "categories": [
+        "tips"
+      ],
+      "translations": {
+        "en": {
+          "title": "How to fix Aqua washing machine EA error",
+          "slug": "fixing-aqua-washing-machine-ea-error",
+          "description": "The EA error on an Aqua washing machine usually points to a water inlet problem. Here is how to check it step by step.",
+          "content": "<p>The EA error on an Aqua washing machine usually points to a water inlet problem. Here is how to check it step by step.</p>\n<h2>Common causes</h2>\n<p>Most appliance issues come down to power supply, water flow or daily usage habits. Checking the basics first saves time and money before booking a technician.</p>\n<h2>Simple checks to try first</h2>\n<ul>\n<li>Make sure the power supply is stable and the plug is fully connected.</li>\n<li>Check water valves, drain hoses and clean filters regularly.</li>\n<li>Note the error code shown on the display so support can help faster.</li>\n</ul>\n<p>This guide covers How to fix Aqua washing machine EA error. If the issue continues after these checks, call the Electro Mart hotline for technical support.</p>"
+        },
+        "vi": {
+          "title": "Cách sửa lỗi EA trên máy giặt Aqua",
+          "slug": "fixing-aqua-washing-machine-ea-error-vi",
+          "description": "Lỗi EA trên máy giặt Aqua thường liên quan đến việc cấp nước. Cùng kiểm tra từng bước đơn giản tại nhà.",
+          "content": "<p>Lỗi EA trên máy giặt Aqua thường liên quan đến việc cấp nước. Cùng kiểm tra từng bước đơn giản tại nhà.</p>\n<h2>Nguyên nhân thường gặp</h2>\n<p>Phần lớn sự cố điện máy bắt nguồn từ nguồn điện, nước hoặc thói quen sử dụng chưa phù hợp. Kiểm tra các yếu tố đơn giản trước sẽ giúp bạn tiết kiệm thời gian và chi phí.</p>\n<h2>Các bước kiểm tra cơ bản</h2>\n<ul>\n<li>Đảm bảo nguồn điện ổn định và phích cắm tiếp xúc tốt.</li>\n<li>Kiểm tra van nước, ống thoát và vệ sinh bộ lọc định kỳ.</li>\n<li>Ghi lại mã lỗi hiển thị để được hỗ trợ nhanh khi cần kỹ thuật viên.</li>\n</ul>\n<p>Bài viết liên quan đến Cách sửa lỗi EA trên máy giặt Aqua. Nếu thiết bị vẫn gặp sự cố sau khi kiểm tra, hãy liên hệ hotline Electro Mart để được hỗ trợ kỹ thuật.</p>"
+        }
+      }
+    },
+    {
+      "slug": "fixing-aqua-washing-machine-u4-error",
+      "status": "published",
+      "views": 1320,
+      "categories": [
+        "tips"
+      ],
+      "translations": {
+        "en": {
+          "title": "Aqua washing machine U4 error: causes and fixes",
+          "slug": "fixing-aqua-washing-machine-u4-error",
+          "description": "The U4 error means the door is not closed properly or the door lock sensor has a problem. Learn how to resolve it safely.",
+          "content": "<p>The U4 error means the door is not closed properly or the door lock sensor has a problem. Learn how to resolve it safely.</p>\n<h2>Common causes</h2>\n<p>Most appliance issues come down to power supply, water flow or daily usage habits. Checking the basics first saves time and money before booking a technician.</p>\n<h2>Simple checks to try first</h2>\n<ul>\n<li>Make sure the power supply is stable and the plug is fully connected.</li>\n<li>Check water valves, drain hoses and clean filters regularly.</li>\n<li>Note the error code shown on the display so support can help faster.</li>\n</ul>\n<p>This guide covers Aqua washing machine U4 error: causes and fixes. If the issue continues after these checks, call the Electro Mart hotline for technical support.</p>"
+        },
+        "vi": {
+          "title": "Lỗi U4 trên máy giặt Aqua: nguyên nhân và cách khắc phục",
+          "slug": "fixing-aqua-washing-machine-u4-error-vi",
+          "description": "Lỗi U4 thường do cửa máy giặt chưa đóng chặt hoặc cảm biến khoá cửa gặp trục trặc. Cùng tìm hiểu cách xử lý an toàn.",
+          "content": "<p>Lỗi U4 thường do cửa máy giặt chưa đóng chặt hoặc cảm biến khoá cửa gặp trục trặc. Cùng tìm hiểu cách xử lý an toàn.</p>\n<h2>Nguyên nhân thường gặp</h2>\n<p>Phần lớn sự cố điện máy bắt nguồn từ nguồn điện, nước hoặc thói quen sử dụng chưa phù hợp. Kiểm tra các yếu tố đơn giản trước sẽ giúp bạn tiết kiệm thời gian và chi phí.</p>\n<h2>Các bước kiểm tra cơ bản</h2>\n<ul>\n<li>Đảm bảo nguồn điện ổn định và phích cắm tiếp xúc tốt.</li>\n<li>Kiểm tra van nước, ống thoát và vệ sinh bộ lọc định kỳ.</li>\n<li>Ghi lại mã lỗi hiển thị để được hỗ trợ nhanh khi cần kỹ thuật viên.</li>\n</ul>\n<p>Bài viết liên quan đến Lỗi U4 trên máy giặt Aqua: nguyên nhân và cách khắc phục. Nếu thiết bị vẫn gặp sự cố sau khi kiểm tra, hãy liên hệ hotline Electro Mart để được hỗ trợ kỹ thuật.</p>"
+        }
+      }
+    },
+    {
+      "slug": "fixing-casper-air-conditioner-e3-error",
+      "status": "published",
+      "views": 980,
+      "categories": [
+        "tips"
+      ],
+      "translations": {
+        "en": {
+          "title": "Casper air conditioner E3 error explained",
+          "slug": "fixing-casper-air-conditioner-e3-error",
+          "description": "An E3 error on a Casper air conditioner can indicate a fan motor or indoor unit fault. Follow these checks before calling a technician.",
+          "content": "<p>An E3 error on a Casper air conditioner can indicate a fan motor or indoor unit fault. Follow these checks before calling a technician.</p>\n<h2>Common causes</h2>\n<p>Most appliance issues come down to power supply, water flow or daily usage habits. Checking the basics first saves time and money before booking a technician.</p>\n<h2>Simple checks to try first</h2>\n<ul>\n<li>Make sure the power supply is stable and the plug is fully connected.</li>\n<li>Check water valves, drain hoses and clean filters regularly.</li>\n<li>Note the error code shown on the display so support can help faster.</li>\n</ul>\n<p>This guide covers Casper air conditioner E3 error explained. If the issue continues after these checks, call the Electro Mart hotline for technical support.</p>"
+        },
+        "vi": {
+          "title": "Lỗi E3 trên máy lạnh Casper và cách xử lý",
+          "slug": "fixing-casper-air-conditioner-e3-error-vi",
+          "description": "Lỗi E3 trên máy lạnh Casper có thể liên quan đến quạt dàn lạnh hoặc bo mạch. Thực hiện các bước kiểm tra trước khi gọi thợ.",
+          "content": "<p>Lỗi E3 trên máy lạnh Casper có thể liên quan đến quạt dàn lạnh hoặc bo mạch. Thực hiện các bước kiểm tra trước khi gọi thợ.</p>\n<h2>Nguyên nhân thường gặp</h2>\n<p>Phần lớn sự cố điện máy bắt nguồn từ nguồn điện, nước hoặc thói quen sử dụng chưa phù hợp. Kiểm tra các yếu tố đơn giản trước sẽ giúp bạn tiết kiệm thời gian và chi phí.</p>\n<h2>Các bước kiểm tra cơ bản</h2>\n<ul>\n<li>Đảm bảo nguồn điện ổn định và phích cắm tiếp xúc tốt.</li>\n<li>Kiểm tra van nước, ống thoát và vệ sinh bộ lọc định kỳ.</li>\n<li>Ghi lại mã lỗi hiển thị để được hỗ trợ nhanh khi cần kỹ thuật viên.</li>\n</ul>\n<p>Bài viết liên quan đến Lỗi E3 trên máy lạnh Casper và cách xử lý. Nếu thiết bị vẫn gặp sự cố sau khi kiểm tra, hãy liên hệ hotline Electro Mart để được hỗ trợ kỹ thuật.</p>"
+        }
+      }
+    },
+    {
+      "slug": "how-to-choose-a-tv",
+      "status": "published",
+      "views": 2450,
+      "categories": [
+        "guides"
+      ],
+      "translations": {
+        "en": {
+          "title": "How to choose the right TV for your living room",
+          "slug": "how-to-choose-a-tv",
+          "description": "Screen size, resolution, panel type and smart features all matter when buying a new TV. Use this guide to pick the best fit.",
+          "content": "<p>Screen size, resolution, panel type and smart features all matter when buying a new TV. Use this guide to pick the best fit.</p>\n<h2>Common causes</h2>\n<p>Most appliance issues come down to power supply, water flow or daily usage habits. Checking the basics first saves time and money before booking a technician.</p>\n<h2>Simple checks to try first</h2>\n<ul>\n<li>Make sure the power supply is stable and the plug is fully connected.</li>\n<li>Check water valves, drain hoses and clean filters regularly.</li>\n<li>Note the error code shown on the display so support can help faster.</li>\n</ul>\n<p>This guide covers How to choose the right TV for your living room. If the issue continues after these checks, call the Electro Mart hotline for technical support.</p>"
+        },
+        "vi": {
+          "title": "Cách chọn Tivi phù hợp cho phòng khách",
+          "slug": "how-to-choose-a-tv-vi",
+          "description": "Kích thước màn hình, độ phân giải, loại tấm nền và tính năng thông minh đều quan trọng khi mua Tivi. Tham khảo hướng dẫn sau.",
+          "content": "<p>Kích thước màn hình, độ phân giải, loại tấm nền và tính năng thông minh đều quan trọng khi mua Tivi. Tham khảo hướng dẫn sau.</p>\n<h2>Nguyên nhân thường gặp</h2>\n<p>Phần lớn sự cố điện máy bắt nguồn từ nguồn điện, nước hoặc thói quen sử dụng chưa phù hợp. Kiểm tra các yếu tố đơn giản trước sẽ giúp bạn tiết kiệm thời gian và chi phí.</p>\n<h2>Các bước kiểm tra cơ bản</h2>\n<ul>\n<li>Đảm bảo nguồn điện ổn định và phích cắm tiếp xúc tốt.</li>\n<li>Kiểm tra van nước, ống thoát và vệ sinh bộ lọc định kỳ.</li>\n<li>Ghi lại mã lỗi hiển thị để được hỗ trợ nhanh khi cần kỹ thuật viên.</li>\n</ul>\n<p>Bài viết liên quan đến Cách chọn Tivi phù hợp cho phòng khách. Nếu thiết bị vẫn gặp sự cố sau khi kiểm tra, hãy liên hệ hotline Electro Mart để được hỗ trợ kỹ thuật.</p>"
+        }
+      }
+    },
+    {
+      "slug": "karaoke-speaker-buying-guide",
+      "status": "published",
+      "views": 1670,
+      "categories": [
+        "guides"
+      ],
+      "translations": {
+        "en": {
+          "title": "Karaoke speaker buying guide for family gatherings",
+          "slug": "karaoke-speaker-buying-guide",
+          "description": "From portable speakers to 3600W trolley systems, choose a karaoke speaker that matches your room and budget.",
+          "content": "<p>From portable speakers to 3600W trolley systems, choose a karaoke speaker that matches your room and budget.</p>\n<h2>Common causes</h2>\n<p>Most appliance issues come down to power supply, water flow or daily usage habits. Checking the basics first saves time and money before booking a technician.</p>\n<h2>Simple checks to try first</h2>\n<ul>\n<li>Make sure the power supply is stable and the plug is fully connected.</li>\n<li>Check water valves, drain hoses and clean filters regularly.</li>\n<li>Note the error code shown on the display so support can help faster.</li>\n</ul>\n<p>This guide covers Karaoke speaker buying guide for family gatherings. If the issue continues after these checks, call the Electro Mart hotline for technical support.</p>"
+        },
+        "vi": {
+          "title": "Cẩm nang chọn loa karaoke cho gia đình",
+          "slug": "karaoke-speaker-buying-guide-vi",
+          "description": "Từ loa xách tay đến loa kéo 3600W, hãy chọn loa karaoke phù hợp với không gian và ngân sách của gia đình.",
+          "content": "<p>Từ loa xách tay đến loa kéo 3600W, hãy chọn loa karaoke phù hợp với không gian và ngân sách của gia đình.</p>\n<h2>Nguyên nhân thường gặp</h2>\n<p>Phần lớn sự cố điện máy bắt nguồn từ nguồn điện, nước hoặc thói quen sử dụng chưa phù hợp. Kiểm tra các yếu tố đơn giản trước sẽ giúp bạn tiết kiệm thời gian và chi phí.</p>\n<h2>Các bước kiểm tra cơ bản</h2>\n<ul>\n<li>Đảm bảo nguồn điện ổn định và phích cắm tiếp xúc tốt.</li>\n<li>Kiểm tra van nước, ống thoát và vệ sinh bộ lọc định kỳ.</li>\n<li>Ghi lại mã lỗi hiển thị để được hỗ trợ nhanh khi cần kỹ thuật viên.</li>\n</ul>\n<p>Bài viết liên quan đến Cẩm nang chọn loa karaoke cho gia đình. Nếu thiết bị vẫn gặp sự cố sau khi kiểm tra, hãy liên hệ hotline Electro Mart để được hỗ trợ kỹ thuật.</p>"
+        }
+      }
+    },
+    {
+      "slug": "energy-saving-inverter-fridge-guide",
+      "status": "published",
+      "views": 2110,
+      "categories": [
+        "news"
+      ],
+      "translations": {
+        "en": {
+          "title": "Why an inverter fridge saves energy all year round",
+          "slug": "energy-saving-inverter-fridge-guide",
+          "description": "Inverter compressors adjust speed to keep food fresh while cutting electricity use. See how to choose the right capacity.",
+          "content": "<p>Inverter compressors adjust speed to keep food fresh while cutting electricity use. See how to choose the right capacity.</p>\n<h2>Common causes</h2>\n<p>Most appliance issues come down to power supply, water flow or daily usage habits. Checking the basics first saves time and money before booking a technician.</p>\n<h2>Simple checks to try first</h2>\n<ul>\n<li>Make sure the power supply is stable and the plug is fully connected.</li>\n<li>Check water valves, drain hoses and clean filters regularly.</li>\n<li>Note the error code shown on the display so support can help faster.</li>\n</ul>\n<p>This guide covers Why an inverter fridge saves energy all year round. If the issue continues after these checks, call the Electro Mart hotline for technical support.</p>"
+        },
+        "vi": {
+          "title": "Vì sao tủ lạnh inverter tiết kiệm điện quanh năm",
+          "slug": "energy-saving-inverter-fridge-guide-vi",
+          "description": "Máy nén inverter điều chỉnh tốc độ linh hoạt giúp bảo quản thực phẩm tươi ngon và tiết kiệm điện. Cùng chọn dung tích phù hợp.",
+          "content": "<p>Máy nén inverter điều chỉnh tốc độ linh hoạt giúp bảo quản thực phẩm tươi ngon và tiết kiệm điện. Cùng chọn dung tích phù hợp.</p>\n<h2>Nguyên nhân thường gặp</h2>\n<p>Phần lớn sự cố điện máy bắt nguồn từ nguồn điện, nước hoặc thói quen sử dụng chưa phù hợp. Kiểm tra các yếu tố đơn giản trước sẽ giúp bạn tiết kiệm thời gian và chi phí.</p>\n<h2>Các bước kiểm tra cơ bản</h2>\n<ul>\n<li>Đảm bảo nguồn điện ổn định và phích cắm tiếp xúc tốt.</li>\n<li>Kiểm tra van nước, ống thoát và vệ sinh bộ lọc định kỳ.</li>\n<li>Ghi lại mã lỗi hiển thị để được hỗ trợ nhanh khi cần kỹ thuật viên.</li>\n</ul>\n<p>Bài viết liên quan đến Vì sao tủ lạnh inverter tiết kiệm điện quanh năm. Nếu thiết bị vẫn gặp sự cố sau khi kiểm tra, hãy liên hệ hotline Electro Mart để được hỗ trợ kỹ thuật.</p>"
+        }
+      }
+    }
+  ],
+  "pages": [
+    {
+      "slug": "about",
+      "status": "published",
+      "template": null,
+      "translations": {
+        "en": {
+          "title": "About us",
+          "slug": "about",
+          "description": "Learn about Electro Mart, our mission and our customer service.",
+          "content": "<p>Electro Mart is a modern electrical appliances store serving families across Vietnam. We bring together TVs, audio systems, refrigeration, laundry, air care, kitchen appliances, mobile gadgets and personal care products in one trusted place.</p><h2>Our mission</h2><p>We believe every home deserves reliable, energy-efficient appliances at a fair price. Our team carefully selects genuine products from leading brands and backs every order with attentive advice.</p><ul><li>Genuine products with full manufacturer warranty.</li><li>Fast delivery and installation guidance.</li><li>0% installment and flexible payment options.</li><li>Dedicated customer support before and after purchase.</li></ul><h2>Visit us</h2><p>Our flagship showroom is located at 70 Lu Gia Street, District 11, Ho Chi Minh City. Call our hotline 1900 6750 for product advice.</p>"
+        },
+        "vi": {
+          "title": "Giới thiệu",
+          "slug": "about-vi",
+          "description": "Tìm hiểu về Electro Mart, sứ mệnh và dịch vụ khách hàng của chúng tôi.",
+          "content": "<p>Electro Mart là cửa hàng điện máy hiện đại phục vụ các gia đình trên toàn quốc. Chúng tôi quy tụ Tivi, âm thanh, tủ lạnh, máy giặt, thiết bị làm mát, đồ dùng nhà bếp, thiết bị di động và chăm sóc cá nhân tại một nơi uy tín.</p><h2>Sứ mệnh của chúng tôi</h2><p>Mỗi ngôi nhà đều xứng đáng được sử dụng thiết bị điện máy bền bỉ, tiết kiệm điện với mức giá hợp lý. Đội ngũ Electro Mart tuyển chọn sản phẩm chính hãng từ các thương hiệu hàng đầu và đồng hành cùng khách hàng sau khi mua.</p><ul><li>Sản phẩm chính hãng, bảo hành đầy đủ theo nhà sản xuất.</li><li>Giao hàng nhanh và hỗ trợ lắp đặt, hướng dẫn sử dụng.</li><li>Trả góp 0% và nhiều phương thức thanh toán linh hoạt.</li><li>Chăm sóc khách hàng tận tâm trước và sau khi mua.</li></ul><h2>Ghé thăm chúng tôi</h2><p>Showroom chính đặt tại 70 Lữ Gia, Quận 11, TP. Hồ Chí Minh. Gọi hotline 1900 6750 để được tư vấn sản phẩm.</p>"
+        }
+      },
+      "blocks": []
+    },
+    {
+      "slug": "contact",
+      "status": "published",
+      "template": null,
+      "translations": {
+        "en": {
+          "title": "Contact",
+          "slug": "contact",
+          "description": "Contact Electro Mart for sales advice, delivery and warranty support.",
+          "content": "<p>Our customer care team is ready to help you choose the right appliance, track an order or arrange warranty service.</p><h2>Contact information</h2><ul><li>Hotline: 1900 6750 (8:00 - 20:00 every day).</li><li>Technical support: 1900 9999.</li><li>Warranty line: 1900 8888.</li><li>Email: support@electromart.test.</li><li>Address: 70 Lu Gia Street, District 11, Ho Chi Minh City.</li></ul><h2>Send a message</h2><p>Use the contact form on this page or reach us through Zalo and Facebook Messenger. We usually reply within 30 minutes during business hours.</p>"
+        },
+        "vi": {
+          "title": "Liên hệ",
+          "slug": "contact-vi",
+          "description": "Liên hệ Electro Mart để được tư vấn mua hàng, giao nhận và bảo hành.",
+          "content": "<p>Đội ngũ chăm sóc khách hàng luôn sẵn sàng tư vấn chọn thiết bị, kiểm tra đơn hàng và hỗ trợ bảo hành.</p><h2>Thông tin liên hệ</h2><ul><li>Hotline: 1900 6750 (8:00 - 20:00 hằng ngày).</li><li>Hỗ trợ kỹ thuật: 1900 9999.</li><li>Bảo hành: 1900 8888.</li><li>Email: support@electromart.test.</li><li>Địa chỉ: 70 Lữ Gia, Quận 11, TP. Hồ Chí Minh.</li></ul><h2>Gửi lời nhắn</h2><p>Bạn có thể để lại thông tin qua biểu mẫu trên trang hoặc liên hệ qua Zalo, Facebook Messenger. Chúng tôi thường phản hồi trong vòng 30 phút trong giờ làm việc.</p>"
+        }
+      },
+      "blocks": []
+    },
+    {
+      "slug": "installment",
+      "status": "published",
+      "template": null,
+      "translations": {
+        "en": {
+          "title": "0% installment",
+          "slug": "installment",
+          "description": "Buy electrical appliances now and pay in interest-free monthly installments.",
+          "content": "<p>Shop now and pay later with 0% interest installment plans at Electro Mart. The process is quick and transparent.</p><h2>How it works</h2><ul><li>Choose an eligible product from 3,000,000₫.</li><li>Select 0% installment at checkout or at the showroom.</li><li>Provide your ID card and eligible credit card.</li><li>Pay in equal monthly installments for 3, 6, 9 or 12 months.</li></ul><h2>Good to know</h2><p>Installment approval depends on your card issuer. Our staff will help you complete the paperwork and confirm the monthly amount before you commit.</p>"
+        },
+        "vi": {
+          "title": "Trả góp 0%",
+          "slug": "installment-vi",
+          "description": "Mua sắm điện máy trả góp 0% lãi suất với thủ tục nhanh gọn.",
+          "content": "<p>Mua trước trả sau với gói trả góp 0% lãi suất tại Electro Mart. Thủ tục nhanh gọn và minh bạch.</p><h2>Cách thức</h2><ul><li>Chọn sản phẩm đủ điều kiện từ 3.000.000₫.</li><li>Chọn hình thức trả góp 0% khi thanh toán hoặc tại cửa hàng.</li><li>Cung cấp CCCD và thẻ tín dụng hợp lệ.</li><li>Thanh toán chia đều trong 3, 6, 9 hoặc 12 tháng.</li></ul><h2>Lưu ý</h2><p>Việc duyệt trả góp phụ thuộc vào ngân hàng phát hành thẻ. Nhân viên sẽ hỗ trợ hoàn thiện hồ sơ và xác nhận số tiền mỗi tháng trước khi hoàn tất.</p>"
+        }
+      },
+      "blocks": []
+    },
+    {
+      "slug": "repair-booking",
+      "status": "published",
+      "template": null,
+      "translations": {
+        "en": {
+          "title": "Repair booking",
+          "slug": "repair-booking",
+          "description": "Book a certified technician to inspect and repair your appliances.",
+          "content": "<p>Book a qualified technician to diagnose and repair your appliance at home. We service TVs, fridges, washing machines, air conditioners and small kitchen appliances.</p><h2>What is included</h2><ul><li>Diagnostic check by an experienced technician.</li><li>Clear quote before any repair work begins.</li><li>Genuine replacement parts where available.</li><li>A 30-day warranty on repair labour.</li></ul><h2>How to book</h2><p>Call 1900 9999 or fill in the booking form with your appliance model, issue description and preferred visit time. Our team will confirm the appointment within 24 hours.</p>"
+        },
+        "vi": {
+          "title": "Đặt lịch sửa chữa",
+          "slug": "repair-booking-vi",
+          "description": "Đặt lịch kỹ thuật viên kiểm tra và sửa chữa thiết bị điện máy tại nhà.",
+          "content": "<p>Đặt lịch kỹ thuật viên kiểm tra và sửa chữa thiết bị tại nhà. Chúng tôi nhận sửa Tivi, tủ lạnh, máy giặt, máy lạnh và đồ điện gia dụng nhỏ.</p><h2>Dịch vụ bao gồm</h2><ul><li>Kiểm tra và chẩn đoán bởi kỹ thuật viên nhiều kinh nghiệm.</li><li>Báo giá rõ ràng trước khi tiến hành sửa chữa.</li><li>Linh kiện chính hãng khi có sẵn.</li><li>Bảo hành 30 ngày cho công sửa chữa.</li></ul><h2>Cách đặt lịch</h2><p>Gọi 1900 9999 hoặc điền biểu mẫu với model thiết bị, mô tả lỗi và thời gian mong muốn. Đội ngũ sẽ xác nhận lịch hẹn trong vòng 24 giờ.</p>"
+        }
+      },
+      "blocks": []
+    },
+    {
+      "slug": "stores",
+      "status": "published",
+      "template": null,
+      "translations": {
+        "en": {
+          "title": "Store locator",
+          "slug": "stores",
+          "description": "Find the nearest Electro Mart store in Ho Chi Minh City and across Vietnam.",
+          "content": "<p>Find your nearest Electro Mart showroom for hands-on product demos and in-store promotions.</p><h2>Flagship showroom</h2><p>70 Lu Gia Street, District 11, Ho Chi Minh City. Open daily from 8:00 to 20:00. Hotline: 1900 6750.</p><h2>Branch highlights</h2><ul><li>District 11 flagship: all appliance categories and repair counter.</li><li>Thu Duc branch: TVs, audio and mobile gadgets.</li><li>Binh Tan branch: refrigeration, laundry and kitchen appliances.</li></ul><p>Call ahead to confirm stock of a specific model before visiting.</p>"
+        },
+        "vi": {
+          "title": "Hệ thống cửa hàng",
+          "slug": "stores-vi",
+          "description": "Tìm cửa hàng Electro Mart gần nhất tại TP. Hồ Chí Minh và trên toàn quốc.",
+          "content": "<p>Tìm showroom Electro Mart gần nhất để trực tiếp trải nghiệm sản phẩm và nhận ưu đãi tại cửa hàng.</p><h2>Showroom chính</h2><p>70 Lữ Gia, Quận 11, TP. Hồ Chí Minh. Mở cửa hằng ngày từ 8:00 đến 20:00. Hotline: 1900 6750.</p><h2>Điểm bán tiêu biểu</h2><ul><li>Showroom Quận 11: đầy đủ danh mục điện máy và quầy tiếp nhận sửa chữa.</li><li>Chi nhánh Thủ Đức: Tivi, âm thanh và thiết bị di động.</li><li>Chi nhánh Bình Tân: tủ lạnh, máy giặt và đồ dùng nhà bếp.</li></ul><p>Hãy gọi trước để kiểm tra hàng tồn của model bạn cần trước khi đến.</p>"
+        }
+      },
+      "blocks": []
+    },
+    {
+      "slug": "faq",
+      "status": "published",
+      "template": null,
+      "translations": {
+        "en": {
+          "title": "FAQ",
+          "slug": "faq",
+          "description": "Answers to common questions about delivery, payment, installment and warranty.",
+          "content": "<h2>Delivery</h2><p>Standard delivery costs 30,000₫ nationwide and is free for orders from 500,000₫. Orders placed before 16:00 are usually dispatched the same day in Ho Chi Minh City.</p><h2>Payment and installment</h2><p>We accept cash on delivery, bank transfer and 0% installment with eligible credit cards. Bank transfer instructions include account 000000 and your order number.</p><h2>Warranty</h2><ul><li>All products carry the manufacturer warranty.</li><li>Keep your invoice and order number for warranty requests.</li><li>Call 1900 8888 to arrange warranty inspection.</li></ul>"
+        },
+        "vi": {
+          "title": "Câu hỏi thường gặp",
+          "slug": "faq-vi",
+          "description": "Giải đáp các câu hỏi thường gặp về giao hàng, thanh toán, trả góp và bảo hành.",
+          "content": "<h2>Giao hàng</h2><p>Giao hàng tiêu chuẩn toàn quốc 30.000₫, miễn phí cho đơn từ 500.000₫. Đơn đặt trước 16:00 thường được gửi trong ngày tại TP. Hồ Chí Minh.</p><h2>Thanh toán và trả góp</h2><p>Chúng tôi nhận thanh toán khi nhận hàng, chuyển khoản ngân hàng và trả góp 0% qua thẻ tín dụng hợp lệ. Hướng dẫn chuyển khoản ghi tài khoản 000000 và mã đơn hàng.</p><h2>Bảo hành</h2><ul><li>Tất cả sản phẩm đều được bảo hành theo nhà sản xuất.</li><li>Vui lòng giữ hoá đơn và mã đơn hàng khi yêu cầu bảo hành.</li><li>Gọi 1900 8888 để đặt lịch kiểm tra bảo hành.</li></ul>"
+        }
+      },
+      "blocks": []
+    },
+    {
+      "slug": "return-policy",
+      "status": "published",
+      "template": null,
+      "translations": {
+        "en": {
+          "title": "Return policy",
+          "slug": "return-policy",
+          "description": "Our 30-day return and exchange policy for defective products.",
+          "content": "<p>Electro Mart offers a 30-day return and exchange policy for products with manufacturer defects or incorrect delivery.</p><h2>Conditions</h2><ul><li>The product is unused, with original packaging and accessories.</li><li>You can provide the invoice or order number.</li><li>The defect is confirmed by our technical team or manufacturer service centre.</li></ul><h2>How to request a return</h2><p>Call 1900 6750 or email support@electromart.test within 30 days of delivery. We will arrange collection or an in-store exchange after confirming the issue.</p>"
+        },
+        "vi": {
+          "title": "Chính sách đổi trả",
+          "slug": "return-policy-vi",
+          "description": "Chính sách đổi trả và hoàn tiền trong 30 ngày đối với sản phẩm lỗi.",
+          "content": "<p>Electro Mart áp dụng chính sách đổi trả trong 30 ngày cho sản phẩm lỗi kỹ thuật từ nhà sản xuất hoặc giao sai sản phẩm.</p><h2>Điều kiện</h2><ul><li>Sản phẩm chưa sử dụng, còn nguyên hộp và phụ kiện đi kèm.</li><li>Có hoá đơn hoặc mã đơn hàng để đối chiếu.</li><li>Lỗi được đội kỹ thuật hoặc trung tâm bảo hành hãng xác nhận.</li></ul><h2>Cách yêu cầu đổi trả</h2><p>Gọi 1900 6750 hoặc email support@electromart.test trong vòng 30 ngày kể từ khi nhận hàng. Chúng tôi sẽ thu hồi tận nơi hoặc hỗ trợ đổi tại cửa hàng sau khi xác nhận lỗi.</p>"
+        }
+      },
+      "blocks": []
+    },
+    {
+      "slug": "privacy-policy",
+      "status": "published",
+      "template": null,
+      "translations": {
+        "en": {
+          "title": "Privacy policy",
+          "slug": "privacy-policy",
+          "description": "How Electro Mart collects, uses and protects your personal information.",
+          "content": "<p>This privacy policy explains how Electro Mart collects and uses your personal data when you browse, order or contact us.</p><h2>Information we collect</h2><ul><li>Contact details such as name, phone number, email and delivery address.</li><li>Order history and payment confirmation details.</li><li>Technical data such as browser type and pages visited.</li></ul><h2>How we use it</h2><p>We use your information to process orders, deliver products, provide warranty support and send promotional updates you have agreed to receive. We never sell your personal data to third parties.</p><h2>Your rights</h2><p>You may request access, correction or deletion of your personal information by contacting support@electromart.test.</p>"
+        },
+        "vi": {
+          "title": "Chính sách bảo mật",
+          "slug": "privacy-policy-vi",
+          "description": "Cách Electro Mart thu thập, sử dụng và bảo vệ thông tin cá nhân của bạn.",
+          "content": "<p>Chính sách bảo mật này giải thích cách Electro Mart thu thập và sử dụng dữ liệu cá nhân khi bạn truy cập, đặt hàng hoặc liên hệ.</p><h2>Thông tin chúng tôi thu thập</h2><ul><li>Thông tin liên hệ như họ tên, số điện thoại, email và địa chỉ giao hàng.</li><li>Lịch sử đơn hàng và thông tin xác nhận thanh toán.</li><li>Dữ liệu kỹ thuật như loại trình duyệt và các trang đã xem.</li></ul><h2>Cách chúng tôi sử dụng</h2><p>Chúng tôi dùng thông tin để xử lý đơn hàng, giao sản phẩm, hỗ trợ bảo hành và gửi thông tin khuyến mãi khi bạn đồng ý. Chúng tôi không bán dữ liệu cá nhân cho bên thứ ba.</p><h2>Quyền của bạn</h2><p>Bạn có thể yêu cầu truy cập, chỉnh sửa hoặc xoá thông tin cá nhân bằng cách liên hệ support@electromart.test.</p>"
+        }
+      },
+      "blocks": []
+    },
+    {
+      "slug": "terms",
+      "status": "published",
+      "template": null,
+      "translations": {
+        "en": {
+          "title": "Terms of service",
+          "slug": "terms",
+          "description": "Terms and conditions for shopping on the Electro Mart website.",
+          "content": "<h2>Ordering</h2><p>By placing an order on Electro Mart you confirm that the information provided is accurate and that you are authorised to use the selected payment method.</p><h2>Pricing and availability</h2><p>Prices are shown in Vietnamese dong and include applicable taxes unless stated otherwise. If an item is out of stock, we will contact you to arrange a replacement or refund.</p><h2>Delivery and ownership</h2><ul><li>Delivery estimates are provided in good faith and may vary by location.</li><li>Risk passes to the customer upon delivery and acceptance of the product.</li><li>Promotional coupons cannot be exchanged for cash.</li></ul><h2>Contact</h2><p>Questions about these terms can be sent to support@electromart.test or by calling 1900 6750.</p>"
+        },
+        "vi": {
+          "title": "Điều khoản dịch vụ",
+          "slug": "terms-vi",
+          "description": "Các điều khoản và điều kiện khi mua sắm trên website Electro Mart.",
+          "content": "<h2>Đặt hàng</h2><p>Khi đặt hàng trên Electro Mart, bạn xác nhận thông tin cung cấp là chính xác và có quyền sử dụng phương thức thanh toán đã chọn.</p><h2>Giá và tình trạng hàng</h2><p>Giá hiển thị bằng đồng Việt Nam và đã bao gồm thuế áp dụng trừ khi có ghi chú khác. Nếu sản phẩm hết hàng, chúng tôi sẽ liên hệ để thay thế hoặc hoàn tiền.</p><h2>Giao hàng và quyền sở hữu</h2><ul><li>Thời gian giao hàng dự kiến có thể thay đổi theo khu vực.</li><li>Rủi ro chuyển sang khách hàng khi giao nhận sản phẩm.</li><li>Mã giảm giá không thể quy đổi thành tiền mặt.</li></ul><h2>Liên hệ</h2><p>Mọi thắc mắc về điều khoản xin gửi đến support@electromart.test hoặc gọi 1900 6750.</p>"
+        }
+      },
+      "blocks": []
+    },
+    {
+      "slug": "home",
+      "status": "published",
+      "template": "landing",
+      "translations": {
+        "en": {
+          "title": "Home",
+          "slug": "home",
+          "description": "Smart appliances for a modern home.",
+          "content": ""
+        },
+        "vi": {
+          "title": "Trang chủ",
+          "slug": "trang-chu-vi",
+          "description": "Thiết bị điện máy thông minh cho ngôi nhà hiện đại.",
+          "content": ""
+        }
+      },
+      "blocks": [
+        {
+          "block": "hero",
+          "container": "content",
+          "display_order": 1,
+          "data": {
+            "title": "Smart appliances for a modern home",
+            "description": "Shop genuine TVs, speakers, fridges, laundry, air care and kitchen appliances with fast delivery and 0% installment."
+          },
+          "translations": {
+            "en": {
+              "label": "Hero",
+              "fields": {
+                "title": "Smart appliances for a modern home",
+                "description": "Shop genuine TVs, speakers, fridges, laundry, air care and kitchen appliances with fast delivery and 0% installment."
+              }
+            },
+            "vi": {
+              "label": "Banner",
+              "fields": {
+                "title": "Thiết bị điện máy thông minh cho ngôi nhà hiện đại",
+                "description": "Mua sắm Tivi, loa, tủ lạnh, máy giặt, máy lạnh và đồ dùng nhà bếp chính hãng với giao hàng nhanh và trả góp 0%."
+              }
+            }
+          }
+        },
+        {
+          "block": "features",
+          "container": "content",
+          "display_order": 2,
+          "data": {
+            "title": "Why shop with Electro Mart",
+            "description": "Genuine products, free delivery from 500,000₫, 0% installment and dedicated warranty support."
+          },
+          "translations": {
+            "en": {
+              "label": "Features",
+              "fields": {
+                "title": "Why shop with Electro Mart",
+                "description": "Genuine products, free delivery from 500,000₫, 0% installment and dedicated warranty support."
+              }
+            },
+            "vi": {
+              "label": "Điểm nổi bật",
+              "fields": {
+                "title": "Vì sao chọn Electro Mart",
+                "description": "Sản phẩm chính hãng, miễn phí giao hàng từ 500.000₫, trả góp 0% và hỗ trợ bảo hành tận tâm."
+              }
+            }
+          }
+        },
+        {
+          "block": "promo_codes",
+          "container": "content",
+          "display_order": 3,
+          "data": {
+            "title": "Exclusive offers",
+            "description": "Apply one of these coupon codes at checkout to save more on your order.",
+            "limit": 4
+          },
+          "translations": {
+            "en": {
+              "label": "Promo Codes",
+              "fields": {
+                "title": "Exclusive offers",
+                "description": "Apply one of these coupon codes at checkout to save more on your order."
+              }
+            },
+            "vi": {
+              "label": "Mã khuyến mãi",
+              "fields": {
+                "title": "Ưu đãi sốc",
+                "description": "Áp dụng mã giảm giá khi thanh toán để tiết kiệm hơn cho đơn hàng của bạn."
+              }
+            }
+          }
+        },
+        {
+          "block": "flash_sale",
+          "container": "content",
+          "display_order": 4,
+          "data": {
+            "title": "Flash sale",
+            "description": "Limited-time deals on selected appliances. Grab them before the clock runs out.",
+            "limit": 8
+          },
+          "translations": {
+            "en": {
+              "label": "Flash Sale",
+              "fields": {
+                "title": "Flash sale",
+                "description": "Limited-time deals on selected appliances. Grab them before the clock runs out."
+              }
+            },
+            "vi": {
+              "label": "Khuyến mãi Online",
+              "fields": {
+                "title": "Khuyến mãi Online",
+                "description": "Ưu đãi có hạn cho các thiết bị điện máy chọn lọc. Nhanh tay chốt đơn trước khi hết giờ."
+              }
+            }
+          }
+        },
+        {
+          "block": "featured_categories",
+          "container": "content",
+          "display_order": 5,
+          "data": {
+            "title": "Shop by category",
+            "description": "Browse our main appliance categories and find what your home needs.",
+            "limit": 8
+          },
+          "translations": {
+            "en": {
+              "label": "Featured Categories",
+              "fields": {
+                "title": "Shop by category",
+                "description": "Browse our main appliance categories and find what your home needs."
+              }
+            },
+            "vi": {
+              "label": "Danh mục sản phẩm",
+              "fields": {
+                "title": "Danh mục sản phẩm",
+                "description": "Khám phá các danh mục điện máy chính và chọn sản phẩm phù hợp cho gia đình."
+              }
+            }
+          }
+        },
+        {
+          "block": "product_showcase",
+          "container": "content",
+          "display_order": 6,
+          "data": {
+            "title": "Recommended for you",
+            "description": "Popular picks from our top categories.",
+            "limit": 4
+          },
+          "translations": {
+            "en": {
+              "label": "Product Showcase",
+              "fields": {
+                "title": "Recommended for you",
+                "description": "Popular picks from our top categories."
+              }
+            },
+            "vi": {
+              "label": "Gợi ý cho bạn",
+              "fields": {
+                "title": "Gợi ý cho bạn",
+                "description": "Những sản phẩm bán chạy từ các danh mục hàng đầu."
+              }
+            }
+          }
+        },
+        {
+          "block": "promo_banners",
+          "container": "content",
+          "display_order": 7,
+          "data": {
+            "title": "",
+            "description": ""
+          },
+          "translations": {
+            "en": {
+              "label": "Promo Banners",
+              "fields": {
+                "title": "",
+                "description": ""
+              }
+            },
+            "vi": {
+              "label": "Banner khuyến mãi",
+              "fields": {
+                "title": "",
+                "description": ""
+              }
+            }
+          }
+        },
+        {
+          "block": "brands",
+          "container": "content",
+          "display_order": 8,
+          "data": {
+            "title": "Trusted brands",
+            "description": "Official products from the brands customers trust."
+          },
+          "translations": {
+            "en": {
+              "label": "Brands",
+              "fields": {
+                "title": "Trusted brands",
+                "description": "Official products from the brands customers trust."
+              }
+            },
+            "vi": {
+              "label": "Nhãn hiệu",
+              "fields": {
+                "title": "Nhãn hiệu tin dùng",
+                "description": "Sản phẩm chính hãng từ những thương hiệu được khách hàng tin chọn."
+              }
+            }
+          }
+        },
+        {
+          "block": "news",
+          "container": "content",
+          "display_order": 9,
+          "data": {
+            "title": "News & buying guides",
+            "description": "Appliance tips, repair guides and the latest promotions.",
+            "limit": 4
+          },
+          "translations": {
+            "en": {
+              "label": "News",
+              "fields": {
+                "title": "News & buying guides",
+                "description": "Appliance tips, repair guides and the latest promotions."
+              }
+            },
+            "vi": {
+              "label": "Bảng tin khuyến mãi",
+              "fields": {
+                "title": "Bảng tin khuyến mãi",
+                "description": "Mẹo sử dụng, hướng dẫn sửa chữa và khuyến mãi mới nhất."
+              }
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "menus": [
+    {
+      "name": "Primary Category Menu",
+      "items": [
+        {
+          "translations": {
+            "en": "⚡ Flash Sale",
+            "vi": "⚡ Flash Sale"
+          },
+          "box_key": "custom",
+          "display_order": 0,
+          "is_home": false,
+          "target": "_self",
+          "icon": null,
+          "type": "custom",
+          "link": "/collections/all?sale=1"
+        },
+        {
+          "translations": {
+            "en": "TVs, Audio & Karaoke",
+            "vi": "Tivi, Loa, Âm thanh"
+          },
+          "box_key": "product-categories",
+          "display_order": 1,
+          "is_home": false,
+          "target": "_self",
+          "icon": null,
+          "type": "category",
+          "category": "tvs-sound",
+          "children": [
+            {
+              "translations": {
+                "en": "TVs",
+                "vi": "Tivi"
+              },
+              "box_key": "product-categories",
+              "display_order": 0,
+              "is_home": false,
+              "target": "_self",
+              "icon": null,
+              "type": "category",
+              "category": "tvs"
+            },
+            {
+              "translations": {
+                "en": "Speakers",
+                "vi": "Loa"
+              },
+              "box_key": "product-categories",
+              "display_order": 1,
+              "is_home": false,
+              "target": "_self",
+              "icon": null,
+              "type": "category",
+              "category": "speakers"
+            },
+            {
+              "translations": {
+                "en": "Karaoke",
+                "vi": "Karaoke"
+              },
+              "box_key": "product-categories",
+              "display_order": 2,
+              "is_home": false,
+              "target": "_self",
+              "icon": null,
+              "type": "category",
+              "category": "karaoke"
+            }
+          ]
+        },
+        {
+          "translations": {
+            "en": "Refrigeration",
+            "vi": "Tủ lạnh, Tủ đông, Tủ mát"
+          },
+          "box_key": "product-categories",
+          "display_order": 2,
+          "is_home": false,
+          "target": "_self",
+          "icon": null,
+          "type": "category",
+          "category": "refrigeration",
+          "children": [
+            {
+              "translations": {
+                "en": "Fridges",
+                "vi": "Tủ lạnh"
+              },
+              "box_key": "product-categories",
+              "display_order": 0,
+              "is_home": false,
+              "target": "_self",
+              "icon": null,
+              "type": "category",
+              "category": "fridges"
+            }
+          ]
+        },
+        {
+          "translations": {
+            "en": "Laundry",
+            "vi": "Máy giặt, Máy sấy"
+          },
+          "box_key": "product-categories",
+          "display_order": 3,
+          "is_home": false,
+          "target": "_self",
+          "icon": null,
+          "type": "category",
+          "category": "laundry"
+        },
+        {
+          "translations": {
+            "en": "Air Conditioning & Fans",
+            "vi": "Máy lạnh, Quạt điều hoà"
+          },
+          "box_key": "product-categories",
+          "display_order": 4,
+          "is_home": false,
+          "target": "_self",
+          "icon": null,
+          "type": "category",
+          "category": "air-care"
+        },
+        {
+          "translations": {
+            "en": "Kitchen Appliances",
+            "vi": "Đồ dùng nhà bếp"
+          },
+          "box_key": "product-categories",
+          "display_order": 5,
+          "is_home": false,
+          "target": "_self",
+          "icon": null,
+          "type": "category",
+          "category": "kitchen",
+          "children": [
+            {
+              "translations": {
+                "en": "Cookers",
+                "vi": "Nồi cơm điện"
+              },
+              "box_key": "product-categories",
+              "display_order": 0,
+              "is_home": false,
+              "target": "_self",
+              "icon": null,
+              "type": "category",
+              "category": "cookers"
+            }
+          ]
+        },
+        {
+          "translations": {
+            "en": "Home & Living",
+            "vi": "Gia dụng gia đình"
+          },
+          "box_key": "product-categories",
+          "display_order": 6,
+          "is_home": false,
+          "target": "_self",
+          "icon": null,
+          "type": "category",
+          "category": "home-living"
+        },
+        {
+          "translations": {
+            "en": "Mobile & Gadgets",
+            "vi": "Thiết bị di động"
+          },
+          "box_key": "product-categories",
+          "display_order": 7,
+          "is_home": false,
+          "target": "_self",
+          "icon": null,
+          "type": "category",
+          "category": "mobile-gadgets"
+        },
+        {
+          "translations": {
+            "en": "Health & Beauty",
+            "vi": "Gia dụng sức khoẻ"
+          },
+          "box_key": "product-categories",
+          "display_order": 8,
+          "is_home": false,
+          "target": "_self",
+          "icon": null,
+          "type": "category",
+          "category": "health-beauty"
+        }
+      ]
+    },
+    {
+      "name": "Secondary Top Links",
+      "items": [
+        {
+          "translations": {
+            "en": "Flash Sale",
+            "vi": "Flash Sale"
+          },
+          "box_key": "custom",
+          "display_order": 0,
+          "is_home": false,
+          "target": "_self",
+          "icon": null,
+          "type": "custom",
+          "link": "/collections/all?sale=1"
+        },
+        {
+          "translations": {
+            "en": "0% Installment",
+            "vi": "Trả góp 0%"
+          },
+          "box_key": "custom",
+          "display_order": 1,
+          "is_home": false,
+          "target": "_self",
+          "icon": null,
+          "type": "custom",
+          "link": "/installment"
+        },
+        {
+          "translations": {
+            "en": "Repair booking",
+            "vi": "Đặt lịch sửa chữa"
+          },
+          "box_key": "custom",
+          "display_order": 2,
+          "is_home": false,
+          "target": "_self",
+          "icon": null,
+          "type": "custom",
+          "link": "/repair-booking"
+        },
+        {
+          "translations": {
+            "en": "Store locator",
+            "vi": "Hệ thống cửa hàng"
+          },
+          "box_key": "custom",
+          "display_order": 3,
+          "is_home": false,
+          "target": "_self",
+          "icon": null,
+          "type": "custom",
+          "link": "/stores"
+        },
+        {
+          "translations": {
+            "en": "News",
+            "vi": "Tin tức"
+          },
+          "box_key": "custom",
+          "display_order": 4,
+          "is_home": false,
+          "target": "_self",
+          "icon": null,
+          "type": "custom",
+          "link": "/categories/news"
+        }
+      ]
+    },
+    {
+      "name": "Footer Customer Support",
+      "items": [
+        {
+          "translations": {
+            "en": "About",
+            "vi": "Giới thiệu"
+          },
+          "box_key": "custom",
+          "display_order": 0,
+          "is_home": false,
+          "target": "_self",
+          "icon": null,
+          "type": "custom",
+          "link": "/about"
+        },
+        {
+          "translations": {
+            "en": "Contact",
+            "vi": "Liên hệ"
+          },
+          "box_key": "custom",
+          "display_order": 1,
+          "is_home": false,
+          "target": "_self",
+          "icon": null,
+          "type": "custom",
+          "link": "/contact"
+        },
+        {
+          "translations": {
+            "en": "FAQ",
+            "vi": "Câu hỏi thường gặp"
+          },
+          "box_key": "custom",
+          "display_order": 2,
+          "is_home": false,
+          "target": "_self",
+          "icon": null,
+          "type": "custom",
+          "link": "/faq"
+        },
+        {
+          "translations": {
+            "en": "Store locator",
+            "vi": "Hệ thống cửa hàng"
+          },
+          "box_key": "custom",
+          "display_order": 3,
+          "is_home": false,
+          "target": "_self",
+          "icon": null,
+          "type": "custom",
+          "link": "/stores"
+        },
+        {
+          "translations": {
+            "en": "Search",
+            "vi": "Tìm kiếm"
+          },
+          "box_key": "custom",
+          "display_order": 4,
+          "is_home": false,
+          "target": "_self",
+          "icon": null,
+          "type": "custom",
+          "link": "/search"
+        }
+      ]
+    },
+    {
+      "name": "Footer Policies",
+      "items": [
+        {
+          "translations": {
+            "en": "Return policy",
+            "vi": "Chính sách đổi trả"
+          },
+          "box_key": "custom",
+          "display_order": 0,
+          "is_home": false,
+          "target": "_self",
+          "icon": null,
+          "type": "custom",
+          "link": "/return-policy"
+        },
+        {
+          "translations": {
+            "en": "Privacy policy",
+            "vi": "Chính sách bảo mật"
+          },
+          "box_key": "custom",
+          "display_order": 1,
+          "is_home": false,
+          "target": "_self",
+          "icon": null,
+          "type": "custom",
+          "link": "/privacy-policy"
+        },
+        {
+          "translations": {
+            "en": "Terms of service",
+            "vi": "Điều khoản dịch vụ"
+          },
+          "box_key": "custom",
+          "display_order": 2,
+          "is_home": false,
+          "target": "_self",
+          "icon": null,
+          "type": "custom",
+          "link": "/terms"
+        }
+      ]
+    }
+  ]
+}

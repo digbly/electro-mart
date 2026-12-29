@@ -38,7 +38,7 @@ Built with **Laravel 12 · Blade · Alpine.js · Tailwind CSS 4 · Vite 7**, usi
 
 ### Demo content
 
-The `ElectroMartDemoSeeder` (run by `php artisan db:seed`) installs an idempotent bilingual demo store:
+The `php artisan electro-mart:seed` command installs an idempotent bilingual demo store from the bundled dataset in `database/data/electro-mart/store.json` and the real product photographs in `database/data/electro-mart/images/`:
 
 - 29 products across 13 categories with variants and prices in VND
 - 4 coupons (`EGA15`, `EGA30`, `EGA50`, `FSHIP`)
@@ -47,7 +47,7 @@ The `ElectroMartDemoSeeder` (run by `php artisan db:seed`) installs an idempoten
 - 6 blog posts with categories
 - 9 static pages and 4 navigation menus
 - Homepage with 9 configured blocks
-- Self-contained SVG placeholder artwork in `public/images/electro-mart/`
+- Real product photographs bundled in `database/data/electro-mart/images/products/` (seeded into the Media Library) and self-contained SVG artwork for banners, categories, brands and payments in `public/images/electro-mart/`
 
 ## Requirements
 
@@ -62,8 +62,9 @@ The `ElectroMartDemoSeeder` (run by `php artisan db:seed`) installs an idempoten
 git clone git@github.com:digbly/electro-mart.git electro-mart
 cd electro-mart
 
-composer setup          # install dependencies, .env, app key, Passport keys, migrate
-php artisan db:seed     # seed the Electro Mart demo store
+composer setup                   # install dependencies, .env, app key, Passport keys, migrate
+php artisan db:seed              # create the demo admin user
+php artisan electro-mart:seed    # seed the Electro Mart demo store from bundled data/images
 php artisan storage:link
 pnpm install && pnpm run build
 
@@ -101,14 +102,20 @@ app/
 │   └── FrontendServiceProvider.php  # Theme settings, customizer, menus, page blocks, widgets
 └── Support/                   # Presenters, catalog query, cart manager, price/media helpers
 
+app/Console/Commands/
+└── SeedElectroMartCommand.php # php artisan electro-mart:seed importer
+
 database/
+├── data/electro-mart/
+│   ├── store.json             # Bundled bilingual demo dataset (settings, catalogue, pages, menus)
+│   └── images/                # Real product photographs + logo seeded through the Media Library
 ├── migrations/                # Includes the default VND base currency setting migration
 └── seeders/
-    └── ElectroMartDemoSeeder.php  # Bilingual demo store content
+    └── DatabaseSeeder.php     # Creates the default test user
 
 modules/ecommerce/             # digbly/ecommerce module (installed via module:install)
 
-public/images/electro-mart/    # Self-created SVG placeholders (logo, hero, products, categories, brands, banners, payments)
+public/images/electro-mart/    # Logo, hero, category, brand, banner and payment SVG assets
 
 resources/
 ├── css/frontend.css           # Tailwind CSS 4 theme
@@ -136,13 +143,13 @@ routes/web.php                 # Locale-aware storefront routes
 
 1. Register the block in `app/Providers/FrontendServiceProvider.php` with a `view` and optional `data` resolver.
 2. Create its Blade view in `resources/views/frontend/components/blocks/`.
-3. Add any new strings to both `en` and `vi` translation files and extend `ElectroMartDemoSeeder` if the block belongs in the demo homepage.
+3. Add any new strings to both `en` and `vi` translation files and update `database/data/electro-mart/store.json` if the block belongs in the demo homepage.
 
 ## Currency
 
 The template uses the ecommerce module's multi-currency system (module v1.1.0):
 
-- The shop's base currency is set to **VND** by default through the `ecommerce_base_currency` setting (seeded by migration and `ElectroMartDemoSeeder`).
+- The shop's base currency is set to **VND** by default through the `ecommerce_base_currency` setting (seeded by migration and `php artisan electro-mart:seed`).
 - VND has zero decimal places, so prices are stored as whole đồng minor units and formatted through the module's `Currency` and `Money` helpers (e.g. `₫19,290,000`).
 - Admins can configure additional active currencies, exchange rates and the base currency under **Shop → Settings** before catalogue or order data exists.
 - Cart totals, coupons, shipping rates, payment methods and order snapshots all follow the module's currency rules.
