@@ -27,10 +27,7 @@ class CatalogQuery
         $search = trim((string) $request->query('q', ''));
 
         if ($search !== '') {
-            $query->whereHas('translations', fn (Builder $builder) => $builder
-                ->where('name', 'like', "%{$search}%")
-                ->orWhere('description', 'like', "%{$search}%")
-                ->orWhere('content', 'like', "%{$search}%"));
+            $this->applySearch($query, $search);
         }
 
         $category = $categorySlug ?: $request->query('category');
@@ -86,6 +83,48 @@ class CatalogQuery
             ->paginate($perPage)
             ->withQueryString()
             ->through(fn (Product $product) => ProductPresenter::card($product));
+    }
+
+    /**
+     * Restrict search to the active locale translation and match complete
+     * word tokens, ranking name matches ahead of description/content matches.
+     *
+     * @param  Builder<Product>  $query
+     */
+    protected function applySearch(Builder $query, string $search): void
+    {
+        $tokens = SearchTerms::tokens($search);
+        $locale = app()->getLocale();
+
+        if ($tokens === []) {
+            $query->whereRaw('1 = 0');
+
+            return;
+        }
+
+        $query->whereHas('translations', function (Builder $builder) use ($tokens, $locale): void {
+            $builder->where('locale', $locale);
+            $builder->where(function (Builder $all) use ($tokens): void {
+                foreach ($tokens as $token) {
+                    $all->where(function (Builder $any) use ($token): void {
+                        SearchTerms::whereColumnToken($any, 'name', $token);
+                        $any->orWhere(function (Builder $description) use ($token): void {
+                            SearchTerms::whereColumnToken($description, 'description', $token);
+                        });
+                        $any->orWhere(function (Builder $content) use ($token): void {
+                            SearchTerms::whereColumnToken($content, 'content', $token);
+                        });
+                    });
+                }
+            });
+        });
+
+        $condition = SearchTerms::columnCondition('t.name', $tokens[0]);
+
+        $query->orderByRaw(
+            "CASE WHEN EXISTS (SELECT 1 FROM ecommerce_product_translations t WHERE t.product_id = ecommerce_products.id AND t.locale = ? AND {$condition['sql']}) THEN 0 ELSE 1 END",
+            array_merge([$locale], $condition['bindings'])
+        );
     }
 
     /**

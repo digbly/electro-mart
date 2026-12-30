@@ -78,13 +78,13 @@
         <div class="mt-0.5 flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
             <span class="text-base font-extrabold text-brand-red">{{ $priceFormatted }}</span>
             @if (! empty($product['compare_price_formatted']))
-                <span class="text-xs font-medium text-slate-400 line-through">{{ $product['compare_price_formatted'] }}</span>
+                <span class="text-xs font-medium text-slate-500 line-through">{{ $product['compare_price_formatted'] }}</span>
             @endif
         </div>
 
         <div class="mt-auto flex flex-col gap-1.5 pt-2.5">
             @if (! $inStock)
-                <span class="inline-flex w-full cursor-not-allowed items-center justify-center rounded-lg bg-slate-100 px-3 py-2 text-xs font-semibold text-slate-400" aria-disabled="true">
+                <span class="inline-flex w-full cursor-not-allowed items-center justify-center rounded-lg bg-slate-100 px-3 py-2 text-xs font-semibold text-slate-500" aria-disabled="true">
                     {{ $messages['out_of_stock'] ?? 'Out of stock' }}
                 </span>
             @elseif ($singleVariant)
@@ -114,7 +114,7 @@
                 </a>
             @endif
 
-            <a href="{{ $productUrl }}" class="inline-flex w-fit items-center self-center gap-1 text-[11px] font-medium text-slate-400 transition-colors hover:text-brand-red">
+            <a href="{{ $productUrl }}" class="inline-flex w-fit items-center self-center gap-1 text-[11px] font-medium text-slate-500 transition-colors hover:text-brand-red">
                 {{ $messages['view_details'] ?? 'View details' }}
                 <svg class="h-3 w-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                     <path d="m9 18 6-6-6-6"/>

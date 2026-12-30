@@ -5,16 +5,16 @@
     $footerSupportNav = $footerSupportNav ?? [];
     $footerPolicyNav = $footerPolicyNav ?? [];
 
-    $footerAbout = (string) (theme_setting('footer_about') ?? '');
-    $footerNote = (string) (theme_setting('footer_note') ?? ($messages['footer_note_default'] ?? ''));
-    $newsletterTitle = (string) (theme_setting('newsletter_title') ?? '');
-    $newsletterDescription = (string) (theme_setting('newsletter_description') ?? '');
+    $footerAbout = \App\Support\ThemeCopy::get('footer_about');
+    $footerNote = trim(\App\Support\ThemeCopy::get('footer_note'));
+    $newsletterTitle = \App\Support\ThemeCopy::get('newsletter_title');
+    $newsletterDescription = \App\Support\ThemeCopy::get('newsletter_description');
 
     $hotline = (string) (theme_setting('hotline') ?? '');
     $hotlineTel = preg_replace('/[^0-9+]/', '', $hotline);
     $hotlineHours = (string) (theme_setting('hotline_hours') ?? '');
     $email = (string) (theme_setting('email') ?? '');
-    $address = (string) (theme_setting('address') ?? '');
+    $address = \App\Support\ThemeCopy::get('address');
     $taxCode = (string) (theme_setting('tax_code') ?? '');
 
     $socials = [
@@ -25,6 +25,12 @@
         ['key' => 'zalo', 'label' => 'Zalo', 'url' => (string) (theme_setting('social_zalo') ?? '')],
     ];
     $socials = array_values(array_filter($socials, fn ($social) => $social['url'] !== ''));
+
+    $footerNote = preg_replace(
+        '/^(?:©|\(c\)|&copy;)\s*\d{4}\s+'.preg_quote($siteName, '/').'\.\s*/iu',
+        '',
+        $footerNote
+    ) ?? $footerNote;
 
     $footerLinkClass = 'text-sm text-slate-300 transition-colors hover:text-brand-gold';
     $paymentBadges = ['cod.svg', 'bank_transfer.svg', 'card.svg'];
@@ -59,7 +65,7 @@
                         required
                         autocomplete="email"
                         placeholder="{{ $messages['email_placeholder'] ?? 'Your email address' }}"
-                        class="min-w-0 flex-1 rounded-xl border-0 bg-white px-4 py-3 text-sm text-slate-800 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-gold"
+                        class="min-w-0 flex-1 rounded-xl border-0 bg-white px-4 py-3 text-sm text-slate-800 placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-brand-gold"
                     >
                     <button
                         type="submit"

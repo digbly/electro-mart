@@ -3,10 +3,10 @@
     $messages = $messages ?? trans('frontend');
 
     $heroImage = \App\Support\ThemeMedia::setting('hero_image', \App\Support\ThemeMedia::asset('hero.svg'));
-    $eyebrow = (string) (theme_setting('hero_eyebrow') ?? '');
-    $title = $data['title'] ?? theme_setting('hero_title');
-    $description = $data['description'] ?? theme_setting('hero_subtitle');
-    $ctaLabel = (string) (theme_setting('hero_cta_label') ?: ($messages['hero_cta'] ?? 'Explore deals'));
+    $eyebrow = \App\Support\ThemeCopy::get('hero_eyebrow');
+    $title = $data['title'] ?? \App\Support\ThemeCopy::get('hero_title');
+    $description = $data['description'] ?? \App\Support\ThemeCopy::get('hero_subtitle');
+    $ctaLabel = \App\Support\ThemeCopy::get('hero_cta_label');
     $ctaUrl = (string) (theme_setting('hero_cta_url') ?: '/collections/all');
 
     if (str_starts_with($ctaUrl, 'http://') || str_starts_with($ctaUrl, 'https://')) {

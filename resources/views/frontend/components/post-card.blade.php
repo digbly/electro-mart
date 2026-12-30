@@ -2,28 +2,28 @@
     $messages = $messages ?? trans('frontend');
     $categories = $post['categories'] ?? [];
     $date = ! empty($post['created_at'])
-        ? \Illuminate\Support\Carbon::parse($post['created_at'])->format('M j, Y')
+        ? \Illuminate\Support\Carbon::parse($post['created_at'])->format(app()->getLocale() === 'vi' ? 'd/m/Y' : 'M j, Y')
         : '';
 @endphp
-<article class="group flex h-full flex-col overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-[#ee1926]/30 hover:shadow-lg hover:shadow-slate-200/70">
+<article class="group flex h-full flex-col overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-[#d41420]/30 hover:shadow-lg hover:shadow-slate-200/70">
     <div class="flex flex-1 flex-col p-5">
         @if (count($categories) > 0)
             <div class="mb-3 flex flex-wrap gap-1.5">
                 @foreach ($categories as $category)
-                    <a href="{{ $category['url'] ?? '#' }}" class="rounded-full bg-[#ee1926]/10 px-2.5 py-1 text-xs font-semibold text-[#ee1926] transition-colors hover:bg-[#ee1926] hover:text-white">{{ $category['name'] }}</a>
+                    <a href="{{ $category['url'] ?? '#' }}" class="rounded-full bg-[#d41420]/10 px-2.5 py-1 text-xs font-semibold text-[#d41420] transition-colors hover:bg-[#d41420] hover:text-white">{{ $category['name'] }}</a>
                 @endforeach
             </div>
         @endif
 
         <h2 class="text-lg font-bold leading-snug tracking-tight text-[#0d2c7e]">
-            <a href="{{ $post['url'] ?? '#' }}" class="transition-colors hover:text-[#ee1926]">{{ $post['title'] }}</a>
+            <a href="{{ $post['url'] ?? '#' }}" class="transition-colors hover:text-[#d41420]">{{ $post['title'] }}</a>
         </h2>
 
         @if (! empty($post['description']))
             <p class="mt-2 line-clamp-3 flex-1 text-sm leading-6 text-slate-500">{{ $post['description'] }}</p>
         @endif
 
-        <div class="mt-5 flex items-center justify-between gap-3 border-t border-slate-100 pt-3 text-xs text-slate-400">
+        <div class="mt-5 flex items-center justify-between gap-3 border-t border-slate-100 pt-3 text-xs text-slate-500">
             <span class="inline-flex items-center gap-1.5 truncate">
                 <svg class="h-3.5 w-3.5 shrink-0 text-[#f6b21b]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                     <path d="M20 21a8 8 0 0 0-16 0" />

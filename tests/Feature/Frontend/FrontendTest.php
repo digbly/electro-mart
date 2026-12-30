@@ -481,6 +481,13 @@ class FrontendTest extends TestCase
             ->assertOk()
             ->assertViewIs('frontend.pages.home')
             ->assertSee('Custom view block')
+            ->assertDontSee('Notice widget');
+
+        $this->makeCategory(['name' => 'News', 'slug' => 'news']);
+
+        $this->get('/categories/news')
+            ->assertOk()
+            ->assertViewIs('frontend.pages.category')
             ->assertSee('Notice widget')
             ->assertSee('No posts yet.');
     }

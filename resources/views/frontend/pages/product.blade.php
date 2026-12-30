@@ -209,7 +209,7 @@
                 <div class="mt-4 flex flex-wrap items-baseline gap-x-3 gap-y-1 rounded-xl bg-brand-red/5 px-4 py-3">
                     <span class="text-2xl font-extrabold text-brand-red sm:text-3xl" x-text="price">{{ $product['price_formatted'] ?? '' }}</span>
                     @if (! empty($product['compare_price_formatted']))
-                        <span class="text-base font-medium text-slate-400 line-through" x-show="hasDiscount" x-text="comparePrice">{{ $product['compare_price_formatted'] }}</span>
+                        <span class="text-base font-medium text-slate-500 line-through" x-show="hasDiscount" x-text="comparePrice">{{ $product['compare_price_formatted'] }}</span>
                     @endif
                     @if (! empty($product['discount_percent']))
                         <span class="inline-flex items-center rounded-md bg-brand-red px-2 py-0.5 text-xs font-bold text-white" x-show="hasDiscount" x-text="'-' + discountPercent + '%'">
@@ -250,10 +250,10 @@
                                     <span class="flex flex-wrap items-baseline gap-2">
                                         <span class="font-bold text-brand-red">{{ $variant['price_formatted'] ?? '' }}</span>
                                         @if ($compare)
-                                            <span class="text-xs text-slate-400 line-through">{{ $compare }}</span>
+                                            <span class="text-xs text-slate-500 line-through">{{ $compare }}</span>
                                         @endif
                                     </span>
-                                    <span class="text-xs {{ empty($variant['in_stock']) ? 'text-slate-400' : 'text-emerald-600' }}">
+                                    <span class="text-xs {{ empty($variant['in_stock']) ? 'text-slate-500' : 'text-emerald-700' }}">
                                         {{ empty($variant['in_stock'])
                                             ? ($messages['out_of_stock'] ?? 'Out of stock')
                                             : (($variant['stock'] > 0 && $variant['stock'] <= 5 && empty($variant['allow_backorder']))
@@ -271,7 +271,7 @@
                     </p>
                 @endif
 
-                <p class="mt-4 flex items-center gap-2 text-sm font-medium" :class="canBuy ? 'text-emerald-600' : 'text-slate-400'">
+                <p class="mt-4 flex items-center gap-2 text-sm font-medium" :class="canBuy ? 'text-emerald-700' : 'text-slate-500'">
                     <span class="inline-block h-2 w-2 rounded-full" :class="canBuy ? 'bg-emerald-500' : 'bg-slate-300'"></span>
                     <span x-text="stockLabel">{{ $defaultStockLabel }}</span>
                 </p>
@@ -469,7 +469,7 @@
                             @foreach ($reviews as $review)
                                 @php
                                     $reviewDate = ! empty($review['created_at'])
-                                        ? \Illuminate\Support\Carbon::parse($review['created_at'])->format('M j, Y')
+                                        ? \Illuminate\Support\Carbon::parse($review['created_at'])->format(app()->getLocale() === 'vi' ? 'd/m/Y' : 'M j, Y')
                                         : '';
                                 @endphp
                                 <li class="rounded-lg border border-slate-200/80 p-4">
@@ -482,7 +482,7 @@
                                             <span class="text-sm font-semibold text-slate-800">{{ $review['author'] ?? ($messages['verified_customer'] ?? 'Verified customer') }}</span>
                                         </div>
                                         @if ($reviewDate !== '')
-                                            <time class="text-xs text-slate-400" datetime="{{ $review['created_at'] }}">{{ $reviewDate }}</time>
+                                            <time class="text-xs text-slate-500" datetime="{{ $review['created_at'] }}">{{ $reviewDate }}</time>
                                         @endif
                                     </div>
                                     @if (! empty($review['title']))

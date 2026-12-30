@@ -6,7 +6,6 @@ use App\Support\BrandData;
 use App\Support\CartManager;
 use App\Support\NavigationData;
 use Digbly\Core\Http\Controllers\Controller;
-use Digbly\Core\Support\SidebarRenderer;
 use Illuminate\Contracts\View\View;
 
 abstract class FrontendController extends Controller
@@ -34,7 +33,6 @@ abstract class FrontendController extends Controller
                 'error' => session('error'),
                 'warning' => session('warning'),
             ],
-            'sidebarWidgets' => app(SidebarRenderer::class)->payload('sidebar'),
         ], $data));
     }
 }

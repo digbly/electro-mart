@@ -26,7 +26,7 @@
         <article>
             @if (! empty($heading))
                 <header class="relative mb-6 overflow-hidden rounded-2xl bg-[#0d2c7e] px-6 py-8 text-white sm:px-8">
-                    <span class="absolute inset-y-0 left-0 w-1.5 bg-[#ee1926]" aria-hidden="true"></span>
+                    <span class="absolute inset-y-0 left-0 w-1.5 bg-[#d41420]" aria-hidden="true"></span>
                     <h1 class="text-3xl font-extrabold tracking-tight">{{ $heading }}</h1>
                 </header>
             @endif

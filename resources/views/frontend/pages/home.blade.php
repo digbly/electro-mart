@@ -1,6 +1,6 @@
 @extends('frontend.layout')
 
-@section('title'){{ $heading ?? $siteName }}@endsection
+@section('title'){{ $homeTitle ?? $siteName }}@endsection
 
 @section('content')
     @php
@@ -23,7 +23,7 @@
         </div>
     @else
         <header class="relative mb-8 overflow-hidden rounded-2xl bg-[#0d2c7e] px-6 py-8 text-white sm:px-8 sm:py-10">
-            <span class="absolute inset-y-0 left-0 w-1.5 bg-[#ee1926]" aria-hidden="true"></span>
+            <span class="absolute inset-y-0 left-0 w-1.5 bg-[#d41420]" aria-hidden="true"></span>
             <p class="text-xs font-bold uppercase tracking-[0.18em] text-[#f6b21b]">{{ $messages['latest_posts'] ?? 'Latest posts' }}</p>
             <h1 class="mt-2 text-2xl font-extrabold tracking-tight sm:text-3xl">{{ $heading ?? $siteName }}</h1>
             @if (! empty($subheading))

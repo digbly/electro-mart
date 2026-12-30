@@ -47,6 +47,7 @@ class PageController extends FrontendController
 
         return $this->render('frontend.pages.page', [
             'heading' => $translation?->title,
+            'metaDescription' => $translation?->description,
             'content' => $translation?->content === null
                 ? null
                 : app(HtmlSanitizer::class)->sanitize($translation->content),

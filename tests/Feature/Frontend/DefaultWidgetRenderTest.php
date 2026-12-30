@@ -2,6 +2,7 @@
 
 namespace Tests\Feature\Frontend;
 
+use Digbly\Core\Blog\Models\Category;
 use Digbly\Core\Blog\Models\Post;
 use Digbly\Core\Models\ThemeSidebar;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -17,6 +18,17 @@ class DefaultWidgetRenderTest extends TestCase
 
         $this->withoutVite();
 
+    }
+
+    protected function makeCategory(string $name, string $slug): Category
+    {
+        $category = Category::factory()->create();
+        $category->translations()->updateOrCreate(
+            ['locale' => 'en'],
+            ['locale' => 'en', 'name' => $name, 'slug' => $slug]
+        );
+
+        return $category;
     }
 
     protected function makePost(string $title, string $slug): Post
@@ -49,14 +61,15 @@ class DefaultWidgetRenderTest extends TestCase
     {
         $this->configureWidget('Fresh news');
 
+        $this->makeCategory('News', 'news');
         $this->makePost('Older article', 'older-article');
         $this->makePost('Newest article', 'newest-article');
 
-        $this->get('/')
+        $this->get('/categories/news')
             ->assertOk()
             ->assertSee('Fresh news')
             ->assertSee('Newest article')
-            ->assertViewIs('frontend.pages.home')
+            ->assertViewIs('frontend.pages.category')
             ->assertViewHas('sidebarWidgets', fn ($widgets) => count($widgets) === 1)
             ->assertViewHas('sidebarWidgets.0.label', 'Fresh news')
             ->assertViewHas('sidebarWidgets.0.data.posts', fn ($posts) => count($posts) === 2);
@@ -64,15 +77,16 @@ class DefaultWidgetRenderTest extends TestCase
 
     public function test_widgets_fall_back_to_defaults_when_none_configured(): void
     {
+        $this->makeCategory('News', 'news');
         $this->makePost('Default article', 'default-article');
 
-        $this->get('/')
+        $this->get('/categories/news')
             ->assertOk()
             ->assertSee('Categories')
             ->assertSee('Recent posts')
             ->assertSee('Popular posts')
             ->assertSee('Default article')
-            ->assertViewIs('frontend.pages.home')
+            ->assertViewIs('frontend.pages.category')
             ->assertViewHas('sidebarWidgets', fn ($widgets) => count($widgets) === 3)
             ->assertViewHas('sidebarWidgets.0.label', 'Categories')
             ->assertViewHas('sidebarWidgets.1.label', 'Recent posts')

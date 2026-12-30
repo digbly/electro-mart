@@ -4,7 +4,7 @@
     $compact = $compact ?? false;
     $submitLabel = $submitLabel ?? ($messages['submit_comment'] ?? 'Post comment');
     $user = auth()->user();
-    $fieldClass = 'w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-slate-800 placeholder:text-slate-400 focus:border-[#ee1926] focus:outline-none focus:ring-2 focus:ring-[#ee1926]/20';
+    $fieldClass = 'w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-slate-800 placeholder:text-slate-500 focus:border-[#d41420] focus:outline-none focus:ring-2 focus:ring-[#d41420]/20';
     $oldContent = (string) old('parent_id', '') === (string) ($parentId ?? '') ? old('content', '') : '';
 @endphp
 <form action="{{ home_url('posts/'.$postId.'/comments', app()->getLocale()) }}" method="POST" class="space-y-4">
@@ -64,7 +64,7 @@
 
     <button
         type="submit"
-        class="inline-flex items-center gap-2 rounded-xl bg-[#ee1926] px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#c9121d] disabled:opacity-60"
+        class="inline-flex items-center gap-2 rounded-xl bg-[#d41420] px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#b0101a] disabled:opacity-60"
     >
         <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
             <path d="m22 2-7 20-4-9-9-4Z" />

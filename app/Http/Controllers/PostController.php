@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Http\Controllers\Concerns\ListsPosts;
 use App\Support\PostPresenter;
 use Digbly\Core\Blog\Jobs\IncrementPostViews;
+use Digbly\Core\Support\SidebarRenderer;
 use Illuminate\Contracts\View\View;
 use Illuminate\Database\Eloquent\Builder;
 
@@ -33,10 +34,14 @@ class PostController extends FrontendController
             ->through(fn ($comment) => PostPresenter::comment($comment))
             ->toArray();
 
+        $presented = PostPresenter::post($post, true);
+
         return $this->render('frontend.pages.post', [
-            'post' => PostPresenter::post($post, true),
+            'post' => $presented,
+            'metaDescription' => $presented['description'] ?? null,
             'comments' => $comments,
             'commentStatus' => session('comment_status'),
+            'sidebarWidgets' => app(SidebarRenderer::class)->payload('sidebar'),
         ]);
     }
 }

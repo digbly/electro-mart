@@ -7,19 +7,21 @@
         $messages = $messages ?? trans('frontend');
         $commentStatus = $commentStatus ?? null;
         $comments = $comments ?? ['data' => [], 'total' => 0];
+        $sidebarWidgets = $sidebarWidgets ?? [];
         $formatDate = fn (?string $value): string => ! empty($value)
-            ? \Illuminate\Support\Carbon::parse($value)->format('M j, Y')
+            ? \Illuminate\Support\Carbon::parse($value)->format(app()->getLocale() === 'vi' ? 'd/m/Y' : 'M j, Y')
             : '';
     @endphp
 
-    <article>
+    <div class="grid items-start gap-8 lg:grid-cols-[minmax(0,1fr)_20rem]">
+    <article class="min-w-0">
         <header class="relative overflow-hidden rounded-2xl bg-[#0d2c7e] px-6 py-9 text-white sm:px-8 sm:py-11">
-            <span class="absolute inset-y-0 left-0 w-1.5 bg-[#ee1926]" aria-hidden="true"></span>
+            <span class="absolute inset-y-0 left-0 w-1.5 bg-[#d41420]" aria-hidden="true"></span>
 
             @if (count($post['categories'] ?? []) > 0)
                 <div class="mb-4 flex flex-wrap gap-2">
                     @foreach ($post['categories'] as $category)
-                        <a href="{{ $category['url'] ?? '#' }}" class="rounded-full bg-[#ee1926] px-3 py-1 text-xs font-semibold text-white transition-colors hover:bg-[#c9121d]">{{ $category['name'] }}</a>
+                        <a href="{{ $category['url'] ?? '#' }}" class="rounded-full bg-[#d41420] px-3 py-1 text-xs font-semibold text-white transition-colors hover:bg-[#b0101a]">{{ $category['name'] }}</a>
                     @endforeach
                 </div>
             @endif
@@ -63,11 +65,11 @@
 
         <section id="comments" class="mt-12 border-t border-slate-200 pt-8">
             <h2 class="flex items-center gap-2 text-xl font-bold tracking-tight text-slate-900">
-                <svg class="h-5 w-5 text-[#ee1926]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <svg class="h-5 w-5 text-[#d41420]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                     <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
                 </svg>
                 {{ $messages['comments'] ?? 'Comments' }}
-                <span class="text-sm font-semibold text-slate-400">({{ $comments['total'] ?? 0 }})</span>
+                <span class="text-sm font-semibold text-slate-500">({{ $comments['total'] ?? 0 }})</span>
             </h2>
 
             @if (! empty($commentStatus))
@@ -82,7 +84,7 @@
 
             <div class="mt-10 rounded-2xl border border-slate-200 bg-white p-6">
                 <h3 class="mb-4 flex items-center gap-2 text-sm font-bold uppercase tracking-wider text-[#0d2c7e]">
-                    <svg class="h-4 w-4 text-[#ee1926]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <svg class="h-4 w-4 text-[#d41420]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                         <path d="M12 20h9" />
                         <path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z" />
                     </svg>
@@ -95,4 +97,11 @@
             </div>
         </section>
     </article>
+
+    @if (count($sidebarWidgets) > 0)
+        <div class="min-w-0">
+            @include('frontend.components.sidebar', ['widgets' => $sidebarWidgets])
+        </div>
+    @endif
+    </div>
 @endsection

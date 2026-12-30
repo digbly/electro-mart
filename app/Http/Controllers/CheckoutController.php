@@ -152,7 +152,7 @@ class CheckoutController extends FrontendController
             'customer_phone' => $order->customer_phone,
             'customer_address' => $order->customer_address,
             'note' => $order->note,
-            'shipping_method' => $order->shipping_method,
+            'shipping_method' => $this->localizeShippingName($order->shipping_method),
             'currency' => $currency,
             'subtotal' => (int) $order->subtotal,
             'subtotal_formatted' => Price::format((int) $order->subtotal, $currency),
@@ -215,13 +215,42 @@ class CheckoutController extends FrontendController
 
                 return [
                     'id' => $rate->getKey(),
-                    'name' => $rate->name,
+                    'name' => $this->localizeShippingName($rate->name, (string) $rate->type),
                     'type' => $rate->type,
+                    'type_label' => $this->shippingTypeLabel((string) $rate->type),
                     'amount' => $amount,
                     'amount_formatted' => Price::format($amount, $currency),
                 ];
             })
             ->values()
             ->all();
+    }
+
+    /**
+     * Translate the bundled shipping rate labels while leaving custom
+     * admin-defined rate names untouched.
+     */
+    protected function localizeShippingName(?string $name, ?string $type = null): string
+    {
+        $name = trim((string) $name);
+        $normalized = strtolower($name);
+
+        $key = match ($normalized) {
+            'standard delivery' => 'frontend.shipping_rate_standard',
+            'free shipping' => 'frontend.shipping_rate_free',
+            default => $type === 'free' ? 'frontend.shipping_rate_free' : null,
+        };
+
+        return $key !== null ? (string) __($key) : $name;
+    }
+
+    protected function shippingTypeLabel(string $type): string
+    {
+        return match ($type) {
+            'flat' => (string) __('frontend.shipping_type_flat'),
+            'free' => (string) __('frontend.shipping_type_free'),
+            'per_item' => (string) __('frontend.shipping_type_per_item'),
+            default => $type,
+        };
     }
 }

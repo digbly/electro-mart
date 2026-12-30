@@ -46,18 +46,18 @@
         {{-- Header --}}
         <div class="flex items-center justify-between gap-3 border-b border-slate-100 px-5 py-4">
             <h2 class="flex items-center gap-2 text-lg font-bold text-slate-900">
-                <svg class="h-5 w-5 text-[#ee1926]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <svg class="h-5 w-5 text-[#d41420]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                     <circle cx="9" cy="20" r="1" />
                     <circle cx="18" cy="20" r="1" />
                     <path d="M2 3h2l2.4 12.2a2 2 0 0 0 2 1.6h8.4a2 2 0 0 0 2-1.6L21 7H6" />
                 </svg>
                 {{ $messages['cart_title'] ?? 'Your cart' }}
-                <span class="inline-flex min-w-6 items-center justify-center rounded-full bg-[#ee1926] px-2 py-0.5 text-xs font-bold text-white">{{ $count }}</span>
+                <span class="inline-flex min-w-6 items-center justify-center rounded-full bg-[#d41420] px-2 py-0.5 text-xs font-bold text-white">{{ $count }}</span>
             </h2>
             <button
                 type="button"
                 @click="open = false"
-                class="inline-flex h-9 w-9 items-center justify-center rounded-lg text-slate-500 transition hover:bg-slate-100 hover:text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#ee1926]/30"
+                class="inline-flex h-9 w-9 items-center justify-center rounded-lg text-slate-500 transition hover:bg-slate-100 hover:text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#d41420]/30"
                 aria-label="{{ $messages['close'] ?? 'Close' }}"
             >
                 <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
@@ -70,7 +70,7 @@
         <div class="flex-1 overflow-y-auto px-5 py-4">
             @if ($count === 0 || count($items) === 0)
                 <div class="flex h-full flex-col items-center justify-center py-10 text-center">
-                    <div class="flex h-16 w-16 items-center justify-center rounded-full bg-red-50 text-[#ee1926]">
+                    <div class="flex h-16 w-16 items-center justify-center rounded-full bg-red-50 text-[#d41420]">
                         <svg class="h-8 w-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
                             <circle cx="9" cy="20" r="1" />
                             <circle cx="18" cy="20" r="1" />
@@ -79,7 +79,7 @@
                     </div>
                     <p class="mt-4 text-base font-semibold text-slate-900">{{ $messages['cart_empty'] ?? 'Your cart is empty.' }}</p>
                     <p class="mt-1 text-sm text-slate-500">{{ $messages['cart_empty_description'] ?? 'Explore our products and add your favourites to the cart.' }}</p>
-                    <a href="{{ home_url('collections/all', $locale) }}" class="mt-5 inline-flex items-center gap-2 rounded-xl bg-[#ee1926] px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-[#d41420]">
+                    <a href="{{ home_url('collections/all', $locale) }}" class="mt-5 inline-flex items-center gap-2 rounded-xl bg-[#d41420] px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-[#b0101a]">
                         {{ $messages['continue_shopping'] ?? 'Continue shopping' }}
                     </a>
                 </div>
@@ -105,14 +105,14 @@
                                 @endif
                             </a>
                             <div class="min-w-0 flex-1">
-                                <a href="{{ $itemUrl }}" class="line-clamp-2 text-sm font-semibold text-slate-900 transition hover:text-[#ee1926]">{{ $item['name'] }}</a>
+                                <a href="{{ $itemUrl }}" class="line-clamp-2 text-sm font-semibold text-slate-900 transition hover:text-[#d41420]">{{ $item['name'] }}</a>
                                 @if (! empty($item['variant_label']))
                                     <p class="mt-0.5 text-xs text-slate-500">{{ $item['variant_label'] }}</p>
                                 @endif
                                 <p class="mt-1 text-xs text-slate-500">{{ $messages['quantity'] ?? 'Quantity' }}: <span class="font-medium text-slate-700">{{ (int) $item['quantity'] }}</span></p>
                             </div>
                             <div class="shrink-0 text-right">
-                                <span class="text-sm font-bold text-[#ee1926]">{{ $item['line_total_formatted'] ?? '' }}</span>
+                                <span class="text-sm font-bold text-[#d41420]">{{ $item['line_total_formatted'] ?? '' }}</span>
                             </div>
                         </li>
                     @endforeach
@@ -130,7 +130,7 @@
                     </div>
                     <div class="flex items-center justify-between gap-4 border-t border-dashed border-slate-200 pt-2">
                         <dt class="text-base font-bold text-slate-900">{{ $messages['total'] ?? 'Total' }}</dt>
-                        <dd class="text-base font-bold text-[#ee1926]">{{ $cart['total_formatted'] ?? '0₫' }}</dd>
+                        <dd class="text-base font-bold text-[#d41420]">{{ $cart['total_formatted'] ?? '0₫' }}</dd>
                     </div>
                 </dl>
 
@@ -138,7 +138,7 @@
                     <a href="{{ home_url('cart', $locale) }}" class="inline-flex items-center justify-center rounded-xl bg-white px-4 py-2.5 text-sm font-semibold text-[#0d2c7e] ring-1 ring-slate-200 transition hover:bg-slate-50">
                         {{ $messages['view_cart'] ?? 'View cart' }}
                     </a>
-                    <a href="{{ home_url('checkout', $locale) }}" class="inline-flex items-center justify-center rounded-xl bg-[#ee1926] px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-[#d41420]">
+                    <a href="{{ home_url('checkout', $locale) }}" class="inline-flex items-center justify-center rounded-xl bg-[#d41420] px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-[#b0101a]">
                         {{ $messages['checkout'] ?? 'Checkout' }}
                     </a>
                 </div>

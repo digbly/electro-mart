@@ -9,11 +9,12 @@
 
 @theme {
     --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-    --color-brand-red: #ee1926;
-    --color-brand-red-dark: #c9121d;
+    --color-brand-red: #d41420;
+    --color-brand-red-dark: #b0101a;
     --color-brand-navy: #0d2c7e;
     --color-brand-gold: #f6b21b;
     --color-store-bg: #f5f6f8;
+    --color-slate-500: #55657c;
 }
 
 @layer base {
@@ -26,7 +27,7 @@
     }
 
     :focus-visible {
-        outline: 2px solid #ee1926;
+        outline: 2px solid #d41420;
         outline-offset: 2px;
     }
 
@@ -62,7 +63,7 @@
     }
 
     .article-content a {
-        @apply font-medium text-[#ee1926] underline underline-offset-2 hover:text-[#c9121d];
+        @apply font-medium text-[#d41420] underline underline-offset-2 hover:text-[#b0101a];
     }
 
     .article-content ul {
@@ -78,7 +79,7 @@
     }
 
     .article-content blockquote {
-        @apply border-l-4 border-[#ee1926]/30 pl-4 italic text-slate-500;
+        @apply border-l-4 border-[#d41420]/30 pl-4 italic text-slate-500;
     }
 
     .article-content pre {

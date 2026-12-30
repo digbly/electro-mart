@@ -10,10 +10,10 @@
                 <a
                     href="{{ $link['url'] }}"
                     @if (! empty($link['active'])) aria-current="page" @endif
-                    class="inline-flex min-w-9 items-center justify-center rounded-lg border px-3 py-2 text-sm font-medium transition-colors {{ ! empty($link['active']) ? 'border-[#ee1926] bg-[#ee1926] text-white' : 'border-slate-200 bg-white text-slate-600 hover:border-[#ee1926]/40 hover:text-[#ee1926]' }}"
+                    class="inline-flex min-w-9 items-center justify-center rounded-lg border px-3 py-2 text-sm font-medium transition-colors {{ ! empty($link['active']) ? 'border-[#d41420] bg-[#d41420] text-white' : 'border-slate-200 bg-white text-slate-600 hover:border-[#d41420]/40 hover:text-[#d41420]' }}"
                 >{{ strip_tags(html_entity_decode($link['label'] ?? '', ENT_QUOTES | ENT_HTML5)) }}</a>
             @else
-                <span class="inline-flex min-w-9 items-center justify-center rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-sm font-medium text-slate-400">{{ strip_tags(html_entity_decode($link['label'] ?? '', ENT_QUOTES | ENT_HTML5)) }}</span>
+                <span class="inline-flex min-w-9 items-center justify-center rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-sm font-medium text-slate-500">{{ strip_tags(html_entity_decode($link['label'] ?? '', ENT_QUOTES | ENT_HTML5)) }}</span>
             @endif
         @endforeach
     </nav>

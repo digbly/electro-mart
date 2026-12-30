@@ -39,7 +39,7 @@
     "banner_secondary_subtitle": "Inverter fridges, washing machines and air conditioners at great prices.",
     "banner_secondary_url": "/collections/all?sale=1",
     "footer_about": "Electro Mart is a trusted electrical appliances store offering genuine products, competitive prices, fast delivery and dedicated customer support.",
-    "footer_note": "© 2026 Electro Mart. All rights reserved.",
+    "footer_note": "All rights reserved.",
     "newsletter_title": "Get the best deals first",
     "newsletter_description": "Sign up for weekly promotions, new arrivals and appliance buying tips.",
     "social_facebook": "https://www.facebook.com/electromart",
@@ -49,7 +49,21 @@
     "social_zalo": "https://zalo.me/electromart",
     "chat_zalo_url": "https://zalo.me/electromart",
     "chat_messenger_url": "https://m.me/electromart",
-    "home_page": "01a2bd05-61e3-734f-8dbb-ca2e9f82883b"
+    "home_page": "01a2bd05-61e3-734f-8dbb-ca2e9f82883b",
+    "announcement_vi": "Miễn phí giao hàng cho đơn từ $20 — Trả góp 0% lãi suất",
+    "address_vi": "70 Lữ Gia, Quận 11, TP. Hồ Chí Minh",
+    "hero_eyebrow_vi": "Chào mừng đến với Electro Mart",
+    "hero_title_vi": "Thiết bị điện máy thông minh cho ngôi nhà hiện đại",
+    "hero_subtitle_vi": "Tivi, loa, tủ lạnh, máy giặt và đồ dùng nhà bếp chính hãng với giao hàng nhanh và trả góp 0%.",
+    "hero_cta_label_vi": "Xem tất cả ưu đãi",
+    "banner_primary_title_vi": "Ưu đãi TV & Âm thanh",
+    "banner_primary_subtitle_vi": "Giảm đến 30% cho nhiều Tivi, loa thanh và loa karaoke chọn lọc.",
+    "banner_secondary_title_vi": "Ưu đãi gian bếp & điện lạnh",
+    "banner_secondary_subtitle_vi": "Tủ lạnh inverter, máy giặt và máy lạnh với giá tốt.",
+    "footer_about_vi": "Electro Mart là cửa hàng điện máy uy tín, cung cấp sản phẩm chính hãng, giá cạnh tranh, giao hàng nhanh và dịch vụ khách hàng tận tâm.",
+    "footer_note_vi": "Tất cả các quyền được bảo lưu.",
+    "newsletter_title_vi": "Nhận ưu đãi sớm nhất",
+    "newsletter_description_vi": "Đăng ký để nhận khuyến mãi hằng tuần, hàng mới về và mẹo chọn mua điện máy."
   },
   "categories": [
     {
@@ -2025,13 +2039,13 @@
           "title": "Contact",
           "slug": "contact",
           "description": "Contact Electro Mart for sales advice, delivery and warranty support.",
-          "content": "<p>Our customer care team is ready to help you choose the right appliance, track an order or arrange warranty service.</p><h2>Contact information</h2><ul><li>Hotline: 1900 6750 (8:00 - 20:00 every day).</li><li>Technical support: 1900 9999.</li><li>Warranty line: 1900 8888.</li><li>Email: support@electromart.test.</li><li>Address: 70 Lu Gia Street, District 11, Ho Chi Minh City.</li></ul><h2>Send a message</h2><p>Use the contact form on this page or reach us through Zalo and Facebook Messenger. We usually reply within 30 minutes during business hours.</p>"
+          "content": "<p>Our customer care team is ready to help you choose the right appliance, track an order or arrange warranty service.</p><h2>Contact information</h2><ul><li>Hotline: 1900 6750 (8:00 - 20:00 every day).</li><li>Technical support: 1900 9999.</li><li>Warranty line: 1900 8888.</li><li>Email: support@electromart.test.</li><li>Address: 70 Lu Gia Street, District 11, Ho Chi Minh City.</li></ul><h2>Send a message</h2><p>Call our hotline 1900 6750, message us on Zalo or send a message on Facebook Messenger. We usually reply within 30 minutes during business hours.</p>"
         },
         "vi": {
           "title": "Liên hệ",
           "slug": "contact-vi",
           "description": "Liên hệ Electro Mart để được tư vấn mua hàng, giao nhận và bảo hành.",
-          "content": "<p>Đội ngũ chăm sóc khách hàng luôn sẵn sàng tư vấn chọn thiết bị, kiểm tra đơn hàng và hỗ trợ bảo hành.</p><h2>Thông tin liên hệ</h2><ul><li>Hotline: 1900 6750 (8:00 - 20:00 hằng ngày).</li><li>Hỗ trợ kỹ thuật: 1900 9999.</li><li>Bảo hành: 1900 8888.</li><li>Email: support@electromart.test.</li><li>Địa chỉ: 70 Lữ Gia, Quận 11, TP. Hồ Chí Minh.</li></ul><h2>Gửi lời nhắn</h2><p>Bạn có thể để lại thông tin qua biểu mẫu trên trang hoặc liên hệ qua Zalo, Facebook Messenger. Chúng tôi thường phản hồi trong vòng 30 phút trong giờ làm việc.</p>"
+          "content": "<p>Đội ngũ chăm sóc khách hàng luôn sẵn sàng tư vấn chọn thiết bị, kiểm tra đơn hàng và hỗ trợ bảo hành.</p><h2>Thông tin liên hệ</h2><ul><li>Hotline: 1900 6750 (8:00 - 20:00 hằng ngày).</li><li>Hỗ trợ kỹ thuật: 1900 9999.</li><li>Bảo hành: 1900 8888.</li><li>Email: support@electromart.test.</li><li>Địa chỉ: 70 Lữ Gia, Quận 11, TP. Hồ Chí Minh.</li></ul><h2>Gửi lời nhắn</h2><p>Hãy gọi hotline 1900 6750, nhắn Zalo hoặc gửi tin nhắn qua Facebook Messenger. Chúng tôi thường phản hồi trong vòng 30 phút trong giờ làm việc.</p>"
         }
       },
       "blocks": []
@@ -2065,13 +2079,13 @@
           "title": "Repair booking",
           "slug": "repair-booking",
           "description": "Book a certified technician to inspect and repair your appliances.",
-          "content": "<p>Book a qualified technician to diagnose and repair your appliance at home. We service TVs, fridges, washing machines, air conditioners and small kitchen appliances.</p><h2>What is included</h2><ul><li>Diagnostic check by an experienced technician.</li><li>Clear quote before any repair work begins.</li><li>Genuine replacement parts where available.</li><li>A 30-day warranty on repair labour.</li></ul><h2>How to book</h2><p>Call 1900 9999 or fill in the booking form with your appliance model, issue description and preferred visit time. Our team will confirm the appointment within 24 hours.</p>"
+          "content": "<p>Book a qualified technician to diagnose and repair your appliance at home. We service TVs, fridges, washing machines, air conditioners and small kitchen appliances.</p><h2>What is included</h2><ul><li>Diagnostic check by an experienced technician.</li><li>Clear quote before any repair work begins.</li><li>Genuine replacement parts where available.</li><li>A 30-day warranty on repair labour.</li></ul><h2>How to book</h2><p>Call 1900 9999 or message us on Zalo with your appliance model, issue description and preferred visit time. Our team will confirm the appointment within 24 hours.</p>"
         },
         "vi": {
           "title": "Đặt lịch sửa chữa",
           "slug": "repair-booking-vi",
           "description": "Đặt lịch kỹ thuật viên kiểm tra và sửa chữa thiết bị điện máy tại nhà.",
-          "content": "<p>Đặt lịch kỹ thuật viên kiểm tra và sửa chữa thiết bị tại nhà. Chúng tôi nhận sửa Tivi, tủ lạnh, máy giặt, máy lạnh và đồ điện gia dụng nhỏ.</p><h2>Dịch vụ bao gồm</h2><ul><li>Kiểm tra và chẩn đoán bởi kỹ thuật viên nhiều kinh nghiệm.</li><li>Báo giá rõ ràng trước khi tiến hành sửa chữa.</li><li>Linh kiện chính hãng khi có sẵn.</li><li>Bảo hành 30 ngày cho công sửa chữa.</li></ul><h2>Cách đặt lịch</h2><p>Gọi 1900 9999 hoặc điền biểu mẫu với model thiết bị, mô tả lỗi và thời gian mong muốn. Đội ngũ sẽ xác nhận lịch hẹn trong vòng 24 giờ.</p>"
+          "content": "<p>Đặt lịch kỹ thuật viên kiểm tra và sửa chữa thiết bị tại nhà. Chúng tôi nhận sửa Tivi, tủ lạnh, máy giặt, máy lạnh và đồ điện gia dụng nhỏ.</p><h2>Dịch vụ bao gồm</h2><ul><li>Kiểm tra và chẩn đoán bởi kỹ thuật viên nhiều kinh nghiệm.</li><li>Báo giá rõ ràng trước khi tiến hành sửa chữa.</li><li>Linh kiện chính hãng khi có sẵn.</li><li>Bảo hành 30 ngày cho công sửa chữa.</li></ul><h2>Cách đặt lịch</h2><p>Gọi 1900 9999 hoặc nhắn Zalo với model thiết bị, mô tả lỗi và thời gian mong muốn. Đội ngũ sẽ xác nhận lịch hẹn trong vòng 24 giờ.</p>"
         }
       },
       "blocks": []
@@ -2435,7 +2449,7 @@
         {
           "translations": {
             "en": "⚡ Flash Sale",
-            "vi": "⚡ Flash Sale"
+            "vi": "⚡ Khuyến mãi"
           },
           "box_key": "custom",
           "display_order": 0,
@@ -2628,7 +2642,7 @@
         {
           "translations": {
             "en": "Flash Sale",
-            "vi": "Flash Sale"
+            "vi": "Khuyến mãi"
           },
           "box_key": "custom",
           "display_order": 0,

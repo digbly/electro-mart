@@ -19,6 +19,16 @@
         <title>@hasSection('title')@yield('title')@else{{ $siteName }}@endif</title>
 
         @php
+            $resolvedMetaDescription = trim((string) ($metaDescription ?? ''));
+            if ($resolvedMetaDescription === '') {
+                $resolvedMetaDescription = trim((string) (setting('description') ?: __('frontend.meta_description_default')));
+            }
+        @endphp
+        @if ($resolvedMetaDescription !== '')
+            <meta name="description" content="{{ $resolvedMetaDescription }}">
+        @endif
+
+        @php
             $localeAlternates = \App\Support\LocalizedUrl::alternateLinks();
             $defaultLocale = \App\Support\LocalizedUrl::defaultLocale();
         @endphp
@@ -61,12 +71,6 @@
             <main id="main-content" class="min-w-0 flex-1">
                 <div class="mx-auto w-full max-w-[1240px] px-4 py-6 sm:px-6">
                     @yield('content')
-
-                    @if (! empty($sidebarWidgets))
-                        <div class="mt-10">
-                            @include('frontend.components.sidebar', ['widgets' => $sidebarWidgets])
-                        </div>
-                    @endif
                 </div>
             </main>
 

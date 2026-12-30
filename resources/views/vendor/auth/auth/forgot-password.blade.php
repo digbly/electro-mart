@@ -9,7 +9,7 @@
 @section('auth_content')
     @if ($hasSuccess)
         <div class="space-y-6 text-center">
-            <div class="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl border border-emerald-200 bg-emerald-50 text-emerald-600">
+            <div class="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl border border-emerald-200 bg-emerald-50 text-emerald-700">
                 <svg class="h-7 w-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                     <path d="m9 12 2 2 4-4" />
                     <circle cx="12" cy="12" r="9" />

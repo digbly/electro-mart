@@ -14,6 +14,7 @@ use App\Support\PostPresenter;
 use App\Support\Price;
 use App\Support\ProductPresenter;
 use App\Support\SidebarData;
+use App\Support\ThemeCopy;
 use App\Support\ThemeMedia;
 use Digbly\Core\Blog\Models\Post;
 use Digbly\Core\Facades\Customize;
@@ -246,14 +247,14 @@ class FrontendServiceProvider extends ServiceProvider
             'data' => fn (PageBlockModel $block, array $data): array => [
                 'banners' => [
                     [
-                        'title' => (string) theme_setting('banner_primary_title', __('frontend.banner_primary_default_title')),
-                        'subtitle' => (string) theme_setting('banner_primary_subtitle', __('frontend.banner_primary_default_subtitle')),
+                        'title' => ThemeCopy::get('banner_primary_title'),
+                        'subtitle' => ThemeCopy::get('banner_primary_subtitle'),
                         'url' => (string) theme_setting('banner_primary_url', home_url('collections/all')),
                         'image' => ThemeMedia::asset('banners/banner-1.svg'),
                     ],
                     [
-                        'title' => (string) theme_setting('banner_secondary_title', __('frontend.banner_secondary_default_title')),
-                        'subtitle' => (string) theme_setting('banner_secondary_subtitle', __('frontend.banner_secondary_default_subtitle')),
+                        'title' => ThemeCopy::get('banner_secondary_title'),
+                        'subtitle' => ThemeCopy::get('banner_secondary_subtitle'),
                         'url' => (string) theme_setting('banner_secondary_url', home_url('collections/all')),
                         'image' => ThemeMedia::asset('banners/banner-2.svg'),
                     ],
@@ -456,6 +457,26 @@ class FrontendServiceProvider extends ServiceProvider
                 ->default($definition['default'])
                 ->add();
         }
+
+        $languages = LocalizedUrl::languages();
+        $additionalLocales = array_values(array_filter(
+            array_keys($languages),
+            fn ($code) => (string) $code !== LocalizedUrl::defaultLocale()
+        ));
+
+        foreach (ThemeCopy::KEYS as $key => $fallbackKey) {
+            $default = __('frontend.'.$fallbackKey);
+
+            foreach ($additionalLocales as $locale) {
+                $localeKey = ThemeCopy::key($key, $locale);
+
+                ThemeSetting::make($localeKey)
+                    ->label(__('frontend.customize_'.$key).' ('.($languages[$locale] ?? strtoupper($locale)).')')
+                    ->type('string')
+                    ->default($default)
+                    ->add();
+            }
+        }
     }
 
     /**
@@ -549,6 +570,12 @@ class FrontendServiceProvider extends ServiceProvider
                 ],
             ];
 
+            $languages = LocalizedUrl::languages();
+            $additionalLocales = array_values(array_filter(
+                array_keys($languages),
+                fn ($code) => (string) $code !== LocalizedUrl::defaultLocale()
+            ));
+
             foreach ($sections as $sectionKey => $section) {
                 $customize->addSection($sectionKey, [
                     'title' => $section['title'],
@@ -563,6 +590,23 @@ class FrontendServiceProvider extends ServiceProvider
                         'type' => $type,
                         'is_theme' => true,
                     ]));
+
+                    if (! isset(ThemeCopy::KEYS[$controlKey])) {
+                        continue;
+                    }
+
+                    foreach ($additionalLocales as $locale) {
+                        $localeKey = ThemeCopy::key($controlKey, $locale);
+                        $languageName = $languages[$locale] ?? strtoupper($locale);
+
+                        $customize->addControl(new CustomizeControl($localeKey, [
+                            'label' => __('frontend.customize_'.$controlKey).' ('.$languageName.')',
+                            'section' => $sectionKey,
+                            'settings' => $localeKey,
+                            'type' => $type,
+                            'is_theme' => true,
+                        ]));
+                    }
                 }
             }
         });

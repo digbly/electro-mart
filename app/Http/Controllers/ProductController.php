@@ -40,9 +40,11 @@ class ProductController extends FrontendController
             ->firstOrFail();
 
         $reviews = $this->reviews->approvedFor($product);
+        $productData = ProductPresenter::detail($product);
 
         return $this->render('frontend.pages.product', [
-            'product' => ProductPresenter::detail($product),
+            'product' => $productData,
+            'metaDescription' => $productData['description'] ?? $productData['name'] ?? null,
             'reviews' => $reviews->map(fn ($review) => [
                 'id' => $review->getKey(),
                 'rating' => (int) $review->rating,
@@ -89,6 +91,7 @@ class ProductController extends FrontendController
         return $this->render('frontend.pages.catalog', [
             'heading' => $category['name'] ?? __('frontend.all_products'),
             'subheading' => $category['description'] ?? null,
+            'metaDescription' => $category['description'] ?? null,
             'category' => $category,
             'products' => $products->toArray(),
             'categories' => CategoryPresenter::all(),

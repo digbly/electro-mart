@@ -24,7 +24,7 @@
         <form action="{{ home_url('search', $locale) }}" method="GET" class="mt-4 flex max-w-xl gap-2" role="search">
             <div class="relative min-w-0 flex-1">
                 <label for="search-q" class="sr-only">{{ $messages['search'] ?? 'Search' }}</label>
-                <svg class="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <svg class="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                     <circle cx="11" cy="11" r="7"/>
                     <path d="m20 20-3.5-3.5"/>
                 </svg>
@@ -61,7 +61,7 @@
     @if ($hasPosts)
         <section aria-labelledby="search-posts-heading">
             <div class="mb-4 flex flex-wrap items-center justify-between gap-2">
-                <h2 id="search-posts-heading" class="text-lg font-bold tracking-tight text-brand-navy">{{ $messages['latest_posts'] ?? 'Latest posts' }}</h2>
+                <h2 id="search-posts-heading" class="text-lg font-bold tracking-tight text-brand-navy">{{ $messages['search_posts_heading'] ?? 'Articles' }}</h2>
                 <span class="rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-semibold text-slate-600">
                     {{ (int) ($posts['total'] ?? count($postItems)) }}
                 </span>
@@ -79,16 +79,22 @@
 
     @if (! $hasProducts && ! $hasPosts)
         <div class="flex flex-col items-center justify-center gap-3 rounded-xl border border-dashed border-slate-300 bg-white px-6 py-14 text-center">
-            <span class="flex h-14 w-14 items-center justify-center rounded-full bg-slate-100 text-slate-400" aria-hidden="true">
+            <span class="flex h-14 w-14 items-center justify-center rounded-full bg-slate-100 text-slate-500" aria-hidden="true">
                 <svg class="h-7 w-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
                     <circle cx="11" cy="11" r="7"/>
                     <path d="m20 20-3.5-3.5"/>
                 </svg>
             </span>
             @if ($search !== '')
-                <p class="text-base font-semibold text-slate-700">{{ $messages['no_products_found'] ?? 'No products matched your filters.' }}</p>
+                <p class="text-base font-semibold text-slate-700">{{ str_replace(':query', $search, $messages['search_no_results_title'] ?? 'No results for ":query"') }}</p>
+                <p class="text-sm text-slate-500">{{ $messages['search_no_results_hint'] ?? 'Try a different keyword or browse all products.' }}</p>
+                <a href="{{ home_url('collections/all', $locale) }}" class="mt-1 inline-flex items-center justify-center rounded-lg bg-brand-red px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-brand-red-dark">
+                    {{ $messages['view_all_products'] ?? 'View all products' }}
+                </a>
+            @else
+                <p class="text-base font-semibold text-slate-700">{{ $messages['search_empty_title'] ?? 'Search our store' }}</p>
+                <p class="text-sm text-slate-500">{{ $messages['search_empty_hint'] ?? 'Enter a product name, category or brand to start searching.' }}</p>
             @endif
-            <p class="text-sm text-slate-500">{{ $messages['no_search_results'] ?? 'No articles matched your search.' }}</p>
         </div>
     @endif
 @endsection

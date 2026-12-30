@@ -383,4 +383,22 @@ return [
     'auth_show_password' => 'Hiện mật khẩu',
     'auth_hide_password' => 'Ẩn mật khẩu',
     'auth_or_continue_with' => 'Hoặc tiếp tục với',
+
+    // Page meta & search
+    'home_title' => ':site — Thiết bị điện máy thông minh cho ngôi nhà hiện đại',
+    'meta_description_default' => 'Mua sắm Tivi, âm thanh, tủ lạnh, máy giặt, điện máy gia dụng và thiết bị công nghệ chính hãng tại Electro Mart.',
+    'search_no_results_title' => 'Không tìm thấy kết quả cho ":query"',
+    'search_no_results_hint' => 'Hãy thử từ khóa khác hoặc xem tất cả sản phẩm.',
+    'search_empty_title' => 'Tìm kiếm sản phẩm',
+    'search_empty_hint' => 'Nhập tên sản phẩm, danh mục hoặc thương hiệu để bắt đầu tìm kiếm.',
+    'search_posts_heading' => 'Bài viết',
+    'more_categories' => 'Thêm',
+    'more_categories_label' => 'Thêm danh mục',
+
+    // Shipping labels
+    'shipping_rate_standard' => 'Giao hàng tiêu chuẩn',
+    'shipping_rate_free' => 'Miễn phí vận chuyển',
+    'shipping_type_flat' => 'Phí cố định',
+    'shipping_type_free' => 'Miễn phí',
+    'shipping_type_per_item' => 'Theo sản phẩm',
 ];

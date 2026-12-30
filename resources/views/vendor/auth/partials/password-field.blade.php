@@ -17,7 +17,7 @@
             @if ($autocomplete) autocomplete="{{ $autocomplete }}" @endif
             @if ($required) required @endif
             @if ($error) aria-invalid="true" aria-describedby="{{ $id }}-error" @endif
-            class="w-full rounded-xl border-2 py-2.5 pl-3.5 pr-11 text-sm text-slate-800 transition-colors placeholder:text-slate-400 focus:outline-none {{ $error ? 'border-brand-red bg-red-50/30 focus:border-brand-red' : 'border-slate-200 bg-slate-50 focus:border-brand-red focus:bg-white' }}"
+            class="w-full rounded-xl border-2 py-2.5 pl-3.5 pr-11 text-sm text-slate-800 transition-colors placeholder:text-slate-500 focus:outline-none {{ $error ? 'border-brand-red bg-red-50/30 focus:border-brand-red' : 'border-slate-200 bg-slate-50 focus:border-brand-red focus:bg-white' }}"
         >
         <button
             type="button"

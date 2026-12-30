@@ -8,8 +8,8 @@
     $actionClass = 'inline-flex h-11 w-11 items-center justify-center rounded-full text-white shadow-lg shadow-slate-900/15 transition-transform hover:-translate-y-0.5 sm:h-12 sm:w-12';
 @endphp
 
-<div
-    class="fixed right-4 bottom-24 z-40 flex flex-col items-center gap-2 sm:right-5 sm:bottom-6"
+<nav
+    class="fixed right-5 bottom-6 z-40 hidden flex-col items-center gap-2 md:flex"
     x-data="{ showTop: false }"
     @scroll.window="showTop = window.scrollY > 400"
     aria-label="{{ $messages['floating_support'] ?? 'Quick support' }}"
@@ -70,4 +70,4 @@
             <path d="M12 19V5M5 12l7-7 7 7" />
         </svg>
     </button>
-</div>
+</nav>

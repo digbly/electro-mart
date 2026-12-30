@@ -38,6 +38,7 @@ class CollectionController extends FrontendController
         return $this->render('frontend.pages.catalog', [
             'heading' => $card['name'],
             'subheading' => $card['description'],
+            'metaDescription' => $card['description'],
             'category' => $card,
             'products' => $products->toArray(),
             'categories' => CategoryPresenter::all(),

@@ -7,7 +7,7 @@
     $cart = $cart ?? ['count' => 0, 'items' => []];
     $cartCount = (int) ($cart['count'] ?? 0);
 
-    $announcement = (string) (theme_setting('announcement') ?? '');
+    $announcement = \App\Support\ThemeCopy::get('announcement');
     $hotline = (string) (theme_setting('hotline') ?? '');
     $hotlineHours = (string) (theme_setting('hotline_hours') ?? '');
     $hotlineTel = preg_replace('/[^0-9+]/', '', $hotline);
@@ -49,7 +49,7 @@
 
     {{-- Main header row --}}
     <div class="border-b border-slate-100">
-        <div class="mx-auto flex max-w-[1240px] items-center gap-3 px-4 py-3 sm:px-6 lg:gap-5">
+        <div class="mx-auto flex max-w-[1240px] items-center gap-3 px-4 py-2.5 sm:px-6 lg:gap-5">
             <a href="{{ home_url() }}" class="flex shrink-0 items-center gap-2" aria-label="{{ $siteName }}">
                 <img
                     src="{{ $siteLogo ?: asset('images/electro-mart/logo.svg') }}"
@@ -67,7 +67,7 @@
                         name="q"
                         value="{{ request()->query('q', '') }}"
                         placeholder="{{ $messages['search_placeholder'] ?? 'Search products...' }}"
-                        class="w-full rounded-xl border-2 border-slate-200 bg-slate-50 py-2.5 pl-4 pr-12 text-sm text-slate-700 transition-colors placeholder:text-slate-400 focus:border-brand-red focus:bg-white focus:outline-none"
+                        class="w-full rounded-xl border-2 border-slate-200 bg-slate-50 py-2.5 pl-4 pr-12 text-sm text-slate-700 transition-colors placeholder:text-slate-500 focus:border-brand-red focus:bg-white focus:outline-none"
                     >
                     <button
                         type="submit"
@@ -93,18 +93,18 @@
                         <span class="text-[11px] font-medium uppercase tracking-wide text-slate-500">{{ $messages['hotline_label'] ?? 'Hotline' }}</span>
                         <span class="text-sm font-extrabold text-brand-red">{{ $hotline }}</span>
                         @if ($hotlineHours !== '')
-                            <span class="text-[10px] text-slate-400">{{ $hotlineHours }}</span>
+                            <span class="text-[10px] text-slate-500">{{ $hotlineHours }}</span>
                         @endif
                     </span>
                 </a>
             @endif
 
             @if (Route::has('login'))
-                <a href="{{ home_url('login') }}" class="hidden shrink-0 items-center gap-1.5 rounded-xl px-2 py-2 text-sm font-semibold text-brand-navy transition-colors hover:text-brand-red sm:inline-flex">
+                <a href="{{ home_url('login') }}" class="hidden shrink-0 items-center gap-1.5 rounded-xl px-2 py-2 text-sm font-semibold text-brand-navy transition-colors hover:text-brand-red sm:inline-flex" aria-label="{{ $messages['login'] ?? 'Sign in' }}">
                     <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                         <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8Z" />
                     </svg>
-                    <span class="hidden 2xl:inline">{{ $messages['login'] ?? 'Sign in' }}</span>
+                    <span class="hidden xl:inline">{{ $messages['login'] ?? 'Sign in' }}</span>
                 </a>
             @endif
 
@@ -112,7 +112,7 @@
                 type="button"
                 x-data="{}"
                 @click="$dispatch('open-cart')"
-                class="relative ml-auto inline-flex shrink-0 items-center gap-2 rounded-xl border-2 border-brand-red/15 bg-red-50 px-3 py-2 text-brand-red transition-colors hover:border-brand-red hover:bg-brand-red hover:text-white sm:ml-0"
+                class="relative ml-auto inline-flex shrink-0 items-center gap-2 rounded-xl border-2 border-brand-red/15 bg-red-50 px-3 py-1.5 text-brand-red transition-colors hover:border-brand-red hover:bg-brand-red hover:text-white sm:ml-0"
                 aria-label="{{ $messages['cart_title'] ?? 'Your cart' }} ({{ $messages['cart_count'] ?? ':count items' }}: {{ $cartCount }})"
             >
                 <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
@@ -141,7 +141,7 @@
                         name="q"
                         value="{{ request()->query('q', '') }}"
                         placeholder="{{ $messages['search_placeholder'] ?? 'Search products...' }}"
-                        class="w-full rounded-xl border-2 border-slate-200 bg-slate-50 py-2.5 pl-4 pr-12 text-sm text-slate-700 transition-colors placeholder:text-slate-400 focus:border-brand-red focus:bg-white focus:outline-none"
+                        class="w-full rounded-xl border-2 border-slate-200 bg-slate-50 py-2.5 pl-4 pr-12 text-sm text-slate-700 transition-colors placeholder:text-slate-500 focus:border-brand-red focus:bg-white focus:outline-none"
                     >
                     <button
                         type="submit"

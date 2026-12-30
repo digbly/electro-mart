@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Http\Controllers\Concerns\ListsPosts;
 use App\Support\PostPresenter;
 use Digbly\Core\Blog\Models\Category;
+use Digbly\Core\Support\SidebarRenderer;
 use Illuminate\Contracts\View\View;
 use Illuminate\Database\Eloquent\Builder;
 
@@ -34,6 +35,8 @@ class CategoryController extends FrontendController
             'posts' => $posts,
             'heading' => $translation?->name ?? $category->getKey(),
             'subheading' => $translation?->description,
+            'metaDescription' => $translation?->description,
+            'sidebarWidgets' => app(SidebarRenderer::class)->payload('sidebar'),
         ]);
     }
 }

@@ -383,4 +383,22 @@ return [
     'auth_show_password' => 'Show password',
     'auth_hide_password' => 'Hide password',
     'auth_or_continue_with' => 'Or continue with',
+
+    // Page meta & search
+    'home_title' => ':site — Smart appliances for a modern home',
+    'meta_description_default' => 'Shop TVs, audio, fridges, laundry, air care, kitchen appliances, mobile gadgets and personal care products at Electro Mart.',
+    'search_no_results_title' => 'No results for ":query"',
+    'search_no_results_hint' => 'Try a different keyword or browse all products.',
+    'search_empty_title' => 'Search our store',
+    'search_empty_hint' => 'Enter a product name, category or brand to start searching.',
+    'search_posts_heading' => 'Articles',
+    'more_categories' => 'More',
+    'more_categories_label' => 'More categories',
+
+    // Shipping labels
+    'shipping_rate_standard' => 'Standard delivery',
+    'shipping_rate_free' => 'Free shipping',
+    'shipping_type_flat' => 'Flat rate',
+    'shipping_type_free' => 'Free',
+    'shipping_type_per_item' => 'Per item',
 ];

@@ -4,7 +4,7 @@
 @endphp
 <section class="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
     <h3 class="flex items-center gap-2 border-b border-slate-100 px-5 py-3.5 text-sm font-bold uppercase tracking-wider text-[#0d2c7e]">
-        <svg class="h-4 w-4 text-[#ee1926]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <svg class="h-4 w-4 text-[#d41420]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
             <path d="M3 7h18M3 12h18M3 17h18" />
         </svg>
         {{ $widget['label'] ?? '' }}
@@ -17,7 +17,7 @@
             <ul class="space-y-1">
                 @foreach ($categories as $category)
                     <li>
-                        <a href="{{ $category['url'] ?? '#' }}" class="flex items-center justify-between gap-2 rounded-lg px-2.5 py-2 text-sm text-slate-600 transition-colors hover:bg-[#f5f6f8] hover:text-[#ee1926]">
+                        <a href="{{ $category['url'] ?? '#' }}" class="flex items-center justify-between gap-2 rounded-lg px-2.5 py-2 text-sm text-slate-600 transition-colors hover:bg-[#f5f6f8] hover:text-[#d41420]">
                             <span>{{ $category['name'] }}</span>
                             @if (is_numeric($category['posts_count'] ?? null))
                                 <span class="rounded-full bg-[#0d2c7e]/10 px-2 py-0.5 text-xs font-semibold text-[#0d2c7e]">{{ $category['posts_count'] }}</span>

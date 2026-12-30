@@ -57,7 +57,7 @@
 
     @if (! empty($providers))
         <div class="mt-6">
-            <p class="mb-3 text-center text-xs font-semibold uppercase tracking-wider text-slate-400">
+            <p class="mb-3 text-center text-xs font-semibold uppercase tracking-wider text-slate-500">
                 {{ __('frontend.auth_or_continue_with') }}
             </p>
             <div class="grid grid-cols-2 gap-3">

@@ -16,18 +16,18 @@
         $selectedShipping = old('shipping_rate_id', $shippingRates[0]['id'] ?? null);
         $selectedPayment = old('payment_method_id', $paymentMethods[0]['id'] ?? null);
         $noPaymentMethods = count($paymentMethods) === 0;
-        $inputClass = 'w-full rounded-lg border border-slate-200 bg-white px-3 py-2.5 text-sm text-slate-800 placeholder:text-slate-400 focus:border-[#ee1926] focus:outline-none focus:ring-2 focus:ring-[#ee1926]/20';
+        $inputClass = 'w-full rounded-lg border border-slate-200 bg-white px-3 py-2.5 text-sm text-slate-800 placeholder:text-slate-500 focus:border-[#d41420] focus:outline-none focus:ring-2 focus:ring-[#d41420]/20';
         $labelClass = 'block text-sm font-medium text-slate-700';
     @endphp
 
     <nav aria-label="{{ $messages['breadcrumb'] ?? 'Breadcrumb' }}" class="mb-4 text-sm text-slate-500">
         <ol class="flex flex-wrap items-center gap-2">
             <li>
-                <a href="{{ home_url() }}" class="transition hover:text-[#ee1926]">{{ $messages['home'] ?? 'Home' }}</a>
+                <a href="{{ home_url() }}" class="transition hover:text-[#d41420]">{{ $messages['home'] ?? 'Home' }}</a>
             </li>
             <li aria-hidden="true" class="text-slate-300">/</li>
             <li>
-                <a href="{{ home_url('cart', $locale) }}" class="transition hover:text-[#ee1926]">{{ $messages['cart'] ?? 'Cart' }}</a>
+                <a href="{{ home_url('cart', $locale) }}" class="transition hover:text-[#d41420]">{{ $messages['cart'] ?? 'Cart' }}</a>
             </li>
             <li aria-hidden="true" class="text-slate-300">/</li>
             <li aria-current="page" class="font-medium text-slate-900">{{ $messages['checkout_title'] ?? 'Checkout' }}</li>
@@ -49,7 +49,7 @@
         <section class="rounded-xl bg-white p-8 text-center shadow-sm ring-1 ring-slate-200 sm:p-12">
             <h2 class="text-xl font-bold text-slate-900">{{ $messages['cart_empty'] ?? 'Your cart is empty.' }}</h2>
             <p class="mx-auto mt-2 max-w-md text-sm text-slate-500">{{ $messages['cart_empty_description'] ?? 'Explore our products and add your favourites to the cart.' }}</p>
-            <a href="{{ home_url('collections/all', $locale) }}" class="mt-6 inline-flex items-center gap-2 rounded-xl bg-[#ee1926] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#d41420]">
+            <a href="{{ home_url('collections/all', $locale) }}" class="mt-6 inline-flex items-center gap-2 rounded-xl bg-[#d41420] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#b0101a]">
                 {{ $messages['continue_shopping'] ?? 'Continue shopping' }}
             </a>
         </section>
@@ -58,7 +58,7 @@
             @csrf
 
             @if ($errors->any())
-                <div class="mb-5 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-[#ee1926]" role="alert">
+                <div class="mb-5 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-[#d41420]" role="alert">
                     <p class="font-semibold">{{ $messages['error'] ?? 'Please check the information below.' }}</p>
                     <ul class="mt-1.5 list-inside list-disc space-y-0.5">
                         @foreach ($errors->all() as $error)
@@ -73,7 +73,7 @@
                     {{-- Delivery details --}}
                     <section class="rounded-xl bg-white p-5 shadow-sm ring-1 ring-slate-200 sm:p-6" aria-labelledby="checkout-billing-heading">
                         <h2 id="checkout-billing-heading" class="mb-4 flex items-center gap-2 text-lg font-bold text-slate-900">
-                            <svg class="h-5 w-5 text-[#ee1926]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                            <svg class="h-5 w-5 text-[#d41420]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                                 <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
                                 <circle cx="12" cy="10" r="3" />
                             </svg>
@@ -82,74 +82,74 @@
 
                         <div class="grid gap-4 sm:grid-cols-2">
                             <div>
-                                <label for="customer_name" class="{{ $labelClass }}">{{ $messages['customer_name'] ?? 'Full name' }} <span class="text-[#ee1926]">*</span></label>
-                                <input id="customer_name" type="text" name="customer_name" value="{{ old('customer_name') }}" required autocomplete="name" class="mt-1.5 {{ $inputClass }} @error('customer_name') border-[#ee1926] @enderror">
+                                <label for="customer_name" class="{{ $labelClass }}">{{ $messages['customer_name'] ?? 'Full name' }} <span class="text-[#d41420]">*</span></label>
+                                <input id="customer_name" type="text" name="customer_name" value="{{ old('customer_name') }}" required autocomplete="name" class="mt-1.5 {{ $inputClass }} @error('customer_name') border-[#d41420] @enderror">
                                 @error('customer_name')
-                                    <p class="mt-1 text-xs text-[#ee1926]">{{ $message }}</p>
+                                    <p class="mt-1 text-xs text-[#d41420]">{{ $message }}</p>
                                 @enderror
                             </div>
 
                             <div>
-                                <label for="customer_phone" class="{{ $labelClass }}">{{ $messages['customer_phone'] ?? 'Phone number' }} <span class="text-[#ee1926]">*</span></label>
-                                <input id="customer_phone" type="tel" name="customer_phone" value="{{ old('customer_phone') }}" required autocomplete="tel" class="mt-1.5 {{ $inputClass }} @error('customer_phone') border-[#ee1926] @enderror">
+                                <label for="customer_phone" class="{{ $labelClass }}">{{ $messages['customer_phone'] ?? 'Phone number' }} <span class="text-[#d41420]">*</span></label>
+                                <input id="customer_phone" type="tel" name="customer_phone" value="{{ old('customer_phone') }}" required autocomplete="tel" class="mt-1.5 {{ $inputClass }} @error('customer_phone') border-[#d41420] @enderror">
                                 @error('customer_phone')
-                                    <p class="mt-1 text-xs text-[#ee1926]">{{ $message }}</p>
+                                    <p class="mt-1 text-xs text-[#d41420]">{{ $message }}</p>
                                 @enderror
                             </div>
 
                             <div class="sm:col-span-2">
-                                <label for="customer_email" class="{{ $labelClass }}">{{ $messages['customer_email'] ?? 'Email' }} <span class="text-[#ee1926]">*</span></label>
-                                <input id="customer_email" type="email" name="customer_email" value="{{ old('customer_email') }}" required autocomplete="email" class="mt-1.5 {{ $inputClass }} @error('customer_email') border-[#ee1926] @enderror">
+                                <label for="customer_email" class="{{ $labelClass }}">{{ $messages['customer_email'] ?? 'Email' }} <span class="text-[#d41420]">*</span></label>
+                                <input id="customer_email" type="email" name="customer_email" value="{{ old('customer_email') }}" required autocomplete="email" class="mt-1.5 {{ $inputClass }} @error('customer_email') border-[#d41420] @enderror">
                                 @error('customer_email')
-                                    <p class="mt-1 text-xs text-[#ee1926]">{{ $message }}</p>
+                                    <p class="mt-1 text-xs text-[#d41420]">{{ $message }}</p>
                                 @enderror
                             </div>
 
                             <div class="sm:col-span-2">
-                                <label for="customer_address" class="{{ $labelClass }}">{{ $messages['customer_address'] ?? 'Address' }} <span class="text-[#ee1926]">*</span></label>
-                                <input id="customer_address" type="text" name="customer_address" value="{{ old('customer_address') }}" required autocomplete="street-address" class="mt-1.5 {{ $inputClass }} @error('customer_address') border-[#ee1926] @enderror">
+                                <label for="customer_address" class="{{ $labelClass }}">{{ $messages['customer_address'] ?? 'Address' }} <span class="text-[#d41420]">*</span></label>
+                                <input id="customer_address" type="text" name="customer_address" value="{{ old('customer_address') }}" required autocomplete="street-address" class="mt-1.5 {{ $inputClass }} @error('customer_address') border-[#d41420] @enderror">
                                 @error('customer_address')
-                                    <p class="mt-1 text-xs text-[#ee1926]">{{ $message }}</p>
+                                    <p class="mt-1 text-xs text-[#d41420]">{{ $message }}</p>
                                 @enderror
                             </div>
 
                             <div>
                                 <label for="shipping_country" class="{{ $labelClass }}">{{ $messages['country'] ?? 'Country' }}</label>
-                                <input id="shipping_country" type="text" name="shipping_country" value="{{ old('shipping_country', $defaultCountry) }}" maxlength="2" autocomplete="country" class="mt-1.5 uppercase {{ $inputClass }} @error('shipping_country') border-[#ee1926] @enderror">
+                                <input id="shipping_country" type="text" name="shipping_country" value="{{ old('shipping_country', $defaultCountry) }}" maxlength="2" autocomplete="country" class="mt-1.5 uppercase {{ $inputClass }} @error('shipping_country') border-[#d41420] @enderror">
                                 @error('shipping_country')
-                                    <p class="mt-1 text-xs text-[#ee1926]">{{ $message }}</p>
+                                    <p class="mt-1 text-xs text-[#d41420]">{{ $message }}</p>
                                 @enderror
                             </div>
 
                             <div>
                                 <label for="shipping_region" class="{{ $labelClass }}">{{ $messages['region'] ?? 'Region / Province' }}</label>
-                                <input id="shipping_region" type="text" name="shipping_region" value="{{ old('shipping_region') }}" autocomplete="address-level1" class="mt-1.5 {{ $inputClass }} @error('shipping_region') border-[#ee1926] @enderror">
+                                <input id="shipping_region" type="text" name="shipping_region" value="{{ old('shipping_region') }}" autocomplete="address-level1" class="mt-1.5 {{ $inputClass }} @error('shipping_region') border-[#d41420] @enderror">
                                 @error('shipping_region')
-                                    <p class="mt-1 text-xs text-[#ee1926]">{{ $message }}</p>
+                                    <p class="mt-1 text-xs text-[#d41420]">{{ $message }}</p>
                                 @enderror
                             </div>
 
                             <div>
                                 <label for="shipping_city" class="{{ $labelClass }}">{{ $messages['city'] ?? 'City / District' }}</label>
-                                <input id="shipping_city" type="text" name="shipping_city" value="{{ old('shipping_city') }}" autocomplete="address-level2" class="mt-1.5 {{ $inputClass }} @error('shipping_city') border-[#ee1926] @enderror">
+                                <input id="shipping_city" type="text" name="shipping_city" value="{{ old('shipping_city') }}" autocomplete="address-level2" class="mt-1.5 {{ $inputClass }} @error('shipping_city') border-[#d41420] @enderror">
                                 @error('shipping_city')
-                                    <p class="mt-1 text-xs text-[#ee1926]">{{ $message }}</p>
+                                    <p class="mt-1 text-xs text-[#d41420]">{{ $message }}</p>
                                 @enderror
                             </div>
 
                             <div>
                                 <label for="shipping_postcode" class="{{ $labelClass }}">{{ $messages['postal_code'] ?? 'Postal code' }}</label>
-                                <input id="shipping_postcode" type="text" name="shipping_postcode" value="{{ old('shipping_postcode') }}" autocomplete="postal-code" class="mt-1.5 {{ $inputClass }} @error('shipping_postcode') border-[#ee1926] @enderror">
+                                <input id="shipping_postcode" type="text" name="shipping_postcode" value="{{ old('shipping_postcode') }}" autocomplete="postal-code" class="mt-1.5 {{ $inputClass }} @error('shipping_postcode') border-[#d41420] @enderror">
                                 @error('shipping_postcode')
-                                    <p class="mt-1 text-xs text-[#ee1926]">{{ $message }}</p>
+                                    <p class="mt-1 text-xs text-[#d41420]">{{ $message }}</p>
                                 @enderror
                             </div>
 
                             <div class="sm:col-span-2">
                                 <label for="note" class="{{ $labelClass }}">{{ $messages['note'] ?? 'Order note' }}</label>
-                                <textarea id="note" name="note" rows="3" placeholder="{{ $messages['note_placeholder'] ?? 'Notes about your delivery (optional)' }}" class="mt-1.5 {{ $inputClass }} @error('note') border-[#ee1926] @enderror">{{ old('note') }}</textarea>
+                                <textarea id="note" name="note" rows="3" placeholder="{{ $messages['note_placeholder'] ?? 'Notes about your delivery (optional)' }}" class="mt-1.5 {{ $inputClass }} @error('note') border-[#d41420] @enderror">{{ old('note') }}</textarea>
                                 @error('note')
-                                    <p class="mt-1 text-xs text-[#ee1926]">{{ $message }}</p>
+                                    <p class="mt-1 text-xs text-[#d41420]">{{ $message }}</p>
                                 @enderror
                             </div>
                         </div>
@@ -158,7 +158,7 @@
                     {{-- Shipping method --}}
                     <section class="rounded-xl bg-white p-5 shadow-sm ring-1 ring-slate-200 sm:p-6" aria-labelledby="checkout-shipping-heading">
                         <h2 id="checkout-shipping-heading" class="mb-4 flex items-center gap-2 text-lg font-bold text-slate-900">
-                            <svg class="h-5 w-5 text-[#ee1926]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                            <svg class="h-5 w-5 text-[#d41420]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                                 <path d="M3 7h11v9H3z" />
                                 <path d="M14 10h4l3 3v3h-7z" />
                                 <circle cx="7" cy="18" r="1.5" />
@@ -174,13 +174,13 @@
                                 <legend class="sr-only">{{ $messages['shipping_method'] ?? 'Shipping method' }}</legend>
                                 @foreach ($shippingRates as $rate)
                                     @php $rateId = (string) $rate['id']; $checked = (string) $selectedShipping === $rateId; @endphp
-                                    <label class="flex cursor-pointer items-center justify-between gap-4 rounded-xl border px-4 py-3 transition {{ $checked ? 'border-[#ee1926] bg-red-50/50' : 'border-slate-200 hover:border-slate-300' }}">
+                                    <label class="flex cursor-pointer items-center justify-between gap-4 rounded-xl border px-4 py-3 transition {{ $checked ? 'border-[#d41420] bg-red-50/50' : 'border-slate-200 hover:border-slate-300' }}">
                                         <span class="flex items-start gap-3">
-                                            <input type="radio" name="shipping_rate_id" value="{{ $rateId }}" @checked($checked) class="mt-0.5 h-4 w-4 accent-[#ee1926]" required>
+                                            <input type="radio" name="shipping_rate_id" value="{{ $rateId }}" @checked($checked) class="mt-0.5 h-4 w-4 accent-[#d41420]" required>
                                             <span>
                                                 <span class="block text-sm font-semibold text-slate-900">{{ $rate['name'] }}</span>
                                                 @if (! empty($rate['type']))
-                                                    <span class="mt-0.5 block text-xs text-slate-500">{{ $rate['type'] }}</span>
+                                                    <span class="mt-0.5 block text-xs text-slate-500">{{ $rate['type_label'] ?? $rate['type'] }}</span>
                                                 @endif
                                             </span>
                                         </span>
@@ -189,7 +189,7 @@
                                 @endforeach
                             </fieldset>
                             @error('shipping_rate_id')
-                                <p class="mt-2 text-xs text-[#ee1926]">{{ $message }}</p>
+                                <p class="mt-2 text-xs text-[#d41420]">{{ $message }}</p>
                             @enderror
                         @endif
                     </section>
@@ -197,7 +197,7 @@
                     {{-- Payment method --}}
                     <section class="rounded-xl bg-white p-5 shadow-sm ring-1 ring-slate-200 sm:p-6" aria-labelledby="checkout-payment-heading">
                         <h2 id="checkout-payment-heading" class="mb-4 flex items-center gap-2 text-lg font-bold text-slate-900">
-                            <svg class="h-5 w-5 text-[#ee1926]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                            <svg class="h-5 w-5 text-[#d41420]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                                 <rect x="2" y="5" width="20" height="14" rx="2" />
                                 <path d="M2 10h20" />
                             </svg>
@@ -205,14 +205,14 @@
                         </h2>
 
                         @if ($noPaymentMethods)
-                            <p class="rounded-lg bg-red-50 px-3.5 py-3 text-sm font-medium text-[#ee1926]">{{ $messages['no_payment_methods'] ?? 'No payment methods are available right now.' }}</p>
+                            <p class="rounded-lg bg-red-50 px-3.5 py-3 text-sm font-medium text-[#d41420]">{{ $messages['no_payment_methods'] ?? 'No payment methods are available right now.' }}</p>
                         @else
                             <fieldset class="space-y-2.5">
                                 <legend class="sr-only">{{ $messages['payment_method'] ?? 'Payment method' }}</legend>
                                 @foreach ($paymentMethods as $method)
                                     @php $methodId = (string) $method['id']; $checked = (string) $selectedPayment === $methodId; @endphp
-                                    <label class="flex cursor-pointer items-start gap-3 rounded-xl border px-4 py-3 transition {{ $checked ? 'border-[#ee1926] bg-red-50/50' : 'border-slate-200 hover:border-slate-300' }}">
-                                        <input type="radio" name="payment_method_id" value="{{ $methodId }}" @checked($checked) class="mt-0.5 h-4 w-4 accent-[#ee1926]" required>
+                                    <label class="flex cursor-pointer items-start gap-3 rounded-xl border px-4 py-3 transition {{ $checked ? 'border-[#d41420] bg-red-50/50' : 'border-slate-200 hover:border-slate-300' }}">
+                                        <input type="radio" name="payment_method_id" value="{{ $methodId }}" @checked($checked) class="mt-0.5 h-4 w-4 accent-[#d41420]" required>
                                         <span class="min-w-0">
                                             <span class="block text-sm font-semibold text-slate-900">{{ $method['name'] }}</span>
                                             @if (! empty($method['instructions']))
@@ -223,7 +223,7 @@
                                 @endforeach
                             </fieldset>
                             @error('payment_method_id')
-                                <p class="mt-2 text-xs text-[#ee1926]">{{ $message }}</p>
+                                <p class="mt-2 text-xs text-[#d41420]">{{ $message }}</p>
                             @enderror
                         @endif
                     </section>
@@ -256,7 +256,7 @@
                                         <span class="absolute -right-0 -top-0 inline-flex h-5 min-w-5 items-center justify-center rounded-bl-lg bg-[#0d2c7e] px-1 text-[11px] font-bold text-white">{{ (int) $item['quantity'] }}</span>
                                     </a>
                                     <div class="min-w-0 flex-1">
-                                        <a href="{{ $itemUrl }}" class="line-clamp-2 text-sm font-medium text-slate-800 transition hover:text-[#ee1926]">{{ $item['name'] }}</a>
+                                        <a href="{{ $itemUrl }}" class="line-clamp-2 text-sm font-medium text-slate-800 transition hover:text-[#d41420]">{{ $item['name'] }}</a>
                                         @if (! empty($item['variant_label']))
                                             <p class="mt-0.5 text-xs text-slate-500">{{ $item['variant_label'] }}</p>
                                         @endif
@@ -274,7 +274,7 @@
                             </div>
 
                             @if ($discount > 0)
-                                <div class="flex items-center justify-between gap-4 text-[#ee1926]">
+                                <div class="flex items-center justify-between gap-4 text-[#d41420]">
                                     <dt class="flex flex-wrap items-center gap-1.5">
                                         <span>{{ $messages['discount'] ?? 'Discount' }}</span>
                                         @if (! empty($cartSummary['coupon_code']))
@@ -287,14 +287,14 @@
 
                             <div class="flex items-center justify-between gap-4 border-t border-dashed border-slate-200 pt-3">
                                 <dt class="text-base font-bold text-slate-900">{{ $messages['total'] ?? 'Total' }}</dt>
-                                <dd class="text-lg font-bold text-[#ee1926]">{{ $cartSummary['total_formatted'] ?? '0₫' }}</dd>
+                                <dd class="text-lg font-bold text-[#d41420]">{{ $cartSummary['total_formatted'] ?? '0₫' }}</dd>
                             </div>
                         </dl>
 
                         <button
                             type="submit"
                             @disabled($noPaymentMethods)
-                            class="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#ee1926] px-5 py-3.5 text-sm font-semibold text-white transition hover:bg-[#d41420] disabled:cursor-not-allowed disabled:opacity-50"
+                            class="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#d41420] px-5 py-3.5 text-sm font-semibold text-white transition hover:bg-[#b0101a] disabled:cursor-not-allowed disabled:opacity-50"
                         >
                             <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                                 <path d="M5 12h14" />

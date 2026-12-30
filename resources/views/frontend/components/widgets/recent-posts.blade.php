@@ -4,7 +4,7 @@
 @endphp
 <section class="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
     <h3 class="flex items-center gap-2 border-b border-slate-100 px-5 py-3.5 text-sm font-bold uppercase tracking-wider text-[#0d2c7e]">
-        <svg class="h-4 w-4 text-[#ee1926]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <svg class="h-4 w-4 text-[#d41420]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
             <path d="M12 20h9" />
             <path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z" />
         </svg>
@@ -19,11 +19,11 @@
                 @foreach ($posts as $post)
                     <li>
                         <a href="{{ $post['url'] ?? '#' }}" class="group flex gap-3 rounded-lg px-2.5 py-2 transition-colors hover:bg-[#f5f6f8]">
-                            <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#ee1926]" aria-hidden="true"></span>
+                            <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#d41420]" aria-hidden="true"></span>
                             <span class="min-w-0">
-                                <span class="block text-sm font-semibold leading-5 text-slate-700 transition-colors group-hover:text-[#ee1926]">{{ $post['title'] }}</span>
+                                <span class="block text-sm font-semibold leading-5 text-slate-700 transition-colors group-hover:text-[#d41420]">{{ $post['title'] }}</span>
                                 @if (! empty($post['created_at']))
-                                    <time datetime="{{ $post['created_at'] }}" class="mt-0.5 block text-xs text-slate-400">{{ \Illuminate\Support\Carbon::parse($post['created_at'])->format('M j, Y') }}</time>
+                                    <time datetime="{{ $post['created_at'] }}" class="mt-0.5 block text-xs text-slate-500">{{ \Illuminate\Support\Carbon::parse($post['created_at'])->format(app()->getLocale() === 'vi' ? 'd/m/Y' : 'M j, Y') }}</time>
                                 @endif
                             </span>
                         </a>
