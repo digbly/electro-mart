@@ -262,6 +262,8 @@
                     @endif
                 </p>
                 <div class="flex flex-wrap items-center gap-4">
+                    @include('frontend.components.language-switcher', ['variant' => 'dark'])
+
                     <a href="{{ home_url() }}" class="inline-flex items-center gap-1.5 font-semibold text-slate-200 transition-colors hover:text-brand-gold">
                         <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                             <path d="M19 12H5M12 19l-7-7 7-7" />

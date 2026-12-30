@@ -175,6 +175,13 @@
                             <path d="m9 6 6 6-6 6" />
                         </svg>
                     </a>
+
+                    <div class="mt-4 border-t border-slate-200 pt-3">
+                        <p class="px-3 pb-1.5 text-xs font-bold uppercase tracking-wider text-slate-500">{{ $messages['language'] ?? 'Language' }}</p>
+                        <div class="px-2">
+                            @include('frontend.components.language-switcher', ['variant' => 'light'])
+                        </div>
+                    </div>
                 </div>
             </nav>
         </div>

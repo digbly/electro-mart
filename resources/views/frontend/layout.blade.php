@@ -18,6 +18,20 @@
 
         <title>@hasSection('title')@yield('title')@else{{ $siteName }}@endif</title>
 
+        @php
+            $localeAlternates = \App\Support\LocalizedUrl::alternateLinks();
+            $defaultLocale = \App\Support\LocalizedUrl::defaultLocale();
+        @endphp
+        @foreach ($localeAlternates as $alternateCode => $alternateUrl)
+            <link rel="alternate" hreflang="{{ str_replace('_', '-', (string) $alternateCode) }}" href="{{ $alternateUrl }}">
+        @endforeach
+        @if (isset($localeAlternates[$defaultLocale]))
+            <link rel="alternate" hreflang="x-default" href="{{ $localeAlternates[$defaultLocale] }}">
+        @endif
+        @if (isset($localeAlternates[app()->getLocale()]))
+            <link rel="canonical" href="{{ $localeAlternates[app()->getLocale()] }}">
+        @endif
+
         {{-- Pages, including 404, must still render before the assets are built. --}}
         @if (is_file(public_path('hot')) || is_file(public_path('build/manifest.json')))
             @vite(['resources/js/frontend.js'])

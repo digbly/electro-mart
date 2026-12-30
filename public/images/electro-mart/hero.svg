@@ -1,1 +1,102 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 480" width="1200" height="480" role="img"><defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#eef3ff"/><stop offset="1" stop-color="#dfe8ff"/></linearGradient><linearGradient id="screen" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0d2c7e"/><stop offset="1" stop-color="#1d4ed8"/></linearGradient></defs><rect width="1200" height="480" fill="url(#bg)"/><circle cx="960" cy="120" r="150" fill="#f6b21b" opacity="0.22"/><circle cx="1080" cy="380" r="190" fill="#ee1926" opacity="0.10"/><circle cx="670" cy="400" r="90" fill="#0d2c7e" opacity="0.08"/><rect x="70" y="70" width="150" height="34" rx="17" fill="#ee1926" opacity="0.12"/><text x="145" y="93" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" fill="#ee1926">NEW SEASON DEALS</text><text x="70" y="170" font-family="Arial, Helvetica, sans-serif" font-size="54" font-weight="800" fill="#10203f">Smart appliances</text><text x="70" y="230" font-family="Arial, Helvetica, sans-serif" font-size="54" font-weight="800" fill="#0d2c7e">for a modern home</text><text x="70" y="280" font-family="Arial, Helvetica, sans-serif" font-size="21" fill="#6b7a99">TVs, speakers, fridges, laundry and more — delivered to your door.</text><rect x="70" y="318" width="200" height="54" rx="27" fill="#ee1926"/><text x="170" y="352" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" fill="#ffffff">Shop all deals</text><rect x="286" y="318" width="190" height="54" rx="27" fill="none" stroke="#0d2c7e" stroke-width="2"/><text x="381" y="352" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" fill="#0d2c7e">0% Installment</text><rect x="610" y="96" width="300" height="184" rx="14" fill="#10203f"/><rect x="622" y="108" width="276" height="160" rx="6" fill="url(#screen)"/><rect x="652" y="136" width="116" height="14" rx="7" fill="#ffffff" opacity="0.85"/><rect x="652" y="160" width="80" height="10" rx="5" fill="#ffffff" opacity="0.45"/><rect x="652" y="184" width="60" height="10" rx="5" fill="#ffffff" opacity="0.45"/><circle cx="822" cy="196" r="36" fill="#f6b21b"/><path d="M808 180 L836 196 L808 212 Z" fill="#ee1926"/><rect x="734" y="280" width="52" height="20" fill="#10203f"/><rect x="692" y="300" width="136" height="12" rx="6" fill="#10203f"/><rect x="940" y="300" width="190" height="42" rx="21" fill="#0d2c7e"/><circle cx="980" cy="321" r="10" fill="#ffffff" opacity="0.35"/><circle cx="1004" cy="321" r="10" fill="#ee1926"/><circle cx="1090" cy="321" r="10" fill="#ffffff" opacity="0.35"/><rect x="948" y="118" width="94" height="164" rx="12" fill="#ffffff" stroke="#0d2c7e" stroke-width="4"/><line x1="948" y1="182" x2="1042" y2="182" stroke="#0d2c7e" stroke-width="4"/><rect x="1024" y="142" width="6" height="26" rx="3" fill="#ee1926"/><rect x="1024" y="194" width="6" height="30" rx="3" fill="#ee1926"/><rect x="958" y="128" width="74" height="6" rx="3" fill="#f6b21b" opacity="0.8"/><rect x="1074" y="250" width="86" height="96" rx="10" fill="#ffffff" stroke="#0d2c7e" stroke-width="4"/><rect x="1086" y="262" width="24" height="8" rx="4" fill="#ee1926"/><circle cx="1117" cy="304" r="26" fill="#dbe6fb" stroke="#0d2c7e" stroke-width="4"/><circle cx="1117" cy="304" r="15" fill="#0d2c7e" opacity="0.15"/><rect x="560" y="414" width="70" height="10" rx="5" fill="#f6b21b"/><rect x="584" y="392" width="22" height="22" rx="6" fill="#ee1926" opacity="0.5"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 480" width="1200" height="480" role="img">
+    <defs>
+        <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#0d2c7e"/>
+            <stop offset="0.55" stop-color="#102a73"/>
+            <stop offset="1" stop-color="#091c50"/>
+        </linearGradient>
+        <linearGradient id="screen" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#2f6df6"/>
+            <stop offset="1" stop-color="#0e2a76"/>
+        </linearGradient>
+        <linearGradient id="appliance" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#f8fafc"/>
+            <stop offset="1" stop-color="#cbd5e1"/>
+        </linearGradient>
+        <radialGradient id="goldGlow" cx="0.5" cy="0.5" r="0.5">
+            <stop offset="0" stop-color="#f6b21b" stop-opacity="0.34"/>
+            <stop offset="1" stop-color="#f6b21b" stop-opacity="0"/>
+        </radialGradient>
+        <radialGradient id="redGlow" cx="0.5" cy="0.5" r="0.5">
+            <stop offset="0" stop-color="#ee1926" stop-opacity="0.30"/>
+            <stop offset="1" stop-color="#ee1926" stop-opacity="0"/>
+        </radialGradient>
+    </defs>
+
+    <rect width="1200" height="480" fill="url(#bg)"/>
+
+    <!-- Decorative light fields on the right half -->
+    <circle cx="1010" cy="90" r="260" fill="url(#goldGlow)"/>
+    <circle cx="1110" cy="410" r="320" fill="url(#redGlow)"/>
+    <circle cx="820" cy="440" r="200" fill="#1d4ed8" opacity="0.18"/>
+
+    <!-- Faint diagonal accents -->
+    <g stroke="#ffffff" stroke-opacity="0.06" stroke-width="2" fill="none">
+        <path d="M540 480 L1040 0"/>
+        <path d="M620 480 L1120 0"/>
+        <path d="M700 480 L1200 0"/>
+    </g>
+
+    <!-- Smart TV -->
+    <g>
+        <rect x="690" y="96" width="330" height="204" rx="16" fill="#071a48" stroke="#33559f" stroke-width="4"/>
+        <rect x="706" y="112" width="298" height="172" rx="8" fill="url(#screen)"/>
+        <rect x="730" y="136" width="142" height="14" rx="7" fill="#ffffff" opacity="0.78"/>
+        <rect x="730" y="162" width="96" height="10" rx="5" fill="#ffffff" opacity="0.38"/>
+        <rect x="730" y="184" width="72" height="10" rx="5" fill="#ffffff" opacity="0.28"/>
+        <circle cx="942" cy="200" r="42" fill="#f6b21b"/>
+        <path d="M928 180 L962 200 L928 220 Z" fill="#ee1926"/>
+        <rect x="834" y="300" width="42" height="20" fill="#071a48"/>
+        <rect x="786" y="320" width="138" height="12" rx="6" fill="#071a48"/>
+    </g>
+
+    <!-- Soundbar -->
+    <g>
+        <rect x="930" y="332" width="230" height="44" rx="22" fill="#e2e8f0"/>
+        <circle cx="972" cy="354" r="11" fill="#0d2c7e" opacity="0.35"/>
+        <circle cx="1000" cy="354" r="11" fill="#ee1926"/>
+        <circle cx="1098" cy="354" r="11" fill="#0d2c7e" opacity="0.35"/>
+        <rect x="1014" y="349" width="58" height="10" rx="5" fill="#94a3b8" opacity="0.55"/>
+    </g>
+
+    <!-- Refrigerator -->
+    <g>
+        <rect x="1062" y="112" width="108" height="214" rx="16" fill="url(#appliance)" stroke="#1e3a8a" stroke-width="4"/>
+        <line x1="1062" y1="196" x2="1170" y2="196" stroke="#1e3a8a" stroke-width="4"/>
+        <rect x="1138" y="140" width="6" height="28" rx="3" fill="#ee1926"/>
+        <rect x="1138" y="210" width="6" height="34" rx="3" fill="#ee1926"/>
+        <rect x="1078" y="128" width="52" height="6" rx="3" fill="#f6b21b" opacity="0.7"/>
+    </g>
+
+    <!-- Washing machine -->
+    <g>
+        <rect x="530" y="278" width="126" height="146" rx="16" fill="url(#appliance)" stroke="#1e3a8a" stroke-width="4"/>
+        <rect x="546" y="294" width="28" height="10" rx="5" fill="#ee1926"/>
+        <circle cx="593" cy="364" r="38" fill="#dbe6fb" stroke="#0d2c7e" stroke-width="4"/>
+        <circle cx="593" cy="364" r="22" fill="#0d2c7e" opacity="0.16"/>
+        <circle cx="640" cy="299" r="5" fill="#f6b21b"/>
+    </g>
+
+    <!-- Air conditioner -->
+    <g>
+        <rect x="700" y="34" width="210" height="48" rx="18" fill="#f8fafc" opacity="0.9"/>
+        <rect x="720" y="66" width="170" height="5" rx="2.5" fill="#94a3b8"/>
+        <g stroke="#93c5fd" stroke-width="4" stroke-linecap="round" opacity="0.55" fill="none">
+            <path d="M742 98 q10 16 0 32"/>
+            <path d="M782 98 q10 16 0 32"/>
+            <path d="M822 98 q10 16 0 32"/>
+            <path d="M862 98 q10 16 0 32"/>
+        </g>
+    </g>
+
+    <!-- Small speaker -->
+    <g>
+        <rect x="380" y="346" width="84" height="94" rx="14" fill="#10203f" stroke="#33559f" stroke-width="3"/>
+        <circle cx="422" cy="382" r="18" fill="#f6b21b" opacity="0.85"/>
+        <circle cx="422" cy="416" r="11" fill="#ee1926" opacity="0.85"/>
+    </g>
+
+    <!-- Bottom accent shapes -->
+    <rect x="340" y="446" width="86" height="10" rx="5" fill="#f6b21b" opacity="0.7"/>
+    <rect x="450" y="446" width="36" height="10" rx="5" fill="#ee1926" opacity="0.65"/>
+</svg>

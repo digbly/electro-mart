@@ -16,6 +16,19 @@ return [
 
     /*
     |--------------------------------------------------------------------------
+    | Locale routing fallback
+    |--------------------------------------------------------------------------
+    |
+    | Language codes are read from the languages table for the route
+    | constraint. These codes are used only when that table is not available
+    | yet (for example during installation or before test migrations run).
+    |
+    */
+
+    'fallback_locales' => ['en', 'vi'],
+
+    /*
+    |--------------------------------------------------------------------------
     | Sidebar
     |--------------------------------------------------------------------------
     |

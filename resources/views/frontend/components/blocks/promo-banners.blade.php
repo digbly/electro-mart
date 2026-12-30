@@ -21,6 +21,9 @@
                 @php
                     $bannerUrl = (string) ($banner['url'] ?? '');
                     $isExternal = str_starts_with($bannerUrl, 'http://') || str_starts_with($bannerUrl, 'https://');
+                    $bannerUrl = $bannerUrl !== '' && ! $isExternal
+                        ? (string) \App\Support\LocalizedUrl::resolve($bannerUrl)
+                        : $bannerUrl;
                     $href = $bannerUrl !== '' ? $bannerUrl : '#';
                 @endphp
 

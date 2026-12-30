@@ -9,6 +9,12 @@ use App\Http\Controllers\HomeController;
 use App\Http\Controllers\PageController;
 use App\Http\Controllers\PostController;
 use App\Http\Controllers\ProductController;
+use App\Http\Middleware\ForgetLegacyLocale;
+use App\Support\LocalizedUrl;
+use Digbly\Core\Auth\Http\Controllers\Web\ForgotPasswordController as AuthForgotPasswordController;
+use Digbly\Core\Auth\Http\Controllers\Web\LoginController as AuthLoginController;
+use Digbly\Core\Auth\Http\Controllers\Web\RegisterController as AuthRegisterController;
+use Digbly\Core\Auth\Http\Controllers\Web\ResetPasswordController as AuthResetPasswordController;
 use Digbly\Core\Http\Middleware\SetLocale;
 use Illuminate\Support\Facades\Route;
 
@@ -61,14 +67,96 @@ $frontendRoutes = function (): void {
     Route::get('/{slug}', [PageController::class, 'show'])->name('pages.show');
 };
 
+// Only configured language codes may be used as the locale segment, so
+// three-letter page slugs such as /faq are never captured as a locale.
+$localePattern = LocalizedUrl::routePattern();
+
+// Unprefixed authentication screens share the same controllers and route
+// names as the core package, but also run through SetLocale so the active
+// language always reflects the site default when no locale is prefixed.
+Route::middleware(SetLocale::class)
+    ->group(function (): void {
+        Route::get('/login', [AuthLoginController::class, 'show'])
+            ->middleware('guest:web')
+            ->name('login');
+        Route::post('/login', [AuthLoginController::class, 'store'])
+            ->middleware(['guest:web', 'throttle:login'])
+            ->name('login.attempt');
+
+        Route::get('/register', [AuthRegisterController::class, 'show'])
+            ->middleware('guest:web')
+            ->name('register');
+        Route::post('/register', [AuthRegisterController::class, 'store'])
+            ->middleware(['guest:web', 'throttle:auth']);
+
+        Route::get('/forgot-password', [AuthForgotPasswordController::class, 'show'])
+            ->middleware('guest:web')
+            ->name('password.request');
+        Route::post('/forgot-password', [AuthForgotPasswordController::class, 'store'])
+            ->middleware(['guest:web', 'throttle:auth'])
+            ->name('password.email');
+
+        Route::get('/reset-password/{token}', [AuthResetPasswordController::class, 'show'])
+            ->middleware('guest:web')
+            ->name('password.reset');
+        Route::post('/reset-password', [AuthResetPasswordController::class, 'store'])
+            ->middleware(['guest:web', 'throttle:auth'])
+            ->name('password.update');
+    });
+
+// Locale-prefixed authentication screens are registered first so they always
+// win over the storefront catch-all page route.
+Route::prefix('{locale}')
+    ->where(['locale' => $localePattern])
+    ->middleware(SetLocale::class)
+    ->name('frontend.locale.')
+    ->group(function (): void {
+        Route::get('/login', [AuthLoginController::class, 'show'])
+            ->middleware('guest:web')
+            ->name('auth.login');
+        Route::post('/login', [AuthLoginController::class, 'store'])
+            ->middleware(['guest:web', 'throttle:login'])
+            ->name('auth.login.attempt');
+
+        Route::get('/register', [AuthRegisterController::class, 'show'])
+            ->middleware('guest:web')
+            ->name('auth.register');
+        Route::post('/register', [AuthRegisterController::class, 'store'])
+            ->middleware(['guest:web', 'throttle:auth'])
+            ->name('auth.register.store');
+
+        Route::get('/forgot-password', [AuthForgotPasswordController::class, 'show'])
+            ->middleware('guest:web')
+            ->name('auth.password.request');
+        Route::post('/forgot-password', [AuthForgotPasswordController::class, 'store'])
+            ->middleware(['guest:web', 'throttle:auth'])
+            ->name('auth.password.email');
+
+        Route::get('/reset-password/{token}', [AuthResetPasswordController::class, 'show'])
+            ->middleware('guest:web')
+            ->name('auth.password.reset');
+        Route::post('/reset-password', [AuthResetPasswordController::class, 'store'])
+            ->middleware(['guest:web', 'throttle:auth'])
+            ->name('auth.password.update');
+    });
+
 // Locale-prefixed routes are registered first so a two-letter page slug can
 // never shadow a language segment.
 Route::prefix('{locale}')
-    ->where(['locale' => '[A-Za-z]{2,3}([_-][A-Za-z]{2,4})?'])
+    ->where(['locale' => $localePattern])
     ->middleware(SetLocale::class)
     ->name('frontend.locale.')
     ->group($frontendRoutes);
 
 Route::middleware(SetLocale::class)
     ->name('frontend.')
+    ->group($frontendRoutes);
+
+// Backwards-compatible fallback for non-configured locale segments. It uses
+// its own placeholder name so it never overwrites the constrained locale
+// routes, and it is registered last so /faq and other slugs stay content.
+Route::prefix('{legacyLocale}')
+    ->where(['legacyLocale' => '(?!(?:'.$localePattern.')(?:/|$))[A-Za-z]{2,3}([_-][A-Za-z]{2,4})?'])
+    ->middleware([SetLocale::class, ForgetLegacyLocale::class])
+    ->name('frontend.legacy.')
     ->group($frontendRoutes);

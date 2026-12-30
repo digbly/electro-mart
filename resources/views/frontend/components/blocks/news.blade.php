@@ -11,7 +11,7 @@
     @include('frontend.components.section-heading', [
         'title' => $title,
         'subtitle' => $description,
-        'viewAllUrl' => home_url('categories/news'),
+        'viewAllUrl' => \App\Support\LocalizedUrl::resolve('/categories/news'),
         'viewAllLabel' => $messages['view_all'] ?? 'View all',
     ])
 

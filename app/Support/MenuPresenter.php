@@ -34,7 +34,7 @@ class MenuPresenter
         return [
             'id' => $item->getKey(),
             'label' => $item->label,
-            'url' => $item->getUrl(),
+            'url' => LocalizedUrl::resolve($item->getUrl()),
             'icon' => $item->icon,
             'target' => $item->target,
             'children' => self::items($children),

@@ -12,7 +12,7 @@
     if (str_starts_with($ctaUrl, 'http://') || str_starts_with($ctaUrl, 'https://')) {
         $ctaHref = $ctaUrl;
     } else {
-        $ctaHref = home_url(ltrim($ctaUrl, '/'));
+        $ctaHref = \App\Support\LocalizedUrl::resolve($ctaUrl);
     }
 @endphp
 

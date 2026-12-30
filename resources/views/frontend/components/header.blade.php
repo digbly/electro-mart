@@ -39,6 +39,10 @@
                         @endforeach
                     </nav>
                 @endif
+
+                <div class="hidden md:flex">
+                    @include('frontend.components.language-switcher', ['variant' => 'dark'])
+                </div>
             </div>
         </div>
     </div>
@@ -96,7 +100,7 @@
             @endif
 
             @if (Route::has('login'))
-                <a href="{{ route('login') }}" class="hidden shrink-0 items-center gap-1.5 rounded-xl px-2 py-2 text-sm font-semibold text-brand-navy transition-colors hover:text-brand-red sm:inline-flex">
+                <a href="{{ home_url('login') }}" class="hidden shrink-0 items-center gap-1.5 rounded-xl px-2 py-2 text-sm font-semibold text-brand-navy transition-colors hover:text-brand-red sm:inline-flex">
                     <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                         <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8Z" />
                     </svg>

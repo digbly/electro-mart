@@ -6,6 +6,7 @@ use App\Support\BrandData;
 use App\Support\CartManager;
 use App\Support\CatalogQuery;
 use App\Support\CategoryPresenter;
+use App\Support\LocalizedUrl;
 use App\Support\MenuSources\CategoryMenuSource;
 use App\Support\MenuSources\ProductMenuSource;
 use App\Support\NavigationData;
@@ -43,6 +44,8 @@ class FrontendServiceProvider extends ServiceProvider
 
     public function boot(): void
     {
+        LocalizedUrl::flush();
+
         $this->registerSidebars();
         $this->registerWidgets();
         $this->registerNavLocations();
@@ -571,7 +574,7 @@ class FrontendServiceProvider extends ServiceProvider
      */
     protected function registerViewComposer(): void
     {
-        view()->composer(['frontend.layout', 'errors.404'], function ($view): void {
+        view()->composer(['frontend.layout', 'errors.404', 'auth::layouts.*', 'auth::auth.*'], function ($view): void {
             $data = $view->getData();
 
             if (! isset($data['siteName'])) {
