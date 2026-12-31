@@ -19,6 +19,7 @@ use Digbly\Core\Models\Setting as SettingModel;
 use Digbly\Core\Models\SettingTranslation;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\File;
+use Illuminate\Support\Str;
 use Modules\Ecommerce\Models\Category;
 use Modules\Ecommerce\Models\CategoryTranslation;
 use Modules\Ecommerce\Models\Coupon;
@@ -370,13 +371,14 @@ class SeedElectroMartCommand extends Command
             $this->blogCategories[$slug] = $category;
         }
 
-        $author = User::query()->first();
+        $author = User::query()->where('email', 'editorial@electromart.vn')->first();
 
         if (! $author) {
-            $author = User::query()->firstOrCreate(
-                ['email' => 'test@example.com'],
-                ['name' => 'Test User', 'password' => bcrypt('password')],
-            );
+            $author = User::query()->create([
+                'name' => 'Electro Mart Editorial Team',
+                'email' => 'editorial@electromart.vn',
+                'password' => bcrypt(Str::random(32)),
+            ]);
         }
 
         foreach ($posts as $data) {

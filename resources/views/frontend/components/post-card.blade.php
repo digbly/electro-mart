@@ -1,9 +1,7 @@
 @php
     $messages = $messages ?? trans('frontend');
     $categories = $post['categories'] ?? [];
-    $date = ! empty($post['created_at'])
-        ? \Illuminate\Support\Carbon::parse($post['created_at'])->format(app()->getLocale() === 'vi' ? 'd/m/Y' : 'M j, Y')
-        : '';
+    $date = \App\Support\LocalizedDate::format($post['created_at'] ?? null);
 @endphp
 <article class="group flex h-full flex-col overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-[#d41420]/30 hover:shadow-lg hover:shadow-slate-200/70">
     <div class="flex flex-1 flex-col p-5">

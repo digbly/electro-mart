@@ -38,7 +38,7 @@ Built with **Laravel 12 · Blade · Alpine.js · Tailwind CSS 4 · Vite 7**, usi
 
 ### Demo content
 
-The `php artisan electro-mart:seed` command installs an idempotent bilingual demo store from the bundled dataset in `database/data/electro-mart/store.json` and the real product photographs in `database/data/electro-mart/images/`:
+The `php artisan electro-mart:seed` command installs an idempotent bilingual demo store from the bundled dataset in `database/data/electro-mart/store.json` and the locale-neutral product SVG artwork in `database/data/electro-mart/images/`:
 
 - 29 products across 13 categories with variants and prices in USD
 - 4 coupons (`EGA15`, `EGA30`, `EGA50`, `FSHIP`)
@@ -47,7 +47,7 @@ The `php artisan electro-mart:seed` command installs an idempotent bilingual dem
 - 6 blog posts with categories
 - 9 static pages and 4 navigation menus
 - Homepage with 9 configured blocks
-- Real product photographs bundled in `database/data/electro-mart/images/products/` (seeded into the Media Library) and self-contained SVG artwork for banners, categories, brands and payments in `public/images/electro-mart/`
+- Locale-neutral SVG product artwork bundled in `database/data/electro-mart/images/products/` (seeded into the Media Library) and self-contained SVG artwork for banners, categories, brands and payments in `public/images/electro-mart/`
 
 ## Requirements
 
@@ -137,7 +137,7 @@ routes/web.php                 # Locale-aware storefront routes
 - **Menus**: Appearance → Menus, then assign menus to the registered locations.
 - **Product catalogue**: manage products, categories, coupons, shipping, payments and orders from the Shop section in the admin sidebar.
 - **Translations**: edit `resources/lang/en/frontend.php` and `resources/lang/vi/frontend.php` (all keys must exist in both locales).
-- **Branding & images**: replace the SVG files under `public/images/electro-mart/` and the real product photos under `database/data/electro-mart/images/products/`, or upload media from the admin Media library.
+- **Branding & images**: replace the SVG files under `public/images/electro-mart/` and the locale-neutral product SVGs under `database/data/electro-mart/images/products/`, or upload media from the admin Media library.
 - **Demo seeding**: run `php artisan electro-mart:seed` to (re)seed the bundled data idempotently on any environment.
 
 ### Adding a new homepage block

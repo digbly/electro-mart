@@ -31,7 +31,7 @@
                 <circle cx="18" cy="20" r="1" />
                 <path d="M2 3h2l2.4 12.2a2 2 0 0 0 2 1.6h8.4a2 2 0 0 0 2-1.6L21 7H6" />
             </svg>
-            {{ $count }} {{ $messages['items'] ?? 'Items' }}
+            {{ trans_choice('frontend.cart_count', $count, ['count' => $count]) }}
         </span>
     </header>
 

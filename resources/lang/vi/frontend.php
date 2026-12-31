@@ -273,6 +273,7 @@ return [
     'no_reviews' => 'Chưa có đánh giá. Hãy là người đầu tiên đánh giá sản phẩm này.',
     'verified_customer' => 'Khách hàng đã xác minh',
     'select_variant' => 'Chọn phân loại',
+    'variant_option' => 'Phân loại',
     'quantity' => 'Số lượng',
     'sku' => 'Mã sản phẩm',
     'availability' => 'Tình trạng',

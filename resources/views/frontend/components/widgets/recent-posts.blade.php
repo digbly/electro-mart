@@ -23,7 +23,7 @@
                             <span class="min-w-0">
                                 <span class="block text-sm font-semibold leading-5 text-slate-700 transition-colors group-hover:text-[#d41420]">{{ $post['title'] }}</span>
                                 @if (! empty($post['created_at']))
-                                    <time datetime="{{ $post['created_at'] }}" class="mt-0.5 block text-xs text-slate-500">{{ \Illuminate\Support\Carbon::parse($post['created_at'])->format(app()->getLocale() === 'vi' ? 'd/m/Y' : 'M j, Y') }}</time>
+                                    <time datetime="{{ $post['created_at'] }}" class="mt-0.5 block text-xs text-slate-500">{{ \App\Support\LocalizedDate::format($post['created_at']) }}</time>
                                 @endif
                             </span>
                         </a>

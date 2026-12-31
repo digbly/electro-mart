@@ -6,6 +6,7 @@ use Digbly\Core\Facades\Setting;
 use Digbly\Core\Models\Menus\Menu;
 use Digbly\Core\Models\Pages\Page;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Modules\Ecommerce\Models\Product;
 use Tests\TestCase;
 
 class LocaleNavigationTest extends TestCase
@@ -114,6 +115,34 @@ class LocaleNavigationTest extends TestCase
             ->assertOk()
             ->assertSee('hreflang="en"', false)
             ->assertSee(url('/faq'), false);
+    }
+
+    public function test_duplicate_locale_and_localized_slug_urls_redirect_to_canonical_urls(): void
+    {
+        $this->makePage('about', 'about-vi', 'About us', 'Giới thiệu');
+
+        $product = Product::query()->create([
+            'status' => Product::STATUS_PUBLISHED,
+            'options' => [],
+            'images' => [],
+        ]);
+        $product->translations()->create(['locale' => 'en', 'name' => 'English TV', 'slug' => 'english-tv']);
+        $product->translations()->create(['locale' => 'vi', 'name' => 'Tivi tiếng Việt', 'slug' => 'tivi-tieng-viet']);
+
+        $this->get('/en')->assertRedirect(url('/'));
+        $this->get('/en/about')->assertRedirect(url('/about'));
+        $this->get('/en/about-vi')->assertRedirect(url('/vi/about-vi'));
+        $this->get('/en/about?tab=specs')->assertRedirect(url('/about').'?tab=specs');
+
+        $this->get('/about-vi')->assertRedirect(url('/vi/about-vi'));
+        $this->get('/vi/about')->assertRedirect(url('/vi/about-vi'));
+        $this->get('/vi/about-vi')->assertOk()->assertSee('Giới thiệu');
+
+        $this->get('/products/tivi-tieng-viet')->assertRedirect(url('/vi/products/tivi-tieng-viet'));
+        $this->get('/vi/products/english-tv')->assertRedirect(url('/vi/products/tivi-tieng-viet'));
+        $this->get('/vi/products/tivi-tieng-viet')->assertOk()->assertSee('Tivi tiếng Việt');
+
+        $this->get('/xx/about')->assertStatus(301)->assertRedirect(url('/about'));
     }
 
     public function test_auth_screens_are_themed_localized_and_available_under_the_locale_prefix(): void

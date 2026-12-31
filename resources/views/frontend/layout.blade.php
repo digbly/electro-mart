@@ -50,7 +50,7 @@
         @stack('head')
     </head>
     <body class="font-sans antialiased bg-store-bg text-slate-800">
-        <div class="flex min-h-screen flex-col pb-16 md:pb-0">
+        <div class="flex min-h-screen flex-col pb-[calc(5rem_+_env(safe-area-inset-bottom))] md:pb-0">
             @include('frontend.components.header')
 
             @if (! empty($flash['success']) || ! empty($flash['error']) || ! empty($flash['warning']))

@@ -253,6 +253,67 @@ class LocalizedUrl
     }
 
     /**
+     * Resolve the canonical locale and slug for a content translation.
+     *
+     * Returns null when the requested slug has no canonical variant to
+     * redirect to (for example a fallback language without a translated slug).
+     *
+     * @return array{locale: string, slug: string}|null
+     */
+    public static function canonicalTranslation(string $type, string $slug, string $servedLocale): ?array
+    {
+        $map = [
+            'page' => [PageTranslation::class, 'page_id'],
+            'product' => [ProductTranslation::class, 'product_id'],
+            'category' => [CategoryTranslation::class, 'category_id'],
+            'post_category' => [BlogCategoryTranslation::class, 'post_category_id'],
+            'post' => [PostTranslation::class, 'post_id'],
+        ];
+
+        if ($slug === '' || ! isset($map[$type])) {
+            return null;
+        }
+
+        [$model, $foreignKey] = $map[$type];
+
+        try {
+            $source = $model::query()->where('slug', $slug)->first();
+
+            if ($source === null) {
+                return null;
+            }
+
+            $matchedLocale = (string) $source->locale;
+            $matchedSlug = (string) $source->slug;
+            $defaultLocale = self::defaultLocale();
+
+            $current = $model::query()
+                ->where($foreignKey, $source->{$foreignKey})
+                ->where('locale', $servedLocale)
+                ->first();
+            $currentSlug = $current !== null && (string) $current->slug !== ''
+                ? (string) $current->slug
+                : null;
+
+            if ($matchedLocale === $servedLocale) {
+                return ['locale' => $matchedLocale, 'slug' => $matchedSlug];
+            }
+
+            if ($currentSlug !== null && $servedLocale !== $defaultLocale) {
+                return ['locale' => $servedLocale, 'slug' => $currentSlug];
+            }
+
+            if ($currentSlug !== null && $matchedLocale !== $defaultLocale) {
+                return ['locale' => $matchedLocale, 'slug' => $matchedSlug];
+            }
+        } catch (Throwable) {
+            return null;
+        }
+
+        return null;
+    }
+
+    /**
      * Build the equivalent URL for another locale, preserving the query string.
      */
     public static function alternate(string $locale): string

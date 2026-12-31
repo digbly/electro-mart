@@ -13,8 +13,8 @@
         $shippingTotal = (int) ($order['shipping_total'] ?? 0);
         $taxTotal = (int) ($order['tax_total'] ?? 0);
         $isPending = (bool) ($order['is_pending'] ?? true);
-        $createdAt = ! empty($order['created_at']) ? \Carbon\Carbon::parse($order['created_at'])->format('d/m/Y H:i') : null;
-        $paidAt = ! empty($order['paid_at']) ? \Carbon\Carbon::parse($order['paid_at'])->format('d/m/Y H:i') : null;
+        $createdAt = \App\Support\LocalizedDate::format($order['created_at'] ?? null, 'datetime');
+        $paidAt = \App\Support\LocalizedDate::format($order['paid_at'] ?? null, 'datetime');
         $metaItemClass = 'rounded-lg bg-[#f5f6f8] px-3.5 py-3';
         $metaLabelClass = 'text-xs font-medium uppercase tracking-wider text-slate-500';
         $metaValueClass = 'mt-1 text-sm font-semibold text-slate-900';

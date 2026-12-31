@@ -13,6 +13,7 @@ use Digbly\Core\Facades\Widget;
 use Digbly\Core\Models\Menus\Menu;
 use Digbly\Core\Models\Pages\Page;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Carbon;
 use Tests\TestCase;
 
 class FrontendTest extends TestCase
@@ -357,14 +358,38 @@ class FrontendTest extends TestCase
         $this->get('/secret')->assertNotFound();
     }
 
-    public function test_unknown_locale_falls_back_to_the_default_language(): void
+    public function test_unknown_locale_prefix_redirects_to_the_default_language(): void
     {
         $this->makePost(['title' => 'Fallback', 'slug' => 'fallback']);
 
         $this->get('/zz/posts/fallback')
+            ->assertRedirect(url('/posts/fallback'));
+
+        $this->followingRedirects()
+            ->get('/zz/posts/fallback')
             ->assertOk()
             ->assertViewIs('frontend.pages.post')
             ->assertViewHas('post.title', 'Fallback');
+    }
+
+    public function test_vietnamese_post_dates_use_localized_format(): void
+    {
+        Setting::set('multiple_language', 'prefix');
+        Setting::set('language', 'en');
+
+        $this->makePost(
+            ['title' => 'Tin mới', 'slug' => 'tin-moi'],
+            ['created_at' => Carbon::create(2026, 12, 29, 9, 0, 0)],
+        );
+
+        $this->get('/posts/tin-moi')
+            ->assertOk()
+            ->assertSee('Dec 29, 2026');
+
+        $this->get('/vi/posts/tin-moi')
+            ->assertOk()
+            ->assertSee('29/12/2026')
+            ->assertDontSee('Dec 29, 2026');
     }
 
     public function test_header_renders_brand_and_primary_menu(): void

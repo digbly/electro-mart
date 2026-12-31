@@ -26,11 +26,15 @@
     ];
     $socials = array_values(array_filter($socials, fn ($social) => $social['url'] !== ''));
 
-    $footerNote = preg_replace(
+    $footerNote = trim((string) preg_replace(
         '/^(?:©|\(c\)|&copy;)\s*\d{4}\s+'.preg_quote($siteName, '/').'\.\s*/iu',
         '',
         $footerNote
-    ) ?? $footerNote;
+    ));
+
+    if ($footerNote === '') {
+        $footerNote = (string) ($messages['all_rights_reserved'] ?? 'All rights reserved.');
+    }
 
     $footerLinkClass = 'text-sm text-slate-300 transition-colors hover:text-brand-gold';
     $paymentBadges = ['cod.svg', 'bank_transfer.svg', 'card.svg'];
@@ -262,10 +266,7 @@
 
             <div class="flex flex-col gap-3 border-t border-white/10 pt-4 text-xs text-slate-400 sm:flex-row sm:items-center sm:justify-between">
                 <p>
-                    &copy; {{ date('Y') }} {{ $siteName }}.
-                    @if ($footerNote !== '')
-                        {{ $footerNote }}
-                    @endif
+                    &copy; {{ date('Y') }} {{ $siteName }}. {{ $footerNote }}
                 </p>
                 <div class="flex flex-wrap items-center gap-4">
                     @include('frontend.components.language-switcher', ['variant' => 'dark'])

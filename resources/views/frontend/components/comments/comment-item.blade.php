@@ -3,9 +3,7 @@
     $replies = $comment['replies'] ?? [];
     $authorName = (string) ($comment['author_name'] ?? '');
     $initial = $authorName !== '' ? mb_strtoupper(mb_substr($authorName, 0, 1)) : '?';
-    $createdAt = ! empty($comment['created_at'])
-        ? \Illuminate\Support\Carbon::parse($comment['created_at'])->format(app()->getLocale() === 'vi' ? 'd/m/Y H:i' : 'M j, Y, h:i A')
-        : '';
+    $createdAt = \App\Support\LocalizedDate::format($comment['created_at'] ?? null, 'datetime12');
 @endphp
 <li class="space-y-4">
     <div class="flex gap-3 rounded-xl border border-slate-200 bg-white p-4 shadow-sm">

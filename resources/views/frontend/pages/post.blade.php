@@ -8,9 +8,7 @@
         $commentStatus = $commentStatus ?? null;
         $comments = $comments ?? ['data' => [], 'total' => 0];
         $sidebarWidgets = $sidebarWidgets ?? [];
-        $formatDate = fn (?string $value): string => ! empty($value)
-            ? \Illuminate\Support\Carbon::parse($value)->format(app()->getLocale() === 'vi' ? 'd/m/Y' : 'M j, Y')
-            : '';
+        $formatDate = fn (?string $value): string => \App\Support\LocalizedDate::format($value);
     @endphp
 
     <div class="grid items-start gap-8 lg:grid-cols-[minmax(0,1fr)_20rem]">

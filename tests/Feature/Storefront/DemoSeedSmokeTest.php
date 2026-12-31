@@ -72,6 +72,36 @@ class DemoSeedSmokeTest extends TestCase
         $this->get('/installment')
             ->assertOk()
             ->assertViewIs('frontend.pages.page');
+
+        $home = $this->get('/')->assertOk()->assertSee('All rights reserved.');
+        $this->assertSame(1, substr_count($home->getContent(), 'All rights reserved.'));
+        $this->assertStringNotContainsString('Electro Mart. &copy;', $home->getContent());
+
+        $this->get('/vi')
+            ->assertOk()
+            ->assertSee('Tất cả các quyền được bảo lưu.')
+            ->assertDontSee('All rights reserved.');
+
+        $this->get('/posts/how-to-choose-a-tv')
+            ->assertOk()
+            ->assertSee('How to choose the right TV')
+            ->assertSee('Pick the right screen size')
+            ->assertSee('Electro Mart Editorial Team')
+            ->assertDontSee('Test User')
+            ->assertDontSee('Common causes');
+
+        $this->get('/contact')
+            ->assertOk()
+            ->assertSee('support@electromart.vn')
+            ->assertDontSee('support@electromart.test');
+
+        $data = json_decode((string) file_get_contents(database_path('data/electro-mart/store.json')), true);
+
+        foreach ($data['products'] as $product) {
+            foreach ($product['images'] as $image) {
+                $this->assertStringEndsWith('.svg', $image);
+            }
+        }
     }
 
     public function test_seeded_menus_resolve_category_urls(): void

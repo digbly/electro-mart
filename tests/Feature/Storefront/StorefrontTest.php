@@ -149,7 +149,9 @@ class StorefrontTest extends TestCase
             ->assertViewIs('frontend.pages.product')
             ->assertSee('Sony Bravia sony-tv')
             ->assertSee('Rich detail and vivid colour.', false)
-            ->assertSee('Write a review');
+            ->assertSee('Write a review')
+            ->assertDontSee('Choose an option')
+            ->assertSee('SKU');
 
         $this->post("/products/{$product->id}/reviews", [
             'rating' => 5,
@@ -182,10 +184,14 @@ class StorefrontTest extends TestCase
             ->assertOk()
             ->assertViewIs('frontend.pages.cart')
             ->assertSee('Sony Bravia sony-tv')
-            ->assertSee('$380.00');
+            ->assertSee('$380.00')
+            ->assertSeeText('2 items');
 
         $this->patch("/cart/items/{$variant->id}", ['quantity' => 1])->assertRedirect('/cart');
-        $this->get('/cart')->assertSee('$190.00');
+        $this->get('/cart')
+            ->assertSee('$190.00')
+            ->assertSeeText('1 item')
+            ->assertDontSeeText('1 items');
 
         $this->post('/cart/coupon', ['coupon_code' => 'SAVE10'])->assertRedirect();
         $this->get('/cart')->assertSee('$19.00');

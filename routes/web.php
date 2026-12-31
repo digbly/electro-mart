@@ -9,6 +9,7 @@ use App\Http\Controllers\HomeController;
 use App\Http\Controllers\PageController;
 use App\Http\Controllers\PostController;
 use App\Http\Controllers\ProductController;
+use App\Http\Middleware\CanonicalLocaleRedirect;
 use App\Http\Middleware\ForgetLegacyLocale;
 use App\Support\LocalizedUrl;
 use Digbly\Core\Auth\Http\Controllers\Web\ForgotPasswordController as AuthForgotPasswordController;
@@ -108,7 +109,7 @@ Route::middleware(SetLocale::class)
 // win over the storefront catch-all page route.
 Route::prefix('{locale}')
     ->where(['locale' => $localePattern])
-    ->middleware(SetLocale::class)
+    ->middleware([SetLocale::class, CanonicalLocaleRedirect::class])
     ->name('frontend.locale.')
     ->group(function (): void {
         Route::get('/login', [AuthLoginController::class, 'show'])
@@ -144,11 +145,11 @@ Route::prefix('{locale}')
 // never shadow a language segment.
 Route::prefix('{locale}')
     ->where(['locale' => $localePattern])
-    ->middleware(SetLocale::class)
+    ->middleware([SetLocale::class, CanonicalLocaleRedirect::class])
     ->name('frontend.locale.')
     ->group($frontendRoutes);
 
-Route::middleware(SetLocale::class)
+Route::middleware([SetLocale::class, CanonicalLocaleRedirect::class])
     ->name('frontend.')
     ->group($frontendRoutes);
 
@@ -157,6 +158,6 @@ Route::middleware(SetLocale::class)
 // routes, and it is registered last so /faq and other slugs stay content.
 Route::prefix('{legacyLocale}')
     ->where(['legacyLocale' => '(?!(?:'.$localePattern.')(?:/|$))[A-Za-z]{2,3}([_-][A-Za-z]{2,4})?'])
-    ->middleware([SetLocale::class, ForgetLegacyLocale::class])
+    ->middleware([SetLocale::class, ForgetLegacyLocale::class, CanonicalLocaleRedirect::class])
     ->name('frontend.legacy.')
     ->group($frontendRoutes);

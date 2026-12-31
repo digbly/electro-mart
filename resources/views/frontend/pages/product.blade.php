@@ -265,10 +265,21 @@
                         </div>
                     </div>
                 @elseif (count($variants) === 1)
-                    <p class="mt-5 text-sm text-slate-600">
-                        <span class="font-semibold text-slate-700">{{ $messages['select_variant'] ?? 'Choose an option' }}:</span>
-                        {{ $variants[0]['label'] ?: ($variants[0]['sku'] ?: ($messages['product'] ?? 'Product')) }}
-                    </p>
+                    @php
+                        $singleVariant = $variants[0];
+                    @endphp
+                    @if (! empty($singleVariant['label']))
+                        <p class="mt-5 text-sm text-slate-600">
+                            <span class="font-semibold text-slate-700">{{ $messages['variant_option'] ?? 'Option' }}:</span>
+                            {{ $singleVariant['label'] }}
+                        </p>
+                    @endif
+                    @if (! empty($singleVariant['sku']))
+                        <p class="{{ ! empty($singleVariant['label']) ? 'mt-1' : 'mt-5' }} text-sm text-slate-600">
+                            <span class="font-semibold text-slate-700">{{ $messages['sku'] ?? 'SKU' }}:</span>
+                            {{ $singleVariant['sku'] }}
+                        </p>
+                    @endif
                 @endif
 
                 <p class="mt-4 flex items-center gap-2 text-sm font-medium" :class="canBuy ? 'text-emerald-700' : 'text-slate-500'">
@@ -417,9 +428,11 @@
                         <dd class="text-slate-800">{{ implode(', ', array_column($option['values'] ?? [], 'label')) }}</dd>
                     </div>
                 @endforeach
-                @if (count($variants) > 0)
+                @if (count($variants) > 1 || (count($variants) === 1 && ! empty($variants[0]['label'])))
                     <div class="flex gap-3 border-b border-slate-100 py-2 sm:col-span-2">
-                        <dt class="w-32 shrink-0 font-semibold text-slate-500">{{ $messages['select_variant'] ?? 'Choose an option' }}</dt>
+                        <dt class="w-32 shrink-0 font-semibold text-slate-500">
+                            {{ count($variants) > 1 ? ($messages['select_variant'] ?? 'Choose an option') : ($messages['variant_option'] ?? 'Option') }}
+                        </dt>
                         <dd class="flex flex-wrap gap-1.5">
                             @foreach ($variants as $variant)
                                 <span class="inline-flex items-center rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-medium text-slate-700">
@@ -468,9 +481,7 @@
                         <ul class="space-y-3">
                             @foreach ($reviews as $review)
                                 @php
-                                    $reviewDate = ! empty($review['created_at'])
-                                        ? \Illuminate\Support\Carbon::parse($review['created_at'])->format(app()->getLocale() === 'vi' ? 'd/m/Y' : 'M j, Y')
-                                        : '';
+                                    $reviewDate = \App\Support\LocalizedDate::format($review['created_at'] ?? null);
                                 @endphp
                                 <li class="rounded-lg border border-slate-200/80 p-4">
                                     <div class="flex flex-wrap items-center justify-between gap-2">

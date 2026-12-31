@@ -29,9 +29,9 @@
     "hotline_hours": "8:00 - 20:00",
     "support_phone": "1900 9999",
     "warranty_phone": "1900 8888",
-    "email": "support@electromart.test",
+    "email": "support@electromart.vn",
     "address": "70 Lu Gia Street, District 11, Ho Chi Minh City",
-    "tax_code": "0123456789",
+    "tax_code": "0316789012",
     "banner_primary_title": "TV & Sound deals",
     "banner_primary_subtitle": "Save up to 30% on selected TVs, soundbars and karaoke speakers.",
     "banner_primary_url": "/collections/all?sale=1",
@@ -295,7 +295,7 @@
       "brand": "Sony",
       "options": [],
       "images": [
-        "products/google-tivi-sony-4k-43-inch-kd-43x77l.jpg"
+        "products/google-tivi-sony-4k-43-inch-kd-43x77l.svg"
       ],
       "rating_avg": 4.8,
       "rating_count": 32,
@@ -341,7 +341,7 @@
       "brand": "TCL",
       "options": [],
       "images": [
-        "products/google-tivi-qled-tcl-4k-tcl69b.jpg"
+        "products/google-tivi-qled-tcl-4k-tcl69b.svg"
       ],
       "rating_avg": 4.7,
       "rating_count": 24,
@@ -387,7 +387,7 @@
       "brand": "Aqua",
       "options": [],
       "images": [
-        "products/android-tivi-aqua-43-inch.jpg"
+        "products/android-tivi-aqua-43-inch.svg"
       ],
       "rating_avg": 4.5,
       "rating_count": 18,
@@ -433,7 +433,7 @@
       "brand": "Hisense",
       "options": [],
       "images": [
-        "products/google-tivi-led-hisense-4k-a6500k.jpg"
+        "products/google-tivi-led-hisense-4k-a6500k.svg"
       ],
       "rating_avg": 4.6,
       "rating_count": 15,
@@ -479,7 +479,7 @@
       "brand": "TCL",
       "options": [],
       "images": [
-        "products/google-tivi-tcl-4k-p635.jpg"
+        "products/google-tivi-tcl-4k-p635.svg"
       ],
       "rating_avg": 4.5,
       "rating_count": 22,
@@ -549,7 +549,7 @@
         }
       ],
       "images": [
-        "products/loa-karaoke-xach-tay-sumico-bella-42.jpg"
+        "products/loa-karaoke-xach-tay-sumico-bella-42.svg"
       ],
       "rating_avg": 4.6,
       "rating_count": 21,
@@ -610,7 +610,7 @@
       "brand": "Birici",
       "options": [],
       "images": [
-        "products/loa-keo-karaoke-birici-nb-6889-1200w.jpg"
+        "products/loa-keo-karaoke-birici-nb-6889-1200w.svg"
       ],
       "rating_avg": 4.7,
       "rating_count": 11,
@@ -656,7 +656,7 @@
       "brand": "Nanomax",
       "options": [],
       "images": [
-        "products/loa-keo-nanomax-pro-9500-3600w.jpg"
+        "products/loa-keo-nanomax-pro-9500-3600w.svg"
       ],
       "rating_avg": 4.8,
       "rating_count": 9,
@@ -729,7 +729,7 @@
         }
       ],
       "images": [
-        "products/loa-bluetooth-jbl-charge-5.jpg"
+        "products/loa-bluetooth-jbl-charge-5.svg"
       ],
       "rating_avg": 4.9,
       "rating_count": 45,
@@ -803,7 +803,7 @@
       "brand": "Enkor",
       "options": [],
       "images": [
-        "products/loa-vi-tinh-bluetooth-enkor-s2880.jpg"
+        "products/loa-vi-tinh-bluetooth-enkor-s2880.svg"
       ],
       "rating_avg": 4.4,
       "rating_count": 12,
@@ -849,7 +849,7 @@
       "brand": "Toshiba",
       "options": [],
       "images": [
-        "products/tu-lanh-toshiba-inverter-180-lit.jpg"
+        "products/tu-lanh-toshiba-inverter-180-lit.svg"
       ],
       "rating_avg": 4.6,
       "rating_count": 17,
@@ -895,7 +895,7 @@
       "brand": "Samsung",
       "options": [],
       "images": [
-        "products/tu-lanh-samsung-inverter-583-lit-side-by-side.jpg"
+        "products/tu-lanh-samsung-inverter-583-lit-side-by-side.svg"
       ],
       "rating_avg": 4.8,
       "rating_count": 8,
@@ -941,7 +941,7 @@
       "brand": "Panasonic",
       "options": [],
       "images": [
-        "products/tu-lanh-panasonic-inverter-234-lit.jpg"
+        "products/tu-lanh-panasonic-inverter-234-lit.svg"
       ],
       "rating_avg": 4.7,
       "rating_count": 19,
@@ -987,7 +987,7 @@
       "brand": "Sharp",
       "options": [],
       "images": [
-        "products/tu-lanh-sharp-inverter-181-lit.jpg"
+        "products/tu-lanh-sharp-inverter-181-lit.svg"
       ],
       "rating_avg": 4.5,
       "rating_count": 14,
@@ -1033,7 +1033,7 @@
       "brand": "Aqua",
       "options": [],
       "images": [
-        "products/tu-lanh-aqua-inverter-550-lit.jpg"
+        "products/tu-lanh-aqua-inverter-550-lit.svg"
       ],
       "rating_avg": 4.5,
       "rating_count": 10,
@@ -1079,7 +1079,7 @@
       "brand": "Aqua",
       "options": [],
       "images": [
-        "products/may-giat-aqua-inverter-10-kg.jpg"
+        "products/may-giat-aqua-inverter-10-kg.svg"
       ],
       "rating_avg": 4.6,
       "rating_count": 23,
@@ -1124,7 +1124,7 @@
       "brand": "LG",
       "options": [],
       "images": [
-        "products/may-giat-lg-inverter-9-kg.jpg"
+        "products/may-giat-lg-inverter-9-kg.svg"
       ],
       "rating_avg": 4.8,
       "rating_count": 27,
@@ -1169,7 +1169,7 @@
       "brand": "Electrolux",
       "options": [],
       "images": [
-        "products/may-giat-electrolux-inverter-10-kg.jpg"
+        "products/may-giat-electrolux-inverter-10-kg.svg"
       ],
       "rating_avg": 4.7,
       "rating_count": 9,
@@ -1214,7 +1214,7 @@
       "brand": "Panasonic",
       "options": [],
       "images": [
-        "products/may-lanh-panasonic-inverter-1-5-hp.jpg"
+        "products/may-lanh-panasonic-inverter-1-5-hp.svg"
       ],
       "rating_avg": 4.7,
       "rating_count": 20,
@@ -1259,7 +1259,7 @@
       "brand": "Sunhouse",
       "options": [],
       "images": [
-        "products/quat-dieu-hoa-sunhouse.jpg"
+        "products/quat-dieu-hoa-sunhouse.svg"
       ],
       "rating_avg": 4.4,
       "rating_count": 11,
@@ -1304,7 +1304,7 @@
       "brand": "Casper",
       "options": [],
       "images": [
-        "products/may-lanh-casper-inverter-1-hp.jpg"
+        "products/may-lanh-casper-inverter-1-hp.svg"
       ],
       "rating_avg": 4.5,
       "rating_count": 13,
@@ -1349,7 +1349,7 @@
       "brand": "Sharp",
       "options": [],
       "images": [
-        "products/lo-vi-song-sharp.jpg"
+        "products/lo-vi-song-sharp.svg"
       ],
       "rating_avg": 4.6,
       "rating_count": 21,
@@ -1394,7 +1394,7 @@
       "brand": "Toshiba",
       "options": [],
       "images": [
-        "products/noi-com-dien-tu-toshiba.jpg"
+        "products/noi-com-dien-tu-toshiba.svg"
       ],
       "rating_avg": 4.7,
       "rating_count": 30,
@@ -1440,7 +1440,7 @@
       "brand": "Electrolux",
       "options": [],
       "images": [
-        "products/may-hut-bui-electrolux-cam-tay.jpg"
+        "products/may-hut-bui-electrolux-cam-tay.svg"
       ],
       "rating_avg": 4.5,
       "rating_count": 16,
@@ -1485,7 +1485,7 @@
       "brand": "Aqua",
       "options": [],
       "images": [
-        "products/may-loc-nuoc-aqua-9-loi.jpg"
+        "products/may-loc-nuoc-aqua-9-loi.svg"
       ],
       "rating_avg": 4.4,
       "rating_count": 7,
@@ -1530,7 +1530,7 @@
       "brand": "Samsung",
       "options": [],
       "images": [
-        "products/dien-thoai-samsung-galaxy-a56.jpg"
+        "products/dien-thoai-samsung-galaxy-a56.svg"
       ],
       "rating_avg": 4.7,
       "rating_count": 34,
@@ -1575,7 +1575,7 @@
       "brand": "Samsung",
       "options": [],
       "images": [
-        "products/may-tinh-bang-samsung-galaxy-tab-a9-plus.jpg"
+        "products/may-tinh-bang-samsung-galaxy-tab-a9-plus.svg"
       ],
       "rating_avg": 4.6,
       "rating_count": 12,
@@ -1620,7 +1620,7 @@
       "brand": "Panasonic",
       "options": [],
       "images": [
-        "products/may-say-toc-panasonic.jpg"
+        "products/may-say-toc-panasonic.svg"
       ],
       "rating_avg": 4.6,
       "rating_count": 22,
@@ -1665,7 +1665,7 @@
       "brand": "Panasonic",
       "options": [],
       "images": [
-        "products/may-cao-rau-panasonic-es-ll21.jpg"
+        "products/may-cao-rau-panasonic-es-ll21.svg"
       ],
       "rating_avg": 4.5,
       "rating_count": 15,
@@ -1888,13 +1888,13 @@
           "title": "How to fix Aqua washing machine EA error",
           "slug": "fixing-aqua-washing-machine-ea-error",
           "description": "The EA error on an Aqua washing machine usually points to a water inlet problem. Here is how to check it step by step.",
-          "content": "<p>The EA error on an Aqua washing machine usually points to a water inlet problem. Here is how to check it step by step.</p>\n<h2>Common causes</h2>\n<p>Most appliance issues come down to power supply, water flow or daily usage habits. Checking the basics first saves time and money before booking a technician.</p>\n<h2>Simple checks to try first</h2>\n<ul>\n<li>Make sure the power supply is stable and the plug is fully connected.</li>\n<li>Check water valves, drain hoses and clean filters regularly.</li>\n<li>Note the error code shown on the display so support can help faster.</li>\n</ul>\n<p>This guide covers How to fix Aqua washing machine EA error. If the issue continues after these checks, call the Electro Mart hotline for technical support.</p>"
+          "content": "<p>The EA error on an Aqua washing machine usually means the machine is not filling with water within the expected time. In most cases the cause is a closed water tap, a kinked inlet hose or a blocked inlet filter.</p>\n<h2>Check the water supply first</h2>\n<ul>\n<li>Open the cold water tap fully and confirm the water pressure is normal.</li>\n<li>Disconnect the inlet hose and check for kinks, leaks or a blocked mesh filter.</li>\n<li>Clean the small filter where the hose connects to the back of the machine.</li>\n</ul>\n<h2>Reset and test the machine</h2>\n<ol>\n<li>Turn the program dial to Off, unplug the machine for five minutes, then plug it back in.</li>\n<li>Select a short rinse cycle and start the machine; listen for water entering the drum.</li>\n<li>If EA returns immediately, note the model number and call Electro Mart technical support on 1900 9999.</li>\n</ol>\n<p>If the water supply is healthy and the error persists, call our hotline to arrange a technician visit.</p>"
         },
         "vi": {
           "title": "Cách sửa lỗi EA trên máy giặt Aqua",
           "slug": "fixing-aqua-washing-machine-ea-error-vi",
           "description": "Lỗi EA trên máy giặt Aqua thường liên quan đến việc cấp nước. Cùng kiểm tra từng bước đơn giản tại nhà.",
-          "content": "<p>Lỗi EA trên máy giặt Aqua thường liên quan đến việc cấp nước. Cùng kiểm tra từng bước đơn giản tại nhà.</p>\n<h2>Nguyên nhân thường gặp</h2>\n<p>Phần lớn sự cố điện máy bắt nguồn từ nguồn điện, nước hoặc thói quen sử dụng chưa phù hợp. Kiểm tra các yếu tố đơn giản trước sẽ giúp bạn tiết kiệm thời gian và chi phí.</p>\n<h2>Các bước kiểm tra cơ bản</h2>\n<ul>\n<li>Đảm bảo nguồn điện ổn định và phích cắm tiếp xúc tốt.</li>\n<li>Kiểm tra van nước, ống thoát và vệ sinh bộ lọc định kỳ.</li>\n<li>Ghi lại mã lỗi hiển thị để được hỗ trợ nhanh khi cần kỹ thuật viên.</li>\n</ul>\n<p>Bài viết liên quan đến Cách sửa lỗi EA trên máy giặt Aqua. Nếu thiết bị vẫn gặp sự cố sau khi kiểm tra, hãy liên hệ hotline Electro Mart để được hỗ trợ kỹ thuật.</p>"
+          "content": "<p>Lỗi EA trên máy giặt Aqua thường báo máy chưa cấp đủ nước trong thời gian cài đặt. Nguyên nhân phổ biến là van nước đóng, ống cấp nước bị gấp khúc hoặc lưới lọc bị tắc.</p>\n<h2>Kiểm tra nguồn nước trước</h2>\n<ul>\n<li>Mở hết van nước lạnh và kiểm tra áp lực nước có ổn định không.</li>\n<li>Tháo ống cấp nước, xem ống có bị gấp khúc, rò rỉ hay tắc lưới lọc không.</li>\n<li>Vệ sinh lưới lọc nhỏ tại chỗ nối ống với mặt sau máy giặt.</li>\n</ul>\n<h2>Khởi động lại và thử máy</h2>\n<ol>\n<li>Xoay núm chương trình về Off, rút phích cắm khoảng 5 phút rồi cắm lại.</li>\n<li>Chọn chế độ xả ngắn và khởi động, lắng nghe tiếng nước vào lồng giặt.</li>\n<li>Nếu lỗi EA hiện lại ngay, ghi lại mã model và gọi hỗ trợ kỹ thuật Electro Mart 1900 9999.</li>\n</ol>\n<p>Nếu nguồn nước bình thường mà lỗi vẫn còn, hãy gọi hotline để đặt lịch kỹ thuật viên kiểm tra tại nhà.</p>"
         }
       }
     },
@@ -1910,13 +1910,13 @@
           "title": "Aqua washing machine U4 error: causes and fixes",
           "slug": "fixing-aqua-washing-machine-u4-error",
           "description": "The U4 error means the door is not closed properly or the door lock sensor has a problem. Learn how to resolve it safely.",
-          "content": "<p>The U4 error means the door is not closed properly or the door lock sensor has a problem. Learn how to resolve it safely.</p>\n<h2>Common causes</h2>\n<p>Most appliance issues come down to power supply, water flow or daily usage habits. Checking the basics first saves time and money before booking a technician.</p>\n<h2>Simple checks to try first</h2>\n<ul>\n<li>Make sure the power supply is stable and the plug is fully connected.</li>\n<li>Check water valves, drain hoses and clean filters regularly.</li>\n<li>Note the error code shown on the display so support can help faster.</li>\n</ul>\n<p>This guide covers Aqua washing machine U4 error: causes and fixes. If the issue continues after these checks, call the Electro Mart hotline for technical support.</p>"
+          "content": "<p>The U4 error on an Aqua washing machine typically signals that the door is not fully closed or that the door lock sensor cannot confirm it is latched. The machine will not spin until the door is securely shut.</p>\n<h2>Simple checks before booking a repair</h2>\n<ul>\n<li>Close the door firmly until you hear the lock click, with no clothing caught in the seal.</li>\n<li>Remove excess laundry and make sure the load is balanced inside the drum.</li>\n<li>Wipe the door glass and rubber seal dry, then check the latch for damage or debris.</li>\n<li>Check that the child lock is not active, then unplug the machine for five minutes to reset it.</li>\n</ul>\n<h2>When to call a technician</h2>\n<p>If U4 appears again after these checks, the door lock assembly or wiring may need replacing. Note the model number and call Electro Mart technical support on 1900 9999 to book a qualified technician.</p>"
         },
         "vi": {
           "title": "Lỗi U4 trên máy giặt Aqua: nguyên nhân và cách khắc phục",
           "slug": "fixing-aqua-washing-machine-u4-error-vi",
           "description": "Lỗi U4 thường do cửa máy giặt chưa đóng chặt hoặc cảm biến khoá cửa gặp trục trặc. Cùng tìm hiểu cách xử lý an toàn.",
-          "content": "<p>Lỗi U4 thường do cửa máy giặt chưa đóng chặt hoặc cảm biến khoá cửa gặp trục trặc. Cùng tìm hiểu cách xử lý an toàn.</p>\n<h2>Nguyên nhân thường gặp</h2>\n<p>Phần lớn sự cố điện máy bắt nguồn từ nguồn điện, nước hoặc thói quen sử dụng chưa phù hợp. Kiểm tra các yếu tố đơn giản trước sẽ giúp bạn tiết kiệm thời gian và chi phí.</p>\n<h2>Các bước kiểm tra cơ bản</h2>\n<ul>\n<li>Đảm bảo nguồn điện ổn định và phích cắm tiếp xúc tốt.</li>\n<li>Kiểm tra van nước, ống thoát và vệ sinh bộ lọc định kỳ.</li>\n<li>Ghi lại mã lỗi hiển thị để được hỗ trợ nhanh khi cần kỹ thuật viên.</li>\n</ul>\n<p>Bài viết liên quan đến Lỗi U4 trên máy giặt Aqua: nguyên nhân và cách khắc phục. Nếu thiết bị vẫn gặp sự cố sau khi kiểm tra, hãy liên hệ hotline Electro Mart để được hỗ trợ kỹ thuật.</p>"
+          "content": "<p>Lỗi U4 trên máy giặt Aqua thường báo cửa máy chưa đóng hẳn hoặc cảm biến khóa cửa chưa xác nhận cửa đã khóa. Máy sẽ không vắt cho đến khi cửa được đóng chắc chắn.</p>\n<h2>Các bước kiểm tra trước khi gọi thợ</h2>\n<ul>\n<li>Đóng cửa dứt khoát đến khi nghe tiếng khóa, không để quần áo kẹt vào gioăng cửa.</li>\n<li>Lấy bớt đồ nếu giặt quá nhiều và sắp xếp lại quần áo cho cân bằng trong lồng.</li>\n<li>Lau khô kính cửa và gioăng cao su, kiểm tra chốt cửa có bị hỏng hay kẹt rác không.</li>\n<li>Kiểm tra khóa trẻ em đã tắt chưa, sau đó rút phích cắm khoảng 5 phút để khởi động lại máy.</li>\n</ul>\n<h2>Khi nào cần gọi kỹ thuật viên</h2>\n<p>Nếu lỗi U4 vẫn xuất hiện sau khi kiểm tra, bộ khóa cửa hoặc dây nối có thể cần thay thế. Ghi lại mã model và gọi hỗ trợ kỹ thuật Electro Mart 1900 9999 để đặt lịch kiểm tra.</p>"
         }
       }
     },
@@ -1932,13 +1932,13 @@
           "title": "Casper air conditioner E3 error explained",
           "slug": "fixing-casper-air-conditioner-e3-error",
           "description": "An E3 error on a Casper air conditioner can indicate a fan motor or indoor unit fault. Follow these checks before calling a technician.",
-          "content": "<p>An E3 error on a Casper air conditioner can indicate a fan motor or indoor unit fault. Follow these checks before calling a technician.</p>\n<h2>Common causes</h2>\n<p>Most appliance issues come down to power supply, water flow or daily usage habits. Checking the basics first saves time and money before booking a technician.</p>\n<h2>Simple checks to try first</h2>\n<ul>\n<li>Make sure the power supply is stable and the plug is fully connected.</li>\n<li>Check water valves, drain hoses and clean filters regularly.</li>\n<li>Note the error code shown on the display so support can help faster.</li>\n</ul>\n<p>This guide covers Casper air conditioner E3 error explained. If the issue continues after these checks, call the Electro Mart hotline for technical support.</p>"
+          "content": "<p>An E3 error on a Casper air conditioner generally points to a fault in the indoor fan motor or its control board. The outdoor unit may keep running while the indoor unit stops blowing cool air.</p>\n<h2>What you can check safely</h2>\n<ul>\n<li>Switch off the air conditioner at the breaker for five minutes, then restore power to reset the fault.</li>\n<li>Remove and rinse the air filters; a heavily clogged filter can trigger airflow protection.</li>\n<li>Check that no curtains or furniture are blocking the indoor air outlet.</li>\n<li>Listen for the indoor fan when you start the unit again; note whether it spins or is silent.</li>\n</ul>\n<h2>Next step</h2>\n<p>E3 is not fixed by cleaning when the fan motor or board has failed. Record the model and error code, then call Electro Mart technical support on 1900 9999 to arrange an inspection.</p>"
         },
         "vi": {
           "title": "Lỗi E3 trên máy lạnh Casper và cách xử lý",
           "slug": "fixing-casper-air-conditioner-e3-error-vi",
           "description": "Lỗi E3 trên máy lạnh Casper có thể liên quan đến quạt dàn lạnh hoặc bo mạch. Thực hiện các bước kiểm tra trước khi gọi thợ.",
-          "content": "<p>Lỗi E3 trên máy lạnh Casper có thể liên quan đến quạt dàn lạnh hoặc bo mạch. Thực hiện các bước kiểm tra trước khi gọi thợ.</p>\n<h2>Nguyên nhân thường gặp</h2>\n<p>Phần lớn sự cố điện máy bắt nguồn từ nguồn điện, nước hoặc thói quen sử dụng chưa phù hợp. Kiểm tra các yếu tố đơn giản trước sẽ giúp bạn tiết kiệm thời gian và chi phí.</p>\n<h2>Các bước kiểm tra cơ bản</h2>\n<ul>\n<li>Đảm bảo nguồn điện ổn định và phích cắm tiếp xúc tốt.</li>\n<li>Kiểm tra van nước, ống thoát và vệ sinh bộ lọc định kỳ.</li>\n<li>Ghi lại mã lỗi hiển thị để được hỗ trợ nhanh khi cần kỹ thuật viên.</li>\n</ul>\n<p>Bài viết liên quan đến Lỗi E3 trên máy lạnh Casper và cách xử lý. Nếu thiết bị vẫn gặp sự cố sau khi kiểm tra, hãy liên hệ hotline Electro Mart để được hỗ trợ kỹ thuật.</p>"
+          "content": "<p>Lỗi E3 trên máy lạnh Casper thường liên quan đến quạt dàn lạnh hoặc bo mạch điều khiển quạt. Dàn nóng có thể vẫn chạy trong khi dàn lạnh ngừng thổi hơi mát.</p>\n<h2>Những việc bạn có thể kiểm tra an toàn</h2>\n<ul>\n<li>Tắt aptomat máy lạnh khoảng 5 phút rồi bật lại để xóa lỗi.</li>\n<li>Tháo và rửa lưới lọc khí; lưới quá bẩn có thể kích hoạt bảo vệ lưu lượng gió.</li>\n<li>Kiểm tra rèm cửa hoặc đồ đạc không che kín cửa gió dàn lạnh.</li>\n<li>Lắng nghe quạt dàn lạnh khi khởi động lại, ghi nhận quạt có quay hay không.</li>\n</ul>\n<h2>Bước tiếp theo</h2>\n<p>Vệ sinh không thể khắc phục lỗi E3 khi quạt hoặc bo mạch đã hỏng. Hãy ghi lại mã model và mã lỗi, sau đó gọi hỗ trợ kỹ thuật Electro Mart 1900 9999 để đặt lịch kiểm tra.</p>"
         }
       }
     },
@@ -1954,13 +1954,13 @@
           "title": "How to choose the right TV for your living room",
           "slug": "how-to-choose-a-tv",
           "description": "Screen size, resolution, panel type and smart features all matter when buying a new TV. Use this guide to pick the best fit.",
-          "content": "<p>Screen size, resolution, panel type and smart features all matter when buying a new TV. Use this guide to pick the best fit.</p>\n<h2>Common causes</h2>\n<p>Most appliance issues come down to power supply, water flow or daily usage habits. Checking the basics first saves time and money before booking a technician.</p>\n<h2>Simple checks to try first</h2>\n<ul>\n<li>Make sure the power supply is stable and the plug is fully connected.</li>\n<li>Check water valves, drain hoses and clean filters regularly.</li>\n<li>Note the error code shown on the display so support can help faster.</li>\n</ul>\n<p>This guide covers How to choose the right TV for your living room. If the issue continues after these checks, call the Electro Mart hotline for technical support.</p>"
+          "content": "<p>Choosing a TV is about matching the screen to your room, your viewing habits and your budget. Start with the viewing distance, then decide on resolution, panel type and smart features.</p>\n<h2>Pick the right screen size</h2>\n<p>For a living room with a sofa about two to three metres from the TV, a 43 to 55 inch screen is comfortable for everyday news and drama. Larger 65 inch screens suit wider rooms and movie nights. Measure the space and check the viewing distance before you buy.</p>\n<h2>Resolution, panel and smart features</h2>\n<ul>\n<li>4K resolution gives sharper detail on 43 inch screens and above, especially for streaming and sports.</li>\n<li>LED is great value, QLED offers brighter colour, and OLED delivers deep contrast in darker rooms.</li>\n<li>Check that the smart platform has the streaming apps you use, plus dual-band Wi-Fi and enough HDMI ports for consoles and soundbars.</li>\n</ul>\n<h2>Plan for sound and installation</h2>\n<p>Most slim TVs have modest built-in speakers. If you watch films often, budget for a soundbar and confirm wall-mount compatibility. Ask our team about delivery, installation and 0% installment options before checkout.</p>"
         },
         "vi": {
           "title": "Cách chọn Tivi phù hợp cho phòng khách",
           "slug": "how-to-choose-a-tv-vi",
           "description": "Kích thước màn hình, độ phân giải, loại tấm nền và tính năng thông minh đều quan trọng khi mua Tivi. Tham khảo hướng dẫn sau.",
-          "content": "<p>Kích thước màn hình, độ phân giải, loại tấm nền và tính năng thông minh đều quan trọng khi mua Tivi. Tham khảo hướng dẫn sau.</p>\n<h2>Nguyên nhân thường gặp</h2>\n<p>Phần lớn sự cố điện máy bắt nguồn từ nguồn điện, nước hoặc thói quen sử dụng chưa phù hợp. Kiểm tra các yếu tố đơn giản trước sẽ giúp bạn tiết kiệm thời gian và chi phí.</p>\n<h2>Các bước kiểm tra cơ bản</h2>\n<ul>\n<li>Đảm bảo nguồn điện ổn định và phích cắm tiếp xúc tốt.</li>\n<li>Kiểm tra van nước, ống thoát và vệ sinh bộ lọc định kỳ.</li>\n<li>Ghi lại mã lỗi hiển thị để được hỗ trợ nhanh khi cần kỹ thuật viên.</li>\n</ul>\n<p>Bài viết liên quan đến Cách chọn Tivi phù hợp cho phòng khách. Nếu thiết bị vẫn gặp sự cố sau khi kiểm tra, hãy liên hệ hotline Electro Mart để được hỗ trợ kỹ thuật.</p>"
+          "content": "<p>Chọn Tivi là chọn màn hình phù hợp với không gian, thói quen xem và ngân sách của gia đình. Hãy bắt đầu từ khoảng cách ngồi xem, sau đó cân nhắc độ phân giải, loại tấm nền và tính năng thông minh.</p>\n<h2>Chọn kích thước màn hình phù hợp</h2>\n<p>Với phòng khách có ghế sofa cách Tivi khoảng hai đến ba mét, màn hình 43 đến 55 inch rất thoải mái để xem tin tức và phim hằng ngày. Màn hình 65 inch phù hợp hơn với phòng rộng và những buổi xem phim cuối tuần. Hãy đo không gian và kiểm tra khoảng cách xem trước khi mua.</p>\n<h2>Độ phân giải, tấm nền và tính năng thông minh</h2>\n<ul>\n<li>Độ phân giải 4K cho hình ảnh sắc nét hơn từ 43 inch trở lên, đặc biệt khi xem phim trực tuyến và thể thao.</li>\n<li>LED cân bằng giá tốt, QLED cho màu sắc rực rỡ hơn, còn OLED có độ tương phản sâu trong phòng tối.</li>\n<li>Kiểm tra nền tảng thông minh có sẵn ứng dụng giải trí bạn dùng, Wi-Fi băng tần kép và đủ cổng HDMI cho máy chơi game và loa thanh.</li>\n</ul>\n<h2>Dự trù âm thanh và lắp đặt</h2>\n<p>Tivi mỏng thường có loa tích hợp khá nhỏ. Nếu hay xem phim, hãy dự trù thêm loa thanh và kiểm tra khả năng treo tường. Hãy hỏi đội ngũ tư vấn về giao hàng, lắp đặt và trả góp 0% trước khi thanh toán.</p>"
         }
       }
     },
@@ -1976,13 +1976,13 @@
           "title": "Karaoke speaker buying guide for family gatherings",
           "slug": "karaoke-speaker-buying-guide",
           "description": "From portable speakers to 3600W trolley systems, choose a karaoke speaker that matches your room and budget.",
-          "content": "<p>From portable speakers to 3600W trolley systems, choose a karaoke speaker that matches your room and budget.</p>\n<h2>Common causes</h2>\n<p>Most appliance issues come down to power supply, water flow or daily usage habits. Checking the basics first saves time and money before booking a technician.</p>\n<h2>Simple checks to try first</h2>\n<ul>\n<li>Make sure the power supply is stable and the plug is fully connected.</li>\n<li>Check water valves, drain hoses and clean filters regularly.</li>\n<li>Note the error code shown on the display so support can help faster.</li>\n</ul>\n<p>This guide covers Karaoke speaker buying guide for family gatherings. If the issue continues after these checks, call the Electro Mart hotline for technical support.</p>"
+          "content": "<p>A good karaoke speaker should fill your room with clear vocals without distorting at party volume. The right choice depends on the space, the number of singers and how often you take the speaker outdoors.</p>\n<h2>Match power to the room</h2>\n<ul>\n<li>A compact 100W to 300W portable speaker is enough for a bedroom or small family gathering.</li>\n<li>For a living room with 10 to 20 guests, look for 500W to 1500W with a dedicated subwoofer or trolley design.</li>\n<li>Large trolley systems around 3600W suit outdoor parties and community events where sound must travel further.</li>\n</ul>\n<h2>Connections, microphones and battery</h2>\n<p>Check Bluetooth range, USB and microSD playback, HDMI or optical inputs, and whether two wireless microphones are included. Portable models usually run four to ten hours per charge; trolley systems plug into mains power. Test the vocal clarity and feedback control at the showroom before deciding, and confirm the warranty on the speaker and microphones.</p>"
         },
         "vi": {
           "title": "Cẩm nang chọn loa karaoke cho gia đình",
           "slug": "karaoke-speaker-buying-guide-vi",
           "description": "Từ loa xách tay đến loa kéo 3600W, hãy chọn loa karaoke phù hợp với không gian và ngân sách của gia đình.",
-          "content": "<p>Từ loa xách tay đến loa kéo 3600W, hãy chọn loa karaoke phù hợp với không gian và ngân sách của gia đình.</p>\n<h2>Nguyên nhân thường gặp</h2>\n<p>Phần lớn sự cố điện máy bắt nguồn từ nguồn điện, nước hoặc thói quen sử dụng chưa phù hợp. Kiểm tra các yếu tố đơn giản trước sẽ giúp bạn tiết kiệm thời gian và chi phí.</p>\n<h2>Các bước kiểm tra cơ bản</h2>\n<ul>\n<li>Đảm bảo nguồn điện ổn định và phích cắm tiếp xúc tốt.</li>\n<li>Kiểm tra van nước, ống thoát và vệ sinh bộ lọc định kỳ.</li>\n<li>Ghi lại mã lỗi hiển thị để được hỗ trợ nhanh khi cần kỹ thuật viên.</li>\n</ul>\n<p>Bài viết liên quan đến Cẩm nang chọn loa karaoke cho gia đình. Nếu thiết bị vẫn gặp sự cố sau khi kiểm tra, hãy liên hệ hotline Electro Mart để được hỗ trợ kỹ thuật.</p>"
+          "content": "<p>Một chiếc loa karaoke tốt cần truyền giọng hát rõ ràng, không bị rè ở âm lượng tiệc tùng. Lựa chọn phù hợp phụ thuộc vào không gian, số người hát và nhu cầu mang loa ra ngoài trời.</p>\n<h2>Chọn công suất theo không gian</h2>\n<ul>\n<li>Loa xách tay 100W đến 300W đủ dùng cho phòng ngủ hoặc buổi họp mặt gia đình nhỏ.</li>\n<li>Với phòng khách 10 đến 20 người, nên chọn loa 500W đến 1500W có loa bass riêng hoặc thiết kế kéo di động.</li>\n<li>Loa kéo công suất lớn khoảng 3600W phù hợp tiệc ngoài trời và sự kiện cộng đồng cần âm thanh vang xa.</li>\n</ul>\n<h2>Kết nối, micro và thời lượng pin</h2>\n<p>Hãy kiểm tra khoảng cách Bluetooth, khe USB và thẻ nhớ, cổng HDMI hoặc quang, và xem có kèm hai micro không dây hay không. Loa xách tay thường dùng 4 đến 10 giờ mỗi lần sạc; loa kéo dùng điện lưới. Nên thử độ rõ tiếng hát và khả năng chống hú tại showroom trước khi chọn, đồng thời xác nhận chế độ bảo hành cho cả loa và micro.</p>"
         }
       }
     },
@@ -1998,13 +1998,13 @@
           "title": "Why an inverter fridge saves energy all year round",
           "slug": "energy-saving-inverter-fridge-guide",
           "description": "Inverter compressors adjust speed to keep food fresh while cutting electricity use. See how to choose the right capacity.",
-          "content": "<p>Inverter compressors adjust speed to keep food fresh while cutting electricity use. See how to choose the right capacity.</p>\n<h2>Common causes</h2>\n<p>Most appliance issues come down to power supply, water flow or daily usage habits. Checking the basics first saves time and money before booking a technician.</p>\n<h2>Simple checks to try first</h2>\n<ul>\n<li>Make sure the power supply is stable and the plug is fully connected.</li>\n<li>Check water valves, drain hoses and clean filters regularly.</li>\n<li>Note the error code shown on the display so support can help faster.</li>\n</ul>\n<p>This guide covers Why an inverter fridge saves energy all year round. If the issue continues after these checks, call the Electro Mart hotline for technical support.</p>"
+          "content": "<p>An inverter fridge uses a variable-speed compressor that adjusts cooling power instead of switching on and off continuously. That steadier operation keeps food fresh and usually uses less electricity over a full year.</p>\n<h2>How inverter cooling saves energy</h2>\n<p>After the first cooldown, the compressor slows down to maintain a stable temperature. Fewer start-up surges reduce wear on the motor and limit temperature swings, which is especially helpful for fruit, vegetables and dairy.</p>\n<h2>Choose the right capacity</h2>\n<ul>\n<li>One to two people: 150 to 250 litres is practical and easy to organise.</li>\n<li>Three to four people: 300 to 450 litres gives room for fresh food and a larger freezer drawer.</li>\n<li>Larger families: 500 litres and above, including side-by-side or multi-door models, fit weekly shopping better.</li>\n</ul>\n<h2>Use it efficiently</h2>\n<p>Allow ventilation around the back and sides, keep the fridge away from direct sunlight and the cooker, and avoid opening the door for long periods. Compare the energy label and choose a layout that matches your shopping habits; a fridge that fits your kitchen well always runs more efficiently.</p>"
         },
         "vi": {
           "title": "Vì sao tủ lạnh inverter tiết kiệm điện quanh năm",
           "slug": "energy-saving-inverter-fridge-guide-vi",
           "description": "Máy nén inverter điều chỉnh tốc độ linh hoạt giúp bảo quản thực phẩm tươi ngon và tiết kiệm điện. Cùng chọn dung tích phù hợp.",
-          "content": "<p>Máy nén inverter điều chỉnh tốc độ linh hoạt giúp bảo quản thực phẩm tươi ngon và tiết kiệm điện. Cùng chọn dung tích phù hợp.</p>\n<h2>Nguyên nhân thường gặp</h2>\n<p>Phần lớn sự cố điện máy bắt nguồn từ nguồn điện, nước hoặc thói quen sử dụng chưa phù hợp. Kiểm tra các yếu tố đơn giản trước sẽ giúp bạn tiết kiệm thời gian và chi phí.</p>\n<h2>Các bước kiểm tra cơ bản</h2>\n<ul>\n<li>Đảm bảo nguồn điện ổn định và phích cắm tiếp xúc tốt.</li>\n<li>Kiểm tra van nước, ống thoát và vệ sinh bộ lọc định kỳ.</li>\n<li>Ghi lại mã lỗi hiển thị để được hỗ trợ nhanh khi cần kỹ thuật viên.</li>\n</ul>\n<p>Bài viết liên quan đến Vì sao tủ lạnh inverter tiết kiệm điện quanh năm. Nếu thiết bị vẫn gặp sự cố sau khi kiểm tra, hãy liên hệ hotline Electro Mart để được hỗ trợ kỹ thuật.</p>"
+          "content": "<p>Tủ lạnh inverter dùng máy nén điều chỉnh tốc độ linh hoạt thay vì bật tắt liên tục. Cách vận hành êm ái này giúp thức ăn tươi lâu hơn và thường tiết kiệm điện hơn trong cả năm.</p>\n<h2>Vì sao inverter tiết kiệm điện</h2>\n<p>Sau giai đoạn làm lạnh ban đầu, máy nén giảm tốc độ để duy trì nhiệt độ ổn định. Ít lần khởi động đột ngột giúp giảm mài mòn động cơ và hạn chế dao động nhiệt độ, rất có lợi cho rau củ, trái cây và sữa.</p>\n<h2>Chọn dung tích phù hợp</h2>\n<ul>\n<li>Gia đình một đến hai người: dung tích 150 đến 250 lít gọn gàng và dễ sắp xếp.</li>\n<li>Gia đình ba đến bốn người: 300 đến 450 lít đủ chỗ cho thực phẩm tươi và ngăn đá rộng hơn.</li>\n<li>Gia đình đông người: từ 500 lít trở lên, gồm tủ side-by-side hoặc nhiều cửa, phù hợp đi chợ cả tuần.</li>\n</ul>\n<h2>Sử dụng tủ lạnh hiệu quả</h2>\n<p>Chừa khoảng thoáng phía sau và hai bên tủ, tránh đặt gần ánh nắng trực tiếp và bếp nấu, hạn chế mở cửa quá lâu. Hãy so sánh nhãn năng lượng và chọn bố trí ngăn phù hợp thói quen đi chợ; tủ lạnh hợp với gian bếp của bạn luôn vận hành hiệu quả hơn.</p>"
         }
       }
     }
@@ -2039,13 +2039,13 @@
           "title": "Contact",
           "slug": "contact",
           "description": "Contact Electro Mart for sales advice, delivery and warranty support.",
-          "content": "<p>Our customer care team is ready to help you choose the right appliance, track an order or arrange warranty service.</p><h2>Contact information</h2><ul><li>Hotline: 1900 6750 (8:00 - 20:00 every day).</li><li>Technical support: 1900 9999.</li><li>Warranty line: 1900 8888.</li><li>Email: support@electromart.test.</li><li>Address: 70 Lu Gia Street, District 11, Ho Chi Minh City.</li></ul><h2>Send a message</h2><p>Call our hotline 1900 6750, message us on Zalo or send a message on Facebook Messenger. We usually reply within 30 minutes during business hours.</p>"
+          "content": "<p>Our customer care team is ready to help you choose the right appliance, track an order or arrange warranty service.</p><h2>Contact information</h2><ul><li>Hotline: 1900 6750 (8:00 - 20:00 every day).</li><li>Technical support: 1900 9999.</li><li>Warranty line: 1900 8888.</li><li>Email: support@electromart.vn.</li><li>Address: 70 Lu Gia Street, District 11, Ho Chi Minh City.</li></ul><h2>Send a message</h2><p>Call our hotline 1900 6750, message us on Zalo or send a message on Facebook Messenger. We usually reply within 30 minutes during business hours.</p>"
         },
         "vi": {
           "title": "Liên hệ",
           "slug": "contact-vi",
           "description": "Liên hệ Electro Mart để được tư vấn mua hàng, giao nhận và bảo hành.",
-          "content": "<p>Đội ngũ chăm sóc khách hàng luôn sẵn sàng tư vấn chọn thiết bị, kiểm tra đơn hàng và hỗ trợ bảo hành.</p><h2>Thông tin liên hệ</h2><ul><li>Hotline: 1900 6750 (8:00 - 20:00 hằng ngày).</li><li>Hỗ trợ kỹ thuật: 1900 9999.</li><li>Bảo hành: 1900 8888.</li><li>Email: support@electromart.test.</li><li>Địa chỉ: 70 Lữ Gia, Quận 11, TP. Hồ Chí Minh.</li></ul><h2>Gửi lời nhắn</h2><p>Hãy gọi hotline 1900 6750, nhắn Zalo hoặc gửi tin nhắn qua Facebook Messenger. Chúng tôi thường phản hồi trong vòng 30 phút trong giờ làm việc.</p>"
+          "content": "<p>Đội ngũ chăm sóc khách hàng luôn sẵn sàng tư vấn chọn thiết bị, kiểm tra đơn hàng và hỗ trợ bảo hành.</p><h2>Thông tin liên hệ</h2><ul><li>Hotline: 1900 6750 (8:00 - 20:00 hằng ngày).</li><li>Hỗ trợ kỹ thuật: 1900 9999.</li><li>Bảo hành: 1900 8888.</li><li>Email: support@electromart.vn.</li><li>Địa chỉ: 70 Lữ Gia, Quận 11, TP. Hồ Chí Minh.</li></ul><h2>Gửi lời nhắn</h2><p>Hãy gọi hotline 1900 6750, nhắn Zalo hoặc gửi tin nhắn qua Facebook Messenger. Chúng tôi thường phản hồi trong vòng 30 phút trong giờ làm việc.</p>"
         }
       },
       "blocks": []
@@ -2139,13 +2139,13 @@
           "title": "Return policy",
           "slug": "return-policy",
           "description": "Our 30-day return and exchange policy for defective products.",
-          "content": "<p>Electro Mart offers a 30-day return and exchange policy for products with manufacturer defects or incorrect delivery.</p><h2>Conditions</h2><ul><li>The product is unused, with original packaging and accessories.</li><li>You can provide the invoice or order number.</li><li>The defect is confirmed by our technical team or manufacturer service centre.</li></ul><h2>How to request a return</h2><p>Call 1900 6750 or email support@electromart.test within 30 days of delivery. We will arrange collection or an in-store exchange after confirming the issue.</p>"
+          "content": "<p>Electro Mart offers a 30-day return and exchange policy for products with manufacturer defects or incorrect delivery.</p><h2>Conditions</h2><ul><li>The product is unused, with original packaging and accessories.</li><li>You can provide the invoice or order number.</li><li>The defect is confirmed by our technical team or manufacturer service centre.</li></ul><h2>How to request a return</h2><p>Call 1900 6750 or email support@electromart.vn within 30 days of delivery. We will arrange collection or an in-store exchange after confirming the issue.</p>"
         },
         "vi": {
           "title": "Chính sách đổi trả",
           "slug": "return-policy-vi",
           "description": "Chính sách đổi trả và hoàn tiền trong 30 ngày đối với sản phẩm lỗi.",
-          "content": "<p>Electro Mart áp dụng chính sách đổi trả trong 30 ngày cho sản phẩm lỗi kỹ thuật từ nhà sản xuất hoặc giao sai sản phẩm.</p><h2>Điều kiện</h2><ul><li>Sản phẩm chưa sử dụng, còn nguyên hộp và phụ kiện đi kèm.</li><li>Có hoá đơn hoặc mã đơn hàng để đối chiếu.</li><li>Lỗi được đội kỹ thuật hoặc trung tâm bảo hành hãng xác nhận.</li></ul><h2>Cách yêu cầu đổi trả</h2><p>Gọi 1900 6750 hoặc email support@electromart.test trong vòng 30 ngày kể từ khi nhận hàng. Chúng tôi sẽ thu hồi tận nơi hoặc hỗ trợ đổi tại cửa hàng sau khi xác nhận lỗi.</p>"
+          "content": "<p>Electro Mart áp dụng chính sách đổi trả trong 30 ngày cho sản phẩm lỗi kỹ thuật từ nhà sản xuất hoặc giao sai sản phẩm.</p><h2>Điều kiện</h2><ul><li>Sản phẩm chưa sử dụng, còn nguyên hộp và phụ kiện đi kèm.</li><li>Có hoá đơn hoặc mã đơn hàng để đối chiếu.</li><li>Lỗi được đội kỹ thuật hoặc trung tâm bảo hành hãng xác nhận.</li></ul><h2>Cách yêu cầu đổi trả</h2><p>Gọi 1900 6750 hoặc email support@electromart.vn trong vòng 30 ngày kể từ khi nhận hàng. Chúng tôi sẽ thu hồi tận nơi hoặc hỗ trợ đổi tại cửa hàng sau khi xác nhận lỗi.</p>"
         }
       },
       "blocks": []
@@ -2159,13 +2159,13 @@
           "title": "Privacy policy",
           "slug": "privacy-policy",
           "description": "How Electro Mart collects, uses and protects your personal information.",
-          "content": "<p>This privacy policy explains how Electro Mart collects and uses your personal data when you browse, order or contact us.</p><h2>Information we collect</h2><ul><li>Contact details such as name, phone number, email and delivery address.</li><li>Order history and payment confirmation details.</li><li>Technical data such as browser type and pages visited.</li></ul><h2>How we use it</h2><p>We use your information to process orders, deliver products, provide warranty support and send promotional updates you have agreed to receive. We never sell your personal data to third parties.</p><h2>Your rights</h2><p>You may request access, correction or deletion of your personal information by contacting support@electromart.test.</p>"
+          "content": "<p>This privacy policy explains how Electro Mart collects and uses your personal data when you browse, order or contact us.</p><h2>Information we collect</h2><ul><li>Contact details such as name, phone number, email and delivery address.</li><li>Order history and payment confirmation details.</li><li>Technical data such as browser type and pages visited.</li></ul><h2>How we use it</h2><p>We use your information to process orders, deliver products, provide warranty support and send promotional updates you have agreed to receive. We never sell your personal data to third parties.</p><h2>Your rights</h2><p>You may request access, correction or deletion of your personal information by contacting support@electromart.vn.</p>"
         },
         "vi": {
           "title": "Chính sách bảo mật",
           "slug": "privacy-policy-vi",
           "description": "Cách Electro Mart thu thập, sử dụng và bảo vệ thông tin cá nhân của bạn.",
-          "content": "<p>Chính sách bảo mật này giải thích cách Electro Mart thu thập và sử dụng dữ liệu cá nhân khi bạn truy cập, đặt hàng hoặc liên hệ.</p><h2>Thông tin chúng tôi thu thập</h2><ul><li>Thông tin liên hệ như họ tên, số điện thoại, email và địa chỉ giao hàng.</li><li>Lịch sử đơn hàng và thông tin xác nhận thanh toán.</li><li>Dữ liệu kỹ thuật như loại trình duyệt và các trang đã xem.</li></ul><h2>Cách chúng tôi sử dụng</h2><p>Chúng tôi dùng thông tin để xử lý đơn hàng, giao sản phẩm, hỗ trợ bảo hành và gửi thông tin khuyến mãi khi bạn đồng ý. Chúng tôi không bán dữ liệu cá nhân cho bên thứ ba.</p><h2>Quyền của bạn</h2><p>Bạn có thể yêu cầu truy cập, chỉnh sửa hoặc xoá thông tin cá nhân bằng cách liên hệ support@electromart.test.</p>"
+          "content": "<p>Chính sách bảo mật này giải thích cách Electro Mart thu thập và sử dụng dữ liệu cá nhân khi bạn truy cập, đặt hàng hoặc liên hệ.</p><h2>Thông tin chúng tôi thu thập</h2><ul><li>Thông tin liên hệ như họ tên, số điện thoại, email và địa chỉ giao hàng.</li><li>Lịch sử đơn hàng và thông tin xác nhận thanh toán.</li><li>Dữ liệu kỹ thuật như loại trình duyệt và các trang đã xem.</li></ul><h2>Cách chúng tôi sử dụng</h2><p>Chúng tôi dùng thông tin để xử lý đơn hàng, giao sản phẩm, hỗ trợ bảo hành và gửi thông tin khuyến mãi khi bạn đồng ý. Chúng tôi không bán dữ liệu cá nhân cho bên thứ ba.</p><h2>Quyền của bạn</h2><p>Bạn có thể yêu cầu truy cập, chỉnh sửa hoặc xoá thông tin cá nhân bằng cách liên hệ support@electromart.vn.</p>"
         }
       },
       "blocks": []
@@ -2179,13 +2179,13 @@
           "title": "Terms of service",
           "slug": "terms",
           "description": "Terms and conditions for shopping on the Electro Mart website.",
-          "content": "<h2>Ordering</h2><p>By placing an order on Electro Mart you confirm that the information provided is accurate and that you are authorised to use the selected payment method.</p><h2>Pricing and availability</h2><p>Prices are shown in US dollars and include applicable taxes unless stated otherwise. If an item is out of stock, we will contact you to arrange a replacement or refund.</p><h2>Delivery and ownership</h2><ul><li>Delivery estimates are provided in good faith and may vary by location.</li><li>Risk passes to the customer upon delivery and acceptance of the product.</li><li>Promotional coupons cannot be exchanged for cash.</li></ul><h2>Contact</h2><p>Questions about these terms can be sent to support@electromart.test or by calling 1900 6750.</p>"
+          "content": "<h2>Ordering</h2><p>By placing an order on Electro Mart you confirm that the information provided is accurate and that you are authorised to use the selected payment method.</p><h2>Pricing and availability</h2><p>Prices are shown in US dollars and include applicable taxes unless stated otherwise. If an item is out of stock, we will contact you to arrange a replacement or refund.</p><h2>Delivery and ownership</h2><ul><li>Delivery estimates are provided in good faith and may vary by location.</li><li>Risk passes to the customer upon delivery and acceptance of the product.</li><li>Promotional coupons cannot be exchanged for cash.</li></ul><h2>Contact</h2><p>Questions about these terms can be sent to support@electromart.vn or by calling 1900 6750.</p>"
         },
         "vi": {
           "title": "Điều khoản dịch vụ",
           "slug": "terms-vi",
           "description": "Các điều khoản và điều kiện khi mua sắm trên website Electro Mart.",
-          "content": "<h2>Đặt hàng</h2><p>Khi đặt hàng trên Electro Mart, bạn xác nhận thông tin cung cấp là chính xác và có quyền sử dụng phương thức thanh toán đã chọn.</p><h2>Giá và tình trạng hàng</h2><p>Giá hiển thị bằng đô la Mỹ và đã bao gồm thuế áp dụng trừ khi có ghi chú khác. Nếu sản phẩm hết hàng, chúng tôi sẽ liên hệ để thay thế hoặc hoàn tiền.</p><h2>Giao hàng và quyền sở hữu</h2><ul><li>Thời gian giao hàng dự kiến có thể thay đổi theo khu vực.</li><li>Rủi ro chuyển sang khách hàng khi giao nhận sản phẩm.</li><li>Mã giảm giá không thể quy đổi thành tiền mặt.</li></ul><h2>Liên hệ</h2><p>Mọi thắc mắc về điều khoản xin gửi đến support@electromart.test hoặc gọi 1900 6750.</p>"
+          "content": "<h2>Đặt hàng</h2><p>Khi đặt hàng trên Electro Mart, bạn xác nhận thông tin cung cấp là chính xác và có quyền sử dụng phương thức thanh toán đã chọn.</p><h2>Giá và tình trạng hàng</h2><p>Giá hiển thị bằng đô la Mỹ và đã bao gồm thuế áp dụng trừ khi có ghi chú khác. Nếu sản phẩm hết hàng, chúng tôi sẽ liên hệ để thay thế hoặc hoàn tiền.</p><h2>Giao hàng và quyền sở hữu</h2><ul><li>Thời gian giao hàng dự kiến có thể thay đổi theo khu vực.</li><li>Rủi ro chuyển sang khách hàng khi giao nhận sản phẩm.</li><li>Mã giảm giá không thể quy đổi thành tiền mặt.</li></ul><h2>Liên hệ</h2><p>Mọi thắc mắc về điều khoản xin gửi đến support@electromart.vn hoặc gọi 1900 6750.</p>"
         }
       },
       "blocks": []

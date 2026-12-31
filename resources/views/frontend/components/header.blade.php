@@ -6,6 +6,7 @@
     $navMenu = $navMenu ?? [];
     $cart = $cart ?? ['count' => 0, 'items' => []];
     $cartCount = (int) ($cart['count'] ?? 0);
+    $cartCountLabel = trans_choice('frontend.cart_count', $cartCount, ['count' => $cartCount]);
 
     $announcement = \App\Support\ThemeCopy::get('announcement');
     $hotline = (string) (theme_setting('hotline') ?? '');
@@ -113,7 +114,7 @@
                 x-data="{}"
                 @click="$dispatch('open-cart')"
                 class="relative ml-auto inline-flex shrink-0 items-center gap-2 rounded-xl border-2 border-brand-red/15 bg-red-50 px-3 py-1.5 text-brand-red transition-colors hover:border-brand-red hover:bg-brand-red hover:text-white sm:ml-0"
-                aria-label="{{ $messages['cart_title'] ?? 'Your cart' }} ({{ $messages['cart_count'] ?? ':count items' }}: {{ $cartCount }})"
+                aria-label="{{ $messages['cart_title'] ?? 'Your cart' }} ({{ $cartCountLabel }})"
             >
                 <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                     <circle cx="9" cy="21" r="1" />
@@ -122,7 +123,7 @@
                 </svg>
                 <span class="hidden flex-col leading-tight text-left sm:flex">
                     <span class="text-[11px] font-medium uppercase tracking-wide text-slate-500">{{ $messages['cart'] ?? 'Cart' }}</span>
-                    <span class="text-xs font-bold text-brand-navy">{{ str_replace(':count', (string) $cartCount, $messages['cart_count'] ?? ':count items') }}</span>
+                    <span class="text-xs font-bold text-brand-navy">{{ $cartCountLabel }}</span>
                 </span>
                 <span class="absolute -right-2 -top-2 inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-brand-gold px-1 text-[11px] font-extrabold text-brand-navy shadow-sm" aria-hidden="true">
                     {{ $cartCount }}
