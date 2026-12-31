@@ -38,7 +38,7 @@ Built with **Laravel 12 · Blade · Alpine.js · Tailwind CSS 4 · Vite 7**, usi
 
 ### Demo content
 
-The `php artisan electro-mart:seed` command installs an idempotent bilingual demo store from the bundled dataset in `database/data/electro-mart/store.json` and the locale-neutral product SVG artwork in `database/data/electro-mart/images/`:
+The `php artisan demo:seed` command installs an idempotent bilingual demo store from the bundled dataset in `database/data/electro-mart/store.json` and the locale-neutral product SVG artwork in `database/data/electro-mart/images/`:
 
 - 29 products across 13 categories with variants and prices in USD
 - 4 coupons (`EGA15`, `EGA30`, `EGA50`, `FSHIP`)
@@ -64,7 +64,7 @@ cd electro-mart
 
 composer setup                   # install dependencies, .env, app key, Passport keys, migrate
 php artisan db:seed              # create the demo admin user
-php artisan electro-mart:seed    # seed the Electro Mart demo store from bundled data/images
+php artisan demo:seed    # seed the Electro Mart demo store from bundled data/images
 php artisan storage:link
 pnpm install && pnpm run build
 
@@ -103,7 +103,7 @@ app/
 └── Support/                   # Presenters, catalog query, cart manager, price/media helpers
 
 app/Console/Commands/
-└── SeedElectroMartCommand.php # php artisan electro-mart:seed importer
+└── SeedDemoCommand.php # php artisan demo:seed importer
 
 database/
 ├── data/electro-mart/
@@ -138,7 +138,7 @@ routes/web.php                 # Locale-aware storefront routes
 - **Product catalogue**: manage products, categories, coupons, shipping, payments and orders from the Shop section in the admin sidebar.
 - **Translations**: edit `resources/lang/en/frontend.php` and `resources/lang/vi/frontend.php` (all keys must exist in both locales).
 - **Branding & images**: replace the SVG files under `public/images/electro-mart/` and the locale-neutral product SVGs under `database/data/electro-mart/images/products/`, or upload media from the admin Media library.
-- **Demo seeding**: run `php artisan electro-mart:seed` to (re)seed the bundled data idempotently on any environment.
+- **Demo seeding**: run `php artisan demo:seed` to (re)seed the bundled data idempotently on any environment.
 
 ### Adding a new homepage block
 
@@ -150,7 +150,7 @@ routes/web.php                 # Locale-aware storefront routes
 
 The template uses the ecommerce module's multi-currency system (module v1.1.0):
 
-- The shop's base currency is set to **USD** by default through the `ecommerce_base_currency` setting (seeded by migration and `php artisan electro-mart:seed`).
+- The shop's base currency is set to **USD** by default through the `ecommerce_base_currency` setting (seeded by migration and `php artisan demo:seed`).
 - USD has two decimal places, so prices are stored as integer cents and formatted through the module's `Currency` and `Money` helpers (e.g. `$771.60`).
 - Admins can configure additional active currencies, exchange rates and the base currency under **Shop → Settings** before catalogue or order data exists.
 - Cart totals, coupons, shipping rates, payment methods and order snapshots all follow the module's currency rules.

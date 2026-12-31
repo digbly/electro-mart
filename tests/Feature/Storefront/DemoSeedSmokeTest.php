@@ -16,7 +16,7 @@ class DemoSeedSmokeTest extends TestCase
         parent::setUp();
 
         $this->withoutVite();
-        $this->artisan('electro-mart:seed')->assertSuccessful();
+        $this->artisan('demo:seed')->assertSuccessful();
     }
 
     public function test_seeded_storefront_pages_render_in_english_and_vietnamese(): void

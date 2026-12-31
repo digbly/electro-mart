@@ -32,9 +32,9 @@ use Modules\Ecommerce\Models\Variant;
 use Nwidart\Modules\Facades\Module;
 use Throwable;
 
-class SeedElectroMartCommand extends Command
+class SeedDemoCommand extends Command
 {
-    protected $signature = 'electro-mart:seed';
+    protected $signature = 'demo:seed';
 
     protected $description = 'Seed the Electro Mart demo store from the bundled dataset and product images';
 
